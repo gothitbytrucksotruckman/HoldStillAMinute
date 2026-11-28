@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-113 PhotoSubject
+- Did: [Rangga] Added scoring/photo_subject.gd (class_name PhotoSubject, Node3D): `id` (StringName, matches job rules later), joins group "photo_subjects", placed at the subject's visual center (T-114 raycasts aim there). Still/moving: auto mode measures speed from position each physics frame (still below 0.05 m/s); manual mode lets the owner set `still` for subjects that move in place (drummer, bobbing head). is_still() returns the right one. Test scene: "plant" subject on the table (y 0.75), "walker" subject on the crowd sprite.
+- Decisions: [Rangga] Auto mode by default (works for walkers, props, pets on paths) with a manual switch for in-place motion, instead of making every character report state.
+- Result: [Rangga] Test: group has plant + walker; walking → walker 1.20 m/s not still, plant 0.00 still; walker stopped → still; resumed → moving; manual mode follows `still` regardless of position.
+- Next: [Rangga] T-114, scoring per physics frame.
+
 ## 2026-11-28 — Design change: must peek before the next photo
 - Did: [Rangga] Removed the post-photo reveal (camera/photo_reveal.gd and its node deleted). After an exposure the plate is "in the box": has_pending is set when the shutter closes (not after develop's one-frame await, so no exposure can slip in), the shutter is blocked until Keep or Discard, and no plate is spent on a blocked press. Added camera/plate_prompt.gd (HUD/PlatePrompt): while pending, a steady "[E] Peek at the plate" prompt (paper key cap + label, bottom center); a blocked shutter press shows Gaston's line "The plate is still in the box, maybe I can take a look?" above it for 1.8 s, fading over 0.7 s. Text has an ink outline so it reads on any background. New signal plate_in_box. Guard: E is ignored in the one frame while the photo is still being copied out.
 - Decisions: [Rangga] **Decision (team-approved):** the player must judge each photo (peek → Keep/Discard) before taking another; the peek screen is the only place the photo is shown. Replaces PRD section 4 step 3's "develop: the plate fades in slowly"; noted in PLAN.md. Closing the peek with E/Esc without deciding keeps the shutter blocked.

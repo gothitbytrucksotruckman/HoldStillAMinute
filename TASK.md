@@ -25,7 +25,7 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 - [x] T-112 | Peek screen (E): photo large, exposure meter, Keep / Discard | Rangga | done
 
 ### Scoring
-- [ ] T-113 | PhotoSubject node: id, "is still" state; crowd sprite reports moving/still | Rangga | todo
+- [x] T-113 | PhotoSubject node: id, "is still" state; crowd sprite reports moving/still | Rangga | done
 - [ ] T-114 | Scoring per physics frame: in frame, not blocked (raycast), still → visible-still time; visibility = still time / open time | Rangga | todo
 - [ ] T-115 | Debug readout of scoring numbers and exposure on the peek screen (dev only) | Rangga | todo
 
