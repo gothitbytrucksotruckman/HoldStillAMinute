@@ -2,6 +2,19 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-201 GameState autoload
+- Did: [Rangga] Added game/game_state.gd, registered as autoload "GameState" (project.godot [autoload] GameState="*res://game/game_state.gd", written via a headless ProjectSettings script; diff = that section only). Holds current_chapter, current_client, satisfied (set of client ids), unlocked_chapters, album (client id → photo, rating, open_time, scores), settings (exposure_mode hold/toggle, master/music/SFX volume, mouse_sensitivity). Methods: set_client, mark_satisfied, is_satisfied, satisfied_count, set_album_entry, unlock_chapter, reset. Signals: client_changed, client_satisfied, album_changed. to_dict()/from_dict() give JSON-safe data for SaveSystem (T-212); album photos are left out of the dict (saved as PNGs in T-212).
+- Docs checked (Godot 4.7 "Singletons (Autoload)"): an enabled autoload is reachable by name from GDScript and its node is added to the root before other scenes.
+- Decisions: [Rangga] "Best photo" choice is left to T-211; GameState only stores what it's given. Settings live here; applying them (volume, sensitivity) comes with the settings menu (Phase 4).
+- Result: [Rangga] Runtime test: /root/GameState is the root's first child; a script using `GameState.set_client` compiles and works; mark_satisfied twice → one signal; unlock_chapter(1) → [0, 1]; to_dict → JSON → reset → from_dict restores client, satisfied, chapters, album rating/open_time/scores (photo null by design).
+- Next: [Rangga] T-202, ClientJob resource.
+
+## 2026-11-28 — Phase 1 closed → Phase 2 (Client loop) CURRENT
+- Did: [Rangga] Phase 1 closed with team approval: all tasks T-101 to T-118 done; all four "Done when" checks pass (see T-118 entry). PLAN.md: Phase 1 done, Phase 2 CURRENT. TASK.md replaced with Phase 2 tasks T-201 to T-215 (Phase 1's list is recorded in the entries below).
+- Decisions: [Rangga] Phase 2 order: data/state first (GameState, ClientJob, judging), then dialogue, interaction and client NPC, then the hand-over / fail / retry loop, album and save, then Bernard's scene. Album *screen* stays out (Phase 4, cut-list item 1); only the album data is in Phase 2.
+- Open: [Rangga] note card toggle key (suggest Tab); 39 MB web pack carried to Phase 5.
+- Next: [Rangga] Wait for approval of the Phase 2 tasks, then T-201.
+
 ## 2026-11-28 — T-117 Hands UI
 - Did: [Rangga] Added camera/hands_ui.gd (HUD/Hands, drawn behind the other HUD layers) showing characters/hands-ui.png (team art; 1791×2537 canvas, transparent; drawn part x 284–1791, y 1127–2537). Only that region is drawn (draw_texture_rect_region), anchored to the bottom-right corner at 45% of the screen height; texture filter LINEAR_WITH_MIPMAPS and import mipmaps on so the large drawing stays smooth when shown small. PhotoCamera tweens hide_t 0 → 1 with the raise (hands slide below the screen while the hole closes) and back on lowering.
 - Decisions: [Rangga] Hands answer the T-117 question: shown only while walking with the box lowered; never while aiming (view is from inside the box).

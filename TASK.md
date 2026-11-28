@@ -1,43 +1,41 @@
-# TASK — Phase 1: Core camera (CURRENT)
+# TASK — Phase 2: Client loop (CURRENT)
 
 Format: `- [ ] T-### | short title | owner | status` (todo / doing / done / blocked). Each task fits in under ~2 hours.
 
-Done when (PLAN.md): still prop comes out sharp · moving sprite comes out as a ghost · exposure meter reacts correctly · it runs smoothly in the web build.
+Done when (PLAN.md): Bernard the Bronze is playable start to finish, including failing and retrying.
 
-Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) comes first (PRD section 7, "Spike first").
+Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard, kept_photo / kept_rating / kept_scores, and per-subject visibility (ExposureScorer).
 
-### Spike: exposure renderer
-- [x] T-101 | Test scene: ground, one still Quaternius prop, one crowd sprite walking a loop, fixed camera | Rangga | done
-- [x] T-102 | Second camera in a SubViewport (640×360) copying the main camera each frame | Rangga | done
-- [x] T-103 | Accumulation buffer: running average while the shutter is open; compare "never-clear viewport" vs ping-pong, pick one | Rangga | done
-- [x] T-104 | Web check of the spike: export, measure FPS in the browser; if slow, lower resolution or accumulate every 2nd frame | Rangga | done
+### Game data and state
+- [x] T-201 | GameState autoload: current client, satisfied clients, album (best photo per client), settings | Rangga | done
+- [ ] T-202 | ClientJob Resource: id, name, request text, rules, exposure band, plates, dialogue ids, finale_trick | Rangga | todo
+- [ ] T-203 | Job judging: rules (e.g. bernard ≥ 0.8, passersby ≤ 0.2) + exposure in band → happy / unhappy / funny reaction | Rangga | todo
 
-### Player and camera input
-- [x] T-105 | Input map: WASD, mouse look, right click, left click, E, F, Esc | Rangga | done
-- [x] T-106 | First-person controller: WASD movement, mouse look, mouse capture (Esc releases) | Rangga | done
-- [x] T-107 | PhotoCamera: raise/lower on right click, viewfinder frame, placeholder hands, 3 plate icons | Rangga | done
-- [x] T-108 | Hold left click to expose: open/close shutter, ticking indicator, track total open time, use one plate | Rangga | done
+### Dialogue
+- [ ] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | todo
+- [ ] T-205 | Dialogue data in data/dialogue (JSON): format + Bernard's lines (intro, hint, happy, unhappy, funny, retry) | Rangga | todo
 
-### Photo
-- [x] T-109 | Exposure band: brightness from open time vs an ideal range (too dark / good / washed out) | Rangga | done
-- [x] T-110 | Old-photo shader: grayscale, grain, vignette, slight warm tint | Rangga | done
-- [x] T-111 | Develop: copy the result to a saved image, slow fade-in reveal | Rangga | done
-- [x] T-112 | Peek screen (E): photo large, exposure meter, Keep / Discard | Rangga | done
+### Talking to clients
+- [ ] T-206 | Interaction: ray from the eye camera, "F: Talk" / "F: Hand over" prompt, F action | Rangga | todo
+- [ ] T-207 | Client NPC scene: billboard sprite + PhotoSubject + ClientJob; F → intro dialogue, job starts (plates reset) | Rangga | todo
+- [ ] T-208 | Request note card (sketch + one line), toggle key | Rangga | todo
 
-### Scoring
-- [x] T-113 | PhotoSubject node: id, "is still" state; crowd sprite reports moving/still | Rangga | done
-- [x] T-114 | Scoring per physics frame: in frame, not blocked (raycast), still → visible-still time; visibility = still time / open time | Rangga | done
-- [x] T-115 | Debug readout of scoring numbers and exposure on the peek screen (dev only) | Rangga | done
+### The loop
+- [ ] T-209 | Hand-over (F) with a kept photo → judge → reaction dialogue → kept photo used up | Rangga | todo
+- [ ] T-210 | Fail and retry: out of plates with no good photo → job restarts (plates refill, retry line) | Rangga | todo
+- [ ] T-211 | Album entry: best accepted photo per client stored in GameState | Rangga | todo
+- [ ] T-212 | SaveSystem autoload: auto-save to user:// (JSON + photo PNGs) after each client; load on start | Rangga | todo
 
-### Art for Phase 1
-- [x] T-116 | Redraw crowd sprite with a thicker line (static placeholder; no idle/walk frames by decision) | Rangga | done
-- [x] T-117 | First-person hands holding the box (characters/hands-ui.png, bottom right while lowered) | Rangga | done
+### Bernard the Bronze
+- [ ] T-213 | Bernard test scene: Bernard (still "statue" pose) + moving pigeons/passersby (crowd sprite); set his band and rules | Rangga | todo
+- [ ] T-214 | Bernard art: world sprite + dialogue portrait (placeholder OK: crowd sprite / Gaston portrait) | Rangga | todo
 
 ### Close
-- [x] T-118 | Run the Phase 1 "Done when" checks in the web build and record results in LOG.md | Rangga | done (all 4 pass)
+- [ ] T-215 | Run the Phase 2 "Done when" check (win, fail, retry) in the web build and record results in LOG.md | Rangga | todo
 
 ## Blocked / questions
 
-
-- Owners default to Rangga; reassign as needed (art tasks T-116, T-117 especially).
+- Owners default to Rangga; reassign as needed (art T-214 especially).
 - Which tester also handles content tasks (PRD "Still open").
+- Note card toggle key (T-208): PRD lists none. Suggest Tab.
+- Carried from Phase 1: web index.pck is 39 MB (all Quaternius imports exported); trim before release (Phase 5).
