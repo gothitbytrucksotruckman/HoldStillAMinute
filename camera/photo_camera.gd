@@ -56,6 +56,7 @@ func _ready() -> void:
 	if band == null:
 		band = ExposureBand.new()
 	_peek.decided.connect(_on_peek_decided)
+	_peek.closed.connect(_prompt.show) # the prompt hides while peeking (it showed through the backdrop)
 	plates = max_plates
 	_normal_fov = view_camera.fov
 	_viewfinder.visible = false
@@ -85,10 +86,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func peek() -> void:
 	if _developing:
 		return
+	if has_pending or kept_photo:
+		_prompt.hide()
 	if has_pending:
-		_peek.open(last_photo, band, last_open_time, true)
+		_peek.open(last_photo, band, last_open_time, true, last_scores)
 	elif kept_photo:
-		_peek.open(kept_photo, band, kept_open_time, false)
+		_peek.open(kept_photo, band, kept_open_time, false, kept_scores)
 
 
 func _on_peek_decided(keep: bool) -> void:

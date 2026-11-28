@@ -2,6 +2,30 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-118 Phase 1 done-checks
+- Did: [Rangga] levels/test_exposure.gd now runs the real photo flow on start (raise at 2 s, 3 s exposure through PhotoCamera while the walker walks, develop, score, open the peek screen) and prints one "PHASE 1 CHECK" line. Ran it on desktop (1152×648) and in a debug web export (--export-debug "Web", Chromium, local server, pane visible).
+- Results: [Rangga] **All four checks PASS.**
+  - Still prop sharp: table + plant crisp in the developed photo; plant visibility 1.00 (desktop and web).
+  - Moving sprite ghost: walker is a faint smear right of the table; visibility 0.00 desktop / 0.04 web.
+  - Exposure meter: 3.0 s → GOOD with the marker in the green zone; too dark / washed out verified earlier (T-109 values, T-112 screenshots).
+  - Smooth in the web build: 57.7 FPS average during the exposure (desktop 60.0). Debug readout visible in the browser.
+- Decisions: [Rangga] T-116 closed as a static placeholder sprite: no idle/walk frames (team decision; "crowd" is the fill-in for people).
+- Problems / fixes: [Rangga] (1) Godot imported the exported PNGs inside build/web → added empty build/.gdignore and removed the stray .import files. (2) Web console: "WrongDocumentError ... not valid for pointer lock" from capturing the mouse at startup without a click; player.gd now skips the startup capture on web (first click captures). Desktop re-run passes; not yet re-checked in a new web export.
+- Open: [Rangga] index.pck is 39 MB (Phase 0: 7 KB) because export_filter = all_resources packs every imported Quaternius model. Before release, export only used resources (or move unused packs out) to cut web load time. T-117 (hands) still open/blocked.
+
+## 2026-11-28 — T-116 (part) New crowd sprite
+- Did: [Rangga] characters/crowd.png replaced with a thicker-outline drawing (same 1791×2537 canvas; figure 2154 px tall, rows 191–2345; line ~21 px). Reimported (mipmaps still on). pixel_size 0.000795 → 0.000789 (1.7 / 2154) in levels/test_exposure.tscn and levels/test_billboard.tscn; sprite y stays 0.849 (feet on the ground).
+- Result: [Rangga] Line is ~0.97% of the figure height (old: 0.47%). Rendered at 1280×720: outline clearly visible at ~6 m and still visible at ~10 m (old sprite lost it beyond ~2 m). Height matches the 1.7 m reference capsule.
+- Still differs from art/STYLE.md (not blocking): canvas is 2154 px per 1.7 m instead of 512 px (bigger texture than needed), fill is pure white and ink pure black instead of #E7E7E7 / #2F2F2F, line 0.97% vs the sheet's 1.2%.
+- Next: [Rangga] T-116 stays open for the idle (2) and walk (4) frames.
+
+## 2026-11-28 — T-115 Debug readout
+- Did: [Rangga] peek_screen.gd: `debug_readout` export (default OS.is_debug_build(): on in the editor and debug exports, off in release exports). When on, the peek screen's top left shows: open time, band, rating; brightness and wash; visibility per PhotoSubject id. open() takes the scores; PhotoCamera passes last_scores (pending photo) or kept_scores (kept photo).
+- Problems / fixes: [Rangga] The "E Peek at the plate" prompt showed faintly through the peek backdrop; it now hides while peeking and shows again on close.
+- Result: [Rangga] Test (editor = debug build): readout on; 2.5 s photo with the walker moving → "open 2.52 s band 2.0-6.0 s GOOD", "brightness 1.00 wash 0.00", plant 1.00, walker 0.01; readout off → hidden. Pending-plate flow test still passes.
+- Note: [Rangga] Release web exports hide the readout. For the T-118 done-checks, export with --export-debug (or set debug_readout on) to see the numbers in the browser.
+- Next: [Rangga] T-116, redraw the crowd sprite (art).
+
 ## 2026-11-28 — T-114 Scoring
 - Did: [Rangga] Added scoring/exposure_scorer.gd (class_name ExposureScorer) as PhotoCamera/Scorer. While active, each physics frame, for every PhotoSubject: in frame = photo camera's is_position_in_frustum (so it matches the 16:9 photo exactly); blocked = a ray from the photo camera to the subject's center hits something (player body excluded; hitting the subject's own body doesn't count); still = PhotoSubject.is_still(). In frame + not blocked + still adds the frame's delta to that id's still time. results() → id → still_time / open_time (0 if never seen). begin() / resume() (for double exposure) / stop(). last_frame keeps the per-subject booleans for the debug readout (T-115). PhotoCamera starts/stops it with the shutter and stores last_scores (and kept_scores on Keep). Test scene: table got a cylinder collider; added a tall "Screen" panel (box + collider) that the walker passes behind.
 - Docs checked (Godot 4.7 "Ray-casting"): get_world_3d().direct_space_state, PhysicsRayQueryParameters3D.create(from, to) + exclude (objects or RIDs), intersect_ray returns {} on no hit; space queries only safe in _physics_process.

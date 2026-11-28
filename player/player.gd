@@ -11,7 +11,9 @@ extends CharacterBody3D
 
 
 func _ready() -> void:
-	_capture_mouse()
+	# Browsers refuse pointer lock without a user gesture (console error); on web the first click captures.
+	if not OS.has_feature("web"):
+		_capture_mouse()
 
 
 func _unhandled_input(event: InputEvent) -> void:

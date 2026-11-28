@@ -31,21 +31,21 @@ mesh = SubResource("1_person")
 
 [node name="Crowd1" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000795
+pixel_size = 0.000789
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("1_crowd")
 
 [node name="Crowd2" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.849, -1.5)
-pixel_size = 0.000795
+pixel_size = 0.000789
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("1_crowd")
 
 [node name="Crowd3" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.849, 1)
-pixel_size = 0.000795
+pixel_size = 0.000789
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("1_crowd")

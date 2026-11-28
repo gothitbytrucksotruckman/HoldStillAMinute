@@ -27,14 +27,14 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 ### Scoring
 - [x] T-113 | PhotoSubject node: id, "is still" state; crowd sprite reports moving/still | Rangga | done
 - [x] T-114 | Scoring per physics frame: in frame, not blocked (raycast), still → visible-still time; visibility = still time / open time | Rangga | done
-- [ ] T-115 | Debug readout of scoring numbers and exposure on the peek screen (dev only) | Rangga | todo
+- [x] T-115 | Debug readout of scoring numbers and exposure on the peek screen (dev only) | Rangga | done
 
 ### Art for Phase 1
-- [ ] T-116 | Redraw crowd sprite to art/STYLE.md (512 px = 1.7 m, 6 px line, #E7E7E7 fill): idle 2 frames + walk 4 frames | Rangga | todo
+- [x] T-116 | Redraw crowd sprite with a thicker line (static placeholder; no idle/walk frames by decision) | Rangga | done
 - [ ] T-117 | Placeholder first-person hands holding the box (line art, art/STYLE.md screen-space rules) | Rangga | blocked (hands no longer shown while aiming; keep for lowered state or cut? see questions)
 
 ### Close
-- [ ] T-118 | Run the Phase 1 "Done when" checks in the web build and record results in LOG.md | Rangga | todo
+- [x] T-118 | Run the Phase 1 "Done when" checks in the web build and record results in LOG.md | Rangga | done (all 4 pass)
 
 ## Blocked / questions
 

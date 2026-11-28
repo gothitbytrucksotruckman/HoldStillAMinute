@@ -36,10 +36,10 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Goal:** the exposure renderer, the core risk, works and runs in the browser.
 - **Deliverables:** first-person movement; raise camera; hold-to-expose; real-time accumulation; old-photo shader; exposure band; peek (E); scoring numbers; one test scene.
 - **Done when:**
-  - [ ] Still prop comes out sharp.
-  - [ ] Moving sprite comes out as a ghost.
-  - [ ] Exposure meter reacts correctly.
-  - [ ] It runs smoothly in the web build.
+  - [x] Still prop comes out sharp.
+  - [x] Moving sprite comes out as a ghost.
+  - [x] Exposure meter reacts correctly.
+  - [x] It runs smoothly in the web build.
 
 ## Phase 2 — Client loop
 
