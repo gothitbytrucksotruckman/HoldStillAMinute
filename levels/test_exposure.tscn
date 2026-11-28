@@ -8,9 +8,12 @@
 [ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
 [ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="7_acc"]
 [ext_resource type="Script" path="res://levels/test_exposure.gd" id="8_test"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="9_player"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(30, 30)
+
+[sub_resource type="WorldBoundaryShape3D" id="3_floor"]
 
 [sub_resource type="Environment" id="2_env"]
 background_mode = 1
@@ -24,6 +27,11 @@ script = ExtResource("8_test")
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 mesh = SubResource("1_ground")
+
+[node name="Floor" type="StaticBody3D" parent="Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/Floor"]
+shape = SubResource("3_floor")
 
 [node name="StillProp" type="Node3D" parent="."]
 
@@ -46,12 +54,11 @@ transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.6
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("2_env")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 1.6, 4)
-current = true
+[node name="Player" parent="." instance=ExtResource("9_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
 [node name="PhotoView" parent="." node_paths=PackedStringArray("source_camera") instance=ExtResource("5_view")]
-source_camera = NodePath("../Camera3D")
+source_camera = NodePath("../Player/Head/Camera3D")
 
 [node name="Preview" type="TextureRect" parent="." node_paths=PackedStringArray("viewport")]
 offset_left = 16.0
