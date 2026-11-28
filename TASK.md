@@ -21,7 +21,7 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 - [x] T-208 | Request note card (sketch + one line), toggle key | Rangga | done
 
 ### The loop
-- [ ] T-209 | Hand-over (F) with a kept photo → judge → reaction dialogue → kept photo used up | Rangga | todo
+- [x] T-209 | Hand-over (F) with a kept photo → judge → reaction dialogue → kept photo used up | Rangga | done
 - [ ] T-210 | Fail and retry: out of plates with no good photo → job restarts (plates refill, retry line) | Rangga | todo
 - [ ] T-211 | Album entry: best accepted photo per client stored in GameState | Rangga | todo
 - [ ] T-212 | SaveSystem autoload: auto-save to user:// (JSON + photo PNGs) after each client; load on start | Rangga | todo

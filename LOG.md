@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-209 Hand-over
+- Did: [Rangga] PhotoCamera.take_kept_photo() returns {photo, rating, open_time, scores} and clears the kept photo. characters/client.gd: once the job has started and the player holds a kept photo, the prompt reads "Hand over"; F → hand_over(): judge (ClientJob.judge on the photo's scores and open time) → HAPPY plays "happy", marks the client satisfied (client + GameState); FUNNY plays "funny"; UNHAPPY plays "unhappy_<first reason>" if written, else "unhappy". Signal photo_judged(verdict + photo) for the album (T-211). Without a photo F plays "hint" (or "happy" again once satisfied). A satisfied client no longer takes photos. Interactor now refreshes the hint text every physics frame so the prompt can change while looked at.
+- Decisions: [Rangga] Every handed-over photo is used up, good or bad (it went to the client). Only the first reason picks the reaction line; others are in the verdict for later use.
+- Result: [Rangga] Through F on Bernard: 1.5 s photo → UNHAPPY too_dark, "Is this a photograph of the night?..."; see-through (0.5) → FUNNY "Why am I see-through?!..."; passerby at 0.7 → UNHAPPY passersby_visible, "Who is THAT?..."; good → HAPPY, "Magnificent...", GameState satisfied. Photo cleared each time. After success: prompt "Talk" even with a new kept photo; F replays the happy line and keeps the photo.
+- Next: [Rangga] T-210, fail and retry.
+
 ## 2026-11-29 — T-208 Request note card
 - Did: [Rangga] New input action "note" = Tab (physical key, added via headless ProjectSettings; project.godot +5 lines). GameState gained current_job (ClientJob, not saved) and set_client(id, job); client.gd passes its job. Added player/note_card.gd (Player/Interactor/HUD/NoteCard): top-right paper card with the client's display name, request line (wrapped) and optional sketch, "Tab to hide" in its corner. Opens when a job starts; Tab toggles; closed → a small "[Tab] Note" chip. Hidden while the box is raised and when there's no job.
 - Decisions: [Rangga] Toggle key Tab (PRD named none; question removed from TASK.md). Top-right so it doesn't collide with the test overlays or the bottom prompts; while raised the plate icons use that corner and the card is hidden anyway.

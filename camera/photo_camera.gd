@@ -95,6 +95,17 @@ func peek() -> void:
 		_peek.open(kept_photo, band, kept_open_time, false, kept_scores)
 
 
+## Gives the kept photo away (hand-over, F) and clears it. Empty dictionary if there is none.
+## {photo: ImageTexture, rating: ExposureBand.Rating, open_time: float, scores: Dictionary}
+func take_kept_photo() -> Dictionary:
+	if kept_photo == null:
+		return {}
+	var out := {"photo": kept_photo, "rating": kept_rating, "open_time": kept_open_time, "scores": kept_scores}
+	kept_photo = null
+	kept_scores = {}
+	return out
+
+
 func _on_peek_decided(keep: bool) -> void:
 	has_pending = false
 	_prompt.pending = false

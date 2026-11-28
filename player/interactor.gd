@@ -26,9 +26,9 @@ func _physics_process(_delta: float) -> void:
 		var hit := camera.get_world_3d().direct_space_state.intersect_ray(q)
 		if not hit.is_empty() and hit.collider is Interactable and hit.collider.enabled:
 			found = hit.collider
-	if found != current:
-		current = found
-		_hint.text_prompt = current.prompt if current else ""
+	current = found
+	# Set every frame: a target's prompt can change while looked at ("Talk" -> "Hand over").
+	_hint.text_prompt = current.prompt if current else ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
