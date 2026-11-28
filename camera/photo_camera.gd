@@ -30,7 +30,7 @@ var has_pending := false # a developed photo waiting for Keep / Discard
 var kept_photo: ImageTexture # the photo to hand over (F, Phase 2); discarding never refunds the plate
 var kept_rating := ExposureBand.Rating.GOOD
 var kept_open_time := 0.0
-var last_scores := {} # PhotoSubject id -> visibility 0..1 for the latest photo (ExposureScorer)
+var last_scores := {} # PhotoSubject id -> visibilities 0..1 (one per subject) for the latest photo
 var kept_scores := {}
 
 @onready var photo_view: SubViewport = $PhotoView

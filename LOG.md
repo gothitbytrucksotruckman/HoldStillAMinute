@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-203 Job judging
+- Did: [Rangga] ExposureScorer now scores each PhotoSubject separately (keyed by instance id); results() returns id → Array of visibilities, lowest first. Callers updated: peek debug readout lists all values per id; GameState album scores store the arrays (from_dict converts each to float). ClientJob.judge(scores, open_time) → {reaction: HAPPY / UNHAPPY / FUNNY, reasons}: band rating adds "too_dark" / "washed_out"; AT_LEAST rules use the lowest value (every subject with that id must be clear, e.g. both twins) and add "<id>_missing"; AT_MOST rules use the highest value (one clear passerby spoils it) and add "<id>_visible"; a subject absent from the scene counts as 0.
+- Decisions: [Rangga] FUNNY = the client's own subject (rule on job.id) is a see-through ghost, visibility between 0.15 (GHOST_MIN) and its rule value: the PRD's "Why am I see-through?!" moment. It wins over other reasons. Below 0.15 the client is just missing (UNHAPPY). Reasons are plain keys for hint dialogue (T-205/T-209).
+- Result: [Rangga] 8 judging cases all as expected (happy; too dark; washed out; one clear passerby; see-through → FUNNY; missing; no passersby in scene → HAPPY; Bernard absent → missing). Scene test: walker + a standing subject, both "passersby" → [0.0, 1.0] → UNHAPPY passersby_visible. GameState round trip with array scores OK.
+- Next: [Rangga] T-204, DialogueManager + dialogue box.
+
 ## 2026-11-29 — T-202 ClientJob resource
 - Did: [Rangga] Added jobs/job_rule.gd (class_name JobRule: subject_id, op AT_LEAST / AT_MOST, value 0..1, describe()) and jobs/client_job.gd (class_name ClientJob: id, display_name, request_text, sketch, rules: Array[JobRule], band: ExposureBand, plates, dialogue_file (JSON; keys intro/hint/happy/unhappy/funny/retry, format in T-205), finale_trick). Created jobs/bernard.tres with ResourceSaver (so the .tres format is Godot's own): rules bernard ≥ 0.80, passersby ≤ 0.20; band 3–7 s (longer than the default so the moving crowd can be erased; tune in T-213); 3 plates; dialogue res://data/dialogue/bernard.json; finale trick "Ask him to strike his statue pose".
 - Result: [Rangga] Loaded back as ClientJob with every field intact; band rates 5 s GOOD, 2 s TOO_DARK.

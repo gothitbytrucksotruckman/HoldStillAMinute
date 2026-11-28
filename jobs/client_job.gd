@@ -18,3 +18,43 @@ extends Resource
 
 ## Finale: the item or action that calms this client (PRD section 3, "Finale").
 @export var finale_trick := ""
+
+enum Reaction { HAPPY, UNHAPPY, FUNNY }
+
+## Below this the client simply isn't in the photo; between this and their rule they're a see-through
+## ghost, which gets the FUNNY reaction ("Why am I see-through?!").
+const GHOST_MIN := 0.15
+
+
+## Judges a photo. scores = ExposureScorer.results() (id -> visibilities, one per subject).
+## Returns {reaction: Reaction, reasons: Array[String]}; reasons feed hint dialogue, e.g.
+## "too_dark", "washed_out", "bernard_missing", "bernard_ghost", "passersby_visible".
+func judge(scores: Dictionary, open_time: float) -> Dictionary:
+	var reasons: Array[String] = []
+	match band.rate(open_time):
+		ExposureBand.Rating.TOO_DARK:
+			reasons.append("too_dark")
+		ExposureBand.Rating.WASHED_OUT:
+			reasons.append("washed_out")
+	var ghost := false
+	for rule in rules:
+		var vals: Array = scores.get(rule.subject_id, [])
+		if vals.is_empty():
+			vals = [0.0] # subject not in the scene counts as never seen
+		if rule.op == JobRule.Op.AT_LEAST:
+			var worst: float = vals.min() # every subject with this id must be clear (e.g. both twins)
+			if worst < rule.value:
+				if rule.subject_id == id and worst >= GHOST_MIN:
+					ghost = true
+					reasons.append("%s_ghost" % rule.subject_id)
+				else:
+					reasons.append("%s_missing" % rule.subject_id)
+		else:
+			if vals.max() > rule.value: # one clearly visible passerby is enough to spoil it
+				reasons.append("%s_visible" % rule.subject_id)
+	var reaction := Reaction.HAPPY
+	if ghost:
+		reaction = Reaction.FUNNY
+	elif not reasons.is_empty():
+		reaction = Reaction.UNHAPPY
+	return {"reaction": reaction, "reasons": reasons}

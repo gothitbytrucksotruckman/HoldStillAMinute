@@ -124,7 +124,7 @@ func _draw_debug(font: Font, fs: int, k: float) -> void:
 	var ids := _scores.keys()
 	ids.sort()
 	for id in ids:
-		lines.append("  %s  %.2f" % [id, _scores[id]])
+		lines.append("  %s  %s" % [id, ", ".join(_scores[id].map(func(v): return "%.2f" % v))])
 	if ids.is_empty():
 		lines.append("  (no subjects)")
 	var y := 30.0 * k

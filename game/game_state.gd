@@ -12,7 +12,8 @@ var satisfied := {} # client id -> true; a dictionary used as a set
 var unlocked_chapters: Array[int] = [0]
 
 ## Best accepted photo per client (T-211 decides "best"):
-## client id -> {photo: ImageTexture, rating: int (ExposureBand.Rating), open_time: float, scores: Dictionary}
+## client id -> {photo: ImageTexture, rating: int (ExposureBand.Rating), open_time: float,
+##   scores: Dictionary (subject id -> Array of visibilities, as ExposureScorer.results())}
 var album := {}
 
 var settings := {
@@ -87,7 +88,7 @@ func from_dict(d: Dictionary) -> void:
 		var e: Dictionary = meta[id]
 		var scores := {}
 		for k in e.get("scores", {}):
-			scores[StringName(k)] = float(e.scores[k])
+			scores[StringName(k)] = e.scores[k].map(func(v): return float(v)) # one visibility per subject
 		album[StringName(id)] = {"photo": null, "rating": int(e.get("rating", 0)),
 			"open_time": float(e.get("open_time", 0.0)), "scores": scores}
 
