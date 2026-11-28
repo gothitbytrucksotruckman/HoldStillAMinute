@@ -14,8 +14,8 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 
 ### Player and camera input
 - [x] T-105 | Input map: WASD, mouse look, right click, left click, E, F, Esc | Rangga | done
-- [ ] T-106 | First-person controller: WASD movement, mouse look, mouse capture (Esc releases) | Rangga | todo
-- [ ] T-107 | PhotoCamera: raise/lower on right click, viewfinder frame, placeholder hands, 3 plate icons | Rangga | todo
+- [x] T-106 | First-person controller: WASD movement, mouse look, mouse capture (Esc releases) | Rangga | done
+- [x] T-107 | PhotoCamera: raise/lower on right click, viewfinder frame, placeholder hands, 3 plate icons | Rangga | done
 - [ ] T-108 | Hold left click to expose: open/close shutter, ticking indicator, track total open time, use one plate | Rangga | todo
 
 ### Photo
@@ -31,12 +31,14 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 
 ### Art for Phase 1
 - [ ] T-116 | Redraw crowd sprite to art/STYLE.md (512 px = 1.7 m, 6 px line, #E7E7E7 fill): idle 2 frames + walk 4 frames | Rangga | todo
-- [ ] T-117 | Placeholder first-person hands holding the box (line art, art/STYLE.md screen-space rules) | Rangga | todo
+- [ ] T-117 | Placeholder first-person hands holding the box (line art, art/STYLE.md screen-space rules) | Rangga | blocked (hands no longer shown while aiming; keep for lowered state or cut? see questions)
 
 ### Close
 - [ ] T-118 | Run the Phase 1 "Done when" checks in the web build and record results in LOG.md | Rangga | todo
 
 ## Blocked / questions
+
+- T-117: hands are gone from the aiming view. Show them while walking with the camera lowered, or cut the hands entirely?
 
 - Owners default to Rangga; reassign as needed (art tasks T-116, T-117 especially).
 - Which tester also handles content tasks (PRD "Still open").

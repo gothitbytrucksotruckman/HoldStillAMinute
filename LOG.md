@@ -2,6 +2,46 @@
 
 Newest entry first.
 
+## 2026-11-28 — Slight zoom while raised
+- Did: [Rangga] camera/photo_camera.gd: new exports view_camera (set to Player/Head/Camera3D in player.tscn) and raised_fov_scale = 0.87. Raising tweens the eye camera's FOV 75° → 65.25° in parallel with the hole closing (0.2 s); lowering tweens it back.
+- Decisions: [Rangga] Looking from inside the box sits a little further back, so the view narrows slightly (team request). The photo camera copies the eye camera's FOV every frame, so **the photo zooms the same amount**: what's in the hole is what's photographed (center), and the 16:9 photo still shows a bit beyond the hole at the sides.
+- Result: [Rangga] Test: raised → eye FOV 65.25, photo FOV 65.25; lowered → 75.0. Raise/lower/plates checks unchanged. Screenshot: subjects slightly larger.
+- Next: [Rangga] T-108, hold left click to expose.
+
+## 2026-11-28 — Decision: photo stays 16:9
+- Decisions: [Rangga] **The developed photo stays the full 16:9 frame**, not circular, even though the aiming view is a round hole.
+- Consequence: things just outside the hole (left/right edges) still end up in the photo. Watch for this in playtests; scoring (T-114) checks the photo frame, not the hole, so a subject outside the hole can still count as "in frame".
+- Next: [Rangga] T-108, hold left click to expose.
+
+## 2026-11-28 — Design change: view from inside the box
+- Did: [Rangga] Rewrote camera/viewfinder.gd. Removed the placeholder hands/box and the edge vignette. Raising the camera now shows pure black with a round hole in the center (radial GradientTexture2D drawn in a centered square so it stays circular on any window shape; diameter 92% of screen height; outer 18% of the radius fades clear → black). On raise, the hole closes in from beyond the screen diagonal while fading in (ease on raise_t); lowering reverses it. Plate icons stay top right, drawn on the black.
+- Decisions: [Rangga] **Decision (team-approved): the player looks from inside the pinhole box**, so no hands while aiming and everything outside the hole is black. Replaces "viewfinder frame" and "hands holding the box" in PRD sections 4 and 5; noted in PLAN.md.
+- Result: [Rangga] Raise/lower/plates test passes unchanged; screenshot shows a round soft hole with pure black around it and readable plate icons.
+- Open (TASK.md questions): (1) T-117 hands: show them only while walking with the camera lowered, or cut? (2) The photo still captures the full 16:9 view while the player sees a circle; suggest making the developed photo circular in T-110 so it matches.
+- Next: [Rangga] T-108, hold left click to expose.
+
+## 2026-11-28 — Design change: vignette instead of viewfinder
+- Did: [Rangga] Removed the corner brackets and center mark from camera/viewfinder.gd. Raising the camera now fades in a radial vignette (GradientTexture2D, FILL_RADIAL, clear to 55% radius, ink #2F2F2F at 0.75 alpha at the edge), alpha tied to raise_t. Plate icons moved to the top-right corner, paper-filled (left) / faded (used) with ink outline so they read on the dark corner.
+- Decisions: [Rangga] **Decision (team-approved): a pinhole box has no viewfinder**, so the brackets/crosshair felt modern and off-theme. The photo is exactly the on-screen view, so no frame is needed to show what gets captured. Replaces "viewfinder frame" in PRD sections 4 and 5; noted in PLAN.md. Removing the brackets also removes the 16:9-only bracket shortcut from T-107.
+- Idea parked (not scheduled): an upside-down "ground glass" preview, historically accurate but likely confusing.
+- Result: [Rangga] Raise/lower/plates test passes unchanged; screenshot shows vignette, hands and plate icons.
+- Next: [Rangga] T-108, hold left click to expose.
+
+## 2026-11-28 — T-107 PhotoCamera raise/lower + viewfinder
+- Did: [Rangga] Added camera/photo_camera.tscn/.gd (child of Player) and camera/viewfinder.gd. Right click ("camera_raise") toggles raised; the viewfinder (CanvasLayer HUD) shows and the hands slide in over 0.2 s (tween on raise_t), and slide out then hide when lowered. Signals: raised_changed, plates_changed. Plates: max_plates 3, use_plate() spends one and returns false when empty, reset_plates() refills. Viewfinder is drawn in code: corner brackets, center mark, placeholder hands + box edge (paper fill, ink outline, 4 px at 1080p per art/STYLE.md), plate icons top right (filled = left, outline = used).
+- Decisions: [Rangga] Right click is ignored while the mouse is free, so that click only recaptures the mouse (T-106). Placeholder hands are drawn shapes until T-117.
+- Result: [Rangga] Automated test: RMB → raised, visible, raise_t 1.0; RMB again → lowered, hidden, raise_t 0.0; use_plate ×4 → true, true, true, false, plates 0; reset → 3; RMB with mouse free → not raised, mouse recaptured. Screenshots: frame, hands and plate icons render correctly at 960×540.
+- Problems / fixes: [Rangga] GDScript couldn't infer types from loops over plain arrays (`for side in [-1, 1]`) → typed loop variables. A failed script left the test running until timeout; test runs now use --quit-after. Known limit (shortcut comment in viewfinder.gd): brackets mark the window edges, which only equal the 16:9 photo's edges on 16:9 windows.
+- Next: [Rangga] T-108, hold left click to expose.
+
+## 2026-11-28 — T-106 First-person controller
+- Did: [Rangga] Added player/player.tscn + player.gd: CharacterBody3D, capsule 0.3 × 1.7 m, Head at 1.6 m with Camera3D. WASD via Input.get_vector on the T-105 actions, walk_speed 2.5 m/s, gravity via get_gravity(), move_and_slide(). Mouse look: yaw on the body, pitch on Head, clamped ±85°, mouse_sensitivity 0.002 rad/px (export, for the Phase 4 setting). Mouse captured on start and on any click while free (that click is marked handled so it can't fire the shutter); "pause" (Esc) frees it. Test scene: fixed camera replaced by Player at z = 4; Ground got a StaticBody3D + WorldBoundaryShape3D; PhotoView now follows Player/Head/Camera3D.
+- Decisions: [Rangga] Mouse look uses `screen_relative`, not `relative`. Godot 4.7 InputEventMouseMotion docs: relative is scaled by the stretch mode, so look speed would change with window size; screen_relative is recommended for captured-mouse aiming. Capture-on-click because browsers only allow pointer lock after a user gesture.
+- Result: [Rangga] Automated test: forward 1 s → 2.50 m; strafe 0.5 s → 1.25 m; stays on the floor (y = 0); 100 px mouse → −11.459° (expected −11.459°); pitch clamps at 85°; Esc → mouse visible; click → captured; photo camera matches the player camera every rendered frame.
+- Problems / fixes: [Rangga] First run turned 20% too fast (−13.75°): `relative` scaled by 1152/960 (default size vs test window) → switched to screen_relative. A "photo camera lags" reading was a test artifact (SceneTree.process_frame fires before nodes' _process).
+- Not checked: [Rangga] Real mouse/keyboard by hand, and pointer lock in the web build (do in T-118 or with T-107).
+- Next: [Rangga] T-107, PhotoCamera raise/lower and viewfinder.
+
 ## 2026-11-28 — T-105 Input map
 - Did: [Rangga] Added 9 input actions to project.godot ([input]) via a headless ProjectSettings script: move_forward (W), move_back (S), move_left (A), move_right (D), camera_raise (right mouse), shutter (left mouse), peek (E), interact (F), pause (Esc). Mouse look needs no action (read mouse motion directly in T-106). levels/test_exposure.gd now uses the "shutter" action instead of the raw left button.
 - Decisions: [Rangga] Keys use `physical_keycode` (Godot 4.7 InputEventKey docs: "meant for game input, such as WASD movement"), so WASD stays in the same place on AZERTY/other layouts. Action names follow PRD section 4 controls.

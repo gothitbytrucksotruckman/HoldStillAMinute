@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera/photo_camera.gd" id="1_cam"]
+[ext_resource type="Script" path="res://camera/viewfinder.gd" id="2_vf"]
+
+[node name="PhotoCamera" type="Node"]
+script = ExtResource("1_cam")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Viewfinder" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_vf")
