@@ -1,14 +1,18 @@
 extends Node
 ## Gaston's box camera: raise/lower (right click), plates, and hold-to-expose (left click).
 ## Owns the renderer: PhotoView (what the box sees) feeds Accumulator (the plate being exposed).
-## Peek and hand-over come in T-112+.
+## After a photo, the plate stays "in the box" until the player peeks (E) and keeps or discards it;
+## until then the shutter is blocked and a prompt says so. Hand-over (F) comes in Phase 2.
 
 signal raised_changed(raised: bool)
 signal plates_changed(plates: int)
 signal exposure_started
-signal exposure_finished(open_time: float) # the plate is ready to develop (T-111)
+signal exposure_finished(open_time: float)
 signal out_of_plates
-signal developed(rating: ExposureBand.Rating, open_time: float) # Developer's texture holds the photo
+signal plate_in_box # shutter pressed while the last photo is still undecided
+signal developed(photo: ImageTexture, rating: ExposureBand.Rating, open_time: float)
+signal photo_kept(photo: ImageTexture, rating: ExposureBand.Rating, open_time: float)
+signal photo_discarded
 
 @export var band: ExposureBand # the current job's ideal exposure; a default 2–6 s band is used if empty
 @export var view_camera: Camera3D # the player's eye; zooms in slightly while raised
@@ -20,13 +24,22 @@ var raised := false
 var plates := 0
 var exposing := false
 var last_rating := ExposureBand.Rating.GOOD
+var last_photo: ImageTexture # copy of the latest developed photo; survives the next exposure
+var last_open_time := 0.0
+var has_pending := false # a developed photo waiting for Keep / Discard
+var kept_photo: ImageTexture # the photo to hand over (F, Phase 2); discarding never refunds the plate
+var kept_rating := ExposureBand.Rating.GOOD
+var kept_open_time := 0.0
 
 @onready var photo_view: SubViewport = $PhotoView
 @onready var accumulator: SubViewport = $Accumulator
 @onready var developer: SubViewport = $Developer
 @onready var _plate: TextureRect = $Developer/Plate
 @onready var _viewfinder: Control = $HUD/Viewfinder
+@onready var _peek: Control = $HUD/Peek
+@onready var _prompt: Control = $HUD/PlatePrompt
 
+var _developing := false # the one frame between closing the shutter and the photo being copied out
 var _normal_fov := 75.0
 var _tween: Tween
 
@@ -36,6 +49,7 @@ func _ready() -> void:
 	_plate.texture = accumulator.get_texture()
 	if band == null:
 		band = ExposureBand.new()
+	_peek.decided.connect(_on_peek_decided)
 	plates = max_plates
 	_normal_fov = view_camera.fov
 	_viewfinder.visible = false
@@ -56,6 +70,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released("shutter") and exposing:
 		_close_shutter()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("peek") and not exposing:
+		peek()
+		get_viewport().set_input_as_handled()
+
+
+## Opens the peek screen: the pending photo with Keep / Discard, else the kept photo to look at.
+func peek() -> void:
+	if _developing:
+		return
+	if has_pending:
+		_peek.open(last_photo, band, last_open_time, true)
+	elif kept_photo:
+		_peek.open(kept_photo, band, kept_open_time, false)
+
+
+func _on_peek_decided(keep: bool) -> void:
+	has_pending = false
+	_prompt.pending = false
+	if keep:
+		kept_photo = last_photo
+		kept_rating = last_rating
+		kept_open_time = last_open_time
+		photo_kept.emit(kept_photo, kept_rating, kept_open_time)
+	else:
+		photo_discarded.emit()
 
 
 func _process(_delta: float) -> void:
@@ -103,6 +142,10 @@ func reset_plates() -> void:
 func _open_shutter() -> void:
 	if exposing:
 		return
+	if has_pending:
+		_prompt.warn() # "The plate is still in the box..." (no plate spent)
+		plate_in_box.emit()
+		return
 	if not use_plate():
 		# Visible cue: plate icons flash brick red. (Margot's line / a sound can hook into out_of_plates later.)
 		_viewfinder.empty_flash = 1.0
@@ -120,6 +163,8 @@ func _close_shutter() -> void:
 	exposing = false
 	accumulator.close_shutter()
 	_viewfinder.exposing = false
+	has_pending = true # set now, not after develop's await, so no new exposure can slip in
+	_prompt.pending = true
 	exposure_finished.emit(accumulator.open_time)
 	develop(accumulator.open_time)
 
@@ -132,9 +177,14 @@ func develop(open_time: float) -> void:
 	mat.set_shader_parameter("wash", band.wash(open_time))
 	mat.set_shader_parameter("seed", randf() * 100.0) # each photo gets its own grain
 	last_rating = band.rate(open_time)
+	last_open_time = open_time
+	_developing = true
 	developer.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
-	developed.emit(last_rating, open_time)
+	_developing = false
+	# Copy out of the viewport (one GPU readback per photo), so later exposures can't overwrite it.
+	last_photo = ImageTexture.create_from_image(developer.get_texture().get_image())
+	developed.emit(last_photo, last_rating, open_time)
 
 
 func _sync_plates() -> void:

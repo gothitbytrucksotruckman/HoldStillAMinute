@@ -29,6 +29,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 ## Phase 1 — Core camera (CURRENT)
 
 > Design change (2026-11-28): no viewfinder frame and no hands while aiming. Raising the camera puts the view "inside the box": pure black with a round, soft-edged hole in the center, plus plate icons (see LOG.md). Replaces "viewfinder frame" and "Gaston's hands holding the box" in PRD sections 4 and 5.
+>
+> Design change (2026-11-28): no on-screen reveal after a photo (PRD 4, step 3). The plate stays "in the box": the shutter is blocked, with an "E Peek at the plate" prompt and Gaston's warning, until the player peeks and chooses Keep or Discard.
 
 - **Target days:** 1–3
 - **Goal:** the exposure renderer, the core risk, works and runs in the browser.

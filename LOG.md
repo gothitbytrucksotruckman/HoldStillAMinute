@@ -2,6 +2,25 @@
 
 Newest entry first.
 
+## 2026-11-28 — Design change: must peek before the next photo
+- Did: [Rangga] Removed the post-photo reveal (camera/photo_reveal.gd and its node deleted). After an exposure the plate is "in the box": has_pending is set when the shutter closes (not after develop's one-frame await, so no exposure can slip in), the shutter is blocked until Keep or Discard, and no plate is spent on a blocked press. Added camera/plate_prompt.gd (HUD/PlatePrompt): while pending, a steady "[E] Peek at the plate" prompt (paper key cap + label, bottom center); a blocked shutter press shows Gaston's line "The plate is still in the box, maybe I can take a look?" above it for 1.8 s, fading over 0.7 s. Text has an ink outline so it reads on any background. New signal plate_in_box. Guard: E is ignored in the one frame while the photo is still being copied out.
+- Decisions: [Rangga] **Decision (team-approved):** the player must judge each photo (peek → Keep/Discard) before taking another; the peek screen is the only place the photo is shown. Replaces PRD section 4 step 3's "develop: the plate fades in slowly"; noted in PLAN.md. Closing the peek with E/Esc without deciding keeps the shutter blocked.
+- Result: [Rangga] Test: photo → pending, prompt shown, plates 2; shutter again → no exposure, plates still 2, plate_in_box ×1, warning shown; warning fades by 2.5 s while the prompt stays; peek + Esc → still blocked; Keep → prompt gone; shutter works again (plates 1). Screenshot: warning and prompt readable over the scene.
+- Problems / fixes: [Rangga] An edit merged the new signal's comment with the next line and hid `signal developed` (parse error); fixed.
+
+## 2026-11-28 — T-112 Peek screen
+- Did: [Rangga] Added camera/peek_screen.gd (HUD/Peek, with a Keep / Discard HBoxContainer). E ("peek") when not exposing opens it: dark backdrop, photo large on a paper card, exposure meter (three zones scaled 0 → max_time + wash_span: dark brown "too dark", green "good", paper "washed out"; white marker + "x.x s" at the open time; the current rating's label highlighted), Keep / Discard. While open: tree paused (Peek runs WHEN_PAUSED), mouse visible; closing restores the previous mouse mode. E or Esc closes without deciding (photo stays pending). photo_camera.gd: has_pending, kept_photo / kept_rating / kept_open_time, signals photo_kept and photo_discarded; peek() opens the pending photo with buttons, else the kept photo without buttons; opening stops the reveal card.
+- Decisions: [Rangga] No client satisfaction on this screen (PRD section 5). Discard never refunds the plate (PRD section 4). A new exposure replaces an undecided pending photo. Pausing during peek so the player can't walk with the mouse freed. Colors from the art/STYLE.md palette.
+- Result: [Rangga] Test: E with no photo → nothing; after a 2.5 s photo → open, buttons, paused, mouse visible, reveal hidden; Esc → closed, unpaused, still pending, mouse captured; Keep → kept 1, not pending; E again → kept photo shown without buttons; 0.7 s photo → meter at "too dark"; Discard → discarded 1, kept photo unchanged, plates 1. Screenshots match.
+- Not done: [Rangga] Keep/Discard use Godot's default button theme; restyle to line art with the UI pass.
+- Next: [Rangga] T-113, PhotoSubject node.
+
+## 2026-11-28 — T-111 Develop: save + reveal
+- Did: [Rangga] photo_camera.gd develop(): after the Developer renders, the photo is copied out with ImageTexture.create_from_image(get_image()) (one GPU readback per photo) into last_photo, plus last_open_time. Signal is now developed(photo: ImageTexture, rating, open_time). Added camera/photo_reveal.gd (HUD/Reveal): a centered photo card (half screen width, 16:9, warm paper border, ink outline) appears in 0.3 s as blank paper, the image emerges over 2.5 s (sine ease-in: slow start), holds 1.5 s, fades out in 0.4 s. Ignores the mouse and doesn't block play.
+- Decisions: [Rangga] The copy makes each photo independent of the next exposure (needed for Keep/Discard and the Album). Timings are exports for tuning.
+- Result: [Rangga] Test: 2.5 s exposure → developed(ImageTexture 640×360, GOOD, 2.52); t+0.75 s card shown, develop_t 0.04; t+3.3 s develop_t 1.00; t+5.3 s hidden. Second (dark) exposure: first photo mean 0.630 before and after, second 0.070, different objects. Screenshots: blank plate with a faint table, then the full old photo with the walker's ghost.
+- Next: [Rangga] T-112, peek screen (E).
+
 ## 2026-11-28 — T-110 Old-photo shader
 - Did: [Rangga] Extended shaders/photo.gdshader (the develop pass): exposure (T-109) → grayscale (luma 0.299/0.587/0.114) → contrast 1.1 → overexposure wash → per-texel grain (hash, amount 0.07) → round vignette (aspect-corrected for 16:9; starts at 0.45 from center, strength 0.45) → warm tint (1.0, 0.94, 0.84) multiplied onto the gray; alpha 1. All looks are shader uniforms with hint_range for tuning. photo_camera.gd sets a random `seed` per develop so every photo has its own grain.
 - Decisions: [Rangga] Grain is fixed per photo (the plate develops once), not animated. Tint is applied last, so washed-out plates fade to warm paper, not pure white.

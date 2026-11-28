@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="3_view"]
 [ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="4_acc"]
 [ext_resource type="Shader" path="res://shaders/photo.gdshader" id="5_photo"]
+[ext_resource type="Script" path="res://camera/plate_prompt.gd" id="6_prompt"]
+[ext_resource type="Script" path="res://camera/peek_screen.gd" id="7_peek"]
 
 [sub_resource type="ShaderMaterial" id="1_photo"]
 shader = ExtResource("5_photo")
@@ -41,3 +43,48 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_vf")
+
+[node name="PlatePrompt" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_prompt")
+
+[node name="Peek" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_peek")
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/Peek"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Keep" type="Button" parent="HUD/Peek/Buttons"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Keep"
+
+[node name="Discard" type="Button" parent="HUD/Peek/Buttons"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Discard"
