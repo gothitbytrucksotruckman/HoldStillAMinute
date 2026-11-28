@@ -41,6 +41,7 @@ var kept_scores := {}
 @onready var _viewfinder: Control = $HUD/Viewfinder
 @onready var _peek: Control = $HUD/Peek
 @onready var _prompt: Control = $HUD/PlatePrompt
+@onready var _hands: Control = $HUD/Hands
 
 var _developing := false # the one frame between closing the shutter and the photo being copied out
 var _normal_fov := 75.0
@@ -127,9 +128,11 @@ func set_raised(value: bool) -> void:
 		_viewfinder.visible = true
 		_tween.tween_property(_viewfinder, "raise_t", 1.0, raise_time)
 		_tween.parallel().tween_property(view_camera, "fov", fov, raise_time)
+		_tween.parallel().tween_property(_hands, "hide_t", 1.0, raise_time) # inside the box: no hands
 	else:
 		_tween.tween_property(_viewfinder, "raise_t", 0.0, raise_time)
 		_tween.parallel().tween_property(view_camera, "fov", fov, raise_time)
+		_tween.parallel().tween_property(_hands, "hide_t", 0.0, raise_time)
 		_tween.tween_callback(_viewfinder.hide)
 	raised_changed.emit(raised)
 

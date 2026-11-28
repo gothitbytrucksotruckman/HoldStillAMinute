@@ -31,14 +31,13 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 
 ### Art for Phase 1
 - [x] T-116 | Redraw crowd sprite with a thicker line (static placeholder; no idle/walk frames by decision) | Rangga | done
-- [ ] T-117 | Placeholder first-person hands holding the box (line art, art/STYLE.md screen-space rules) | Rangga | blocked (hands no longer shown while aiming; keep for lowered state or cut? see questions)
+- [x] T-117 | First-person hands holding the box (characters/hands-ui.png, bottom right while lowered) | Rangga | done
 
 ### Close
 - [x] T-118 | Run the Phase 1 "Done when" checks in the web build and record results in LOG.md | Rangga | done (all 4 pass)
 
 ## Blocked / questions
 
-- T-117: hands are gone from the aiming view. Show them while walking with the camera lowered, or cut the hands entirely?
 
 - Owners default to Rangga; reassign as needed (art tasks T-116, T-117 especially).
 - Which tester also handles content tasks (PRD "Still open").

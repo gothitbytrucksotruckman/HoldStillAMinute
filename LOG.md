@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-117 Hands UI
+- Did: [Rangga] Added camera/hands_ui.gd (HUD/Hands, drawn behind the other HUD layers) showing characters/hands-ui.png (team art; 1791×2537 canvas, transparent; drawn part x 284–1791, y 1127–2537). Only that region is drawn (draw_texture_rect_region), anchored to the bottom-right corner at 45% of the screen height; texture filter LINEAR_WITH_MIPMAPS and import mipmaps on so the large drawing stays smooth when shown small. PhotoCamera tweens hide_t 0 → 1 with the raise (hands slide below the screen while the hole closes) and back on lowering.
+- Decisions: [Rangga] Hands answer the T-117 question: shown only while walking with the box lowered; never while aiming (view is from inside the box).
+- Result: [Rangga] Test at 1152×648: lowered → hide_t 0, hands + box in the bottom-right corner, no overlap with the bottom-center peek prompt; raised → hide_t 1, no hands, hole view unchanged.
+- Next: [Rangga] All Phase 1 tasks done; close Phase 1 on approval.
+
 ## 2026-11-28 — T-118 Phase 1 done-checks
 - Did: [Rangga] levels/test_exposure.gd now runs the real photo flow on start (raise at 2 s, 3 s exposure through PhotoCamera while the walker walks, develop, score, open the peek screen) and prints one "PHASE 1 CHECK" line. Ran it on desktop (1152×648) and in a debug web export (--export-debug "Web", Chromium, local server, pane visible).
 - Results: [Rangga] **All four checks PASS.**

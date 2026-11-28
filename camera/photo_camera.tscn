@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://camera/plate_prompt.gd" id="6_prompt"]
 [ext_resource type="Script" path="res://camera/peek_screen.gd" id="7_peek"]
 [ext_resource type="Script" path="res://scoring/exposure_scorer.gd" id="8_scorer"]
+[ext_resource type="Script" path="res://camera/hands_ui.gd" id="9_hands"]
+[ext_resource type="Texture2D" path="res://characters/hands-ui.png" id="10_hands_tex"]
 
 [sub_resource type="ShaderMaterial" id="1_photo"]
 shader = ExtResource("5_photo")
@@ -37,6 +39,17 @@ grow_vertical = 2
 expand_mode = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Hands" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_hands")
+texture = ExtResource("10_hands_tex")
 
 [node name="Viewfinder" type="Control" parent="HUD"]
 layout_mode = 3
