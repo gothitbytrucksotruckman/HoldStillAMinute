@@ -2,6 +2,50 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-007 / T-008 done
+- Did: [Rangga] Confirmed Godot 4.7.2.stable on every team machine (T-007). Created the git repo, pushed to the shared remote, team agreed on branch-per-feature with a daily merge (T-008).
+- Decisions: [Rangga] None new.
+- Problems / fixes: [Rangga] None reported.
+- Next: [Rangga] T-014, Phase 0 done-checks. T-009 (itch.io upload, Asher) still open.
+
+## 2026-11-28 — T-013 Line-art style sheet
+- Did: [Rangga] Wrote art/STYLE.md: line rules, world-sprite scale, screen-space art sizes, palette, file checklist.
+- Decisions: [Rangga] World sprites: 512 px = 1.7 m, 6 px line, one `pixel_size` = 0.00332 for every character (follows from T-012: line must stay ≥ 1.5 px on a 1080p screen to ~10 m at Godot's default 75° FOV). Hands/portraits/UI: drawn at 2×, 8 px line (4 px on screen). Ink `#2F2F2F`, no pure white (use `#E7E7E7`), since unshaded sprites look brighter than the lit world.
+- Decisions: [Rangga] Palette = 14 colors sampled from the most used Quaternius material colors in levels/assets (headless script over all imported FBX), so 2D matches 3D (PRD section 6).
+- Problems / fixes: [Rangga] characters/crowd.png doesn't follow the sheet yet (2138 px tall, ~10 px line, pure white fill); redraw it before Phase 1 sprite work. Skin tones still to be added.
+- Next: [Rangga] T-014, Phase 0 done-checks.
+
+## 2026-11-28 — T-012 Billboard test (crowd sprite)
+- Did: [Rangga] Built levels/test_billboard.tscn: three Sprite3D "crowd" figures (characters/crowd.png), House1, a 1.7 m reference capsule. Rendered from front, side (90°), high angle and close-up.
+- Settings (checked in Godot 4.7 SpriteBase3D docs): `billboard = 2` (BaseMaterial3D.BILLBOARD_FIXED_Y: turns to face the camera but stays upright), `alpha_cut = 1` (ALPHA_CUT_DISCARD: no transparency sorting issues between overlapping sprites), `pixel_size = 0.000795` (figure is 2138 px tall in the PNG → 1.7 m), sprite y = 0.849 so the feet touch the ground. Texture import: mipmaps/generate = true.
+- Result: [Rangga] Billboarding works from every angle, stays upright from above, matches 1.7 m, and is correctly hidden behind 3D geometry (porch railing).
+- Problems / fixes: [Rangga] **The outline disappears beyond ~2 m.** The PNG is 1791×2537 with a ~10 px line; on screen the figure is ~100 px tall, so the line shrinks below 1 px. Mipmaps help a little, not enough. Fix is in the art, not the engine: draw lines ~3× thicker, or export sprites smaller (e.g. ~512 px tall) with the line kept ~4–6 px at that size. Sprites are unshaded (default), so they read pure white next to the lit house; revisit with the shared palette (T-013).
+- Next: [Rangga] T-013, line-art style sheet (line weight from this result).
+
+## 2026-11-28 — CREDITS.md format
+- Did: [Rangga] Replaced the per-pack lines with one "3D models: Quaternius (CC0)" credit.
+- Decisions: [Rangga] All 3D models come from several Quaternius packs (all CC0, credit optional), so one creator-level credit covers them.
+- Next: [Rangga] T-012, art style test sprite.
+
+## 2026-11-28 — T-011 skipped
+- Did: [Rangga] Skipped the Kenney test import. levels/assets has only Quaternius packs (Buildings, Foods, InteriornFurniture, TreesnNature).
+- Decisions: [Rangga] Kenney is a backup source (PRD section 6); if a Kenney model is added later, test its import scale first, the same way as T-010.
+- Problems / fixes: [Rangga] CREDITS.md listed Kenney Nature Kit but no Kenney asset is in the project; removed that line.
+- Next: [Rangga] T-012, art style test sprite.
+
+## 2026-11-28 — T-010 Quaternius test import
+- Did: [Rangga] Test model: House1.fbx (Quaternius Simple Building Pack, levels/assets/Buildings/.../FBX/). FBX imported by Godot's built-in FBX importer with no errors. Measured mesh bounds headless, then rendered levels/test_import.tscn (house + 1.7 m capsule as a person marker + ground) to check by eye.
+- Result: [Rangga] At import scale 1.0 the two-storey house is 2.6 × 3.2 × 3.9 m; the 1.7 m marker reaches the eaves (too small). At **nodes/root_scale = 2.5** it is 6.4 × 7.9 × 9.7 m and the marker is door height. Set in House1.fbx.import (Import dock → Root Scale).
+- Decisions: [Rangga] Scale 2.5 for this pack's buildings, pending a check on 1–2 more buildings before applying it to the rest. levels/test_import.tscn kept as the scale-reference scene.
+- Problems / fixes: [Rangga] Quaternius Foods pack (Apple.fbx) imports at ~0.8 m wide at scale 1.0, so it will need about 0.1; it is not listed in CREDITS.md yet.
+- Next: [Rangga] T-011, Kenney prop test import.
+
+## 2026-11-28 — T-010 follow-up: building scale check
+- Did: [Rangga] Measured 4 more buildings at scale 1.0 from both Buildings folders: Building4 (5.5 m tall, 4 storeys), Building1_Small (4.7 m, 3 storeys), 1Story_Mat (1.7 m), 2Story_Mat (2.7 m). Lined them up in levels/test_import.tscn with 1.7 m markers.
+- Result: [Rangga] All were too small by the same factor (~2.4–2.5 for ~3–3.5 m per storey). Set **nodes/root_scale = 2.5 on all 35 building .fbx.import files** in levels/assets/Buildings (both folders) and reimported headless. Re-render: every marker fits its door.
+- Decisions: [Rangga] One import scale (2.5) for all Quaternius buildings.
+- Problems / fixes: [Rangga] Folder FBX-20261128T120858Z (the *_Mat buildings) has a different style from Simple Building Pack; confirm which Quaternius pack it is and add it to CREDITS.md. Editor was open during the reimport: Reimport in the editor if anything still looks small.
+
 ## 2026-11-27 23:50 — TASK.md owners
 - Did: [Rangga] Reassigned Phase 0 owners: T-007, T-008, T-010 to T-014 → Rangga; T-009 (itch.io upload) → Asher.
 - Decisions: [Rangga] Owners confirmed by the team lead; removed the "owner mapping assumed" question from TASK.md.
