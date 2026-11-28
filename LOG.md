@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-101 Exposure test scene
+- Did: [Rangga] Built levels/test_exposure.tscn: ground, still prop (Table_RoundSmall + Houseplant_1 on top, like the opening's vase), a crowd sprite walking back and forth behind it (characters/test_walker.gd: ±3 m at 1.2 m/s, flips to face its direction), sun, environment, fixed camera at eye height (1.6 m), 4 m away.
+- Result: [Rangga] Ran it and captured two frames 1.5 s apart: walker moved 1.8 m (matches 1.2 m/s), prop unchanged, walker correctly hidden behind the table. No errors.
+- Decisions: [Rangga] InteriornFurniture pack imports too large (Chair_1 1.77 m, Table_RoundSmall 1.15 m tall). Set nodes/root_scale = 0.6 on Table_RoundSmall and Houseplant_1 only (table now 0.69 m, plant 0.43 m). Rest of the pack still at 1.0: check 2 more and apply pack-wide before using other furniture.
+- Problems / fixes: [Rangga] Work happened on main; per PLAN, Phase 1 work should go on a feature branch (e.g. feature/exposure-spike) before committing.
+- Next: [Rangga] T-102, SubViewport second camera.
+
 ## 2026-11-28 — Phase 1 tasks created
 - Did: [Rangga] Replaced TASK.md with Phase 1 (Core camera) tasks T-101 to T-118. Phase 0's task list is recorded in the entries below.
 - Decisions: [Rangga] Exposure-renderer spike first (T-101 to T-104), as PRD section 7 says. Exposure-mode setting (hold vs click) left to Phase 4 settings. Owners default to Rangga until reassigned.

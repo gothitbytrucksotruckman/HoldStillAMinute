@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://characters/crowd.png" id="1_crowd"]
+[ext_resource type="Script" path="res://characters/test_walker.gd" id="2_walker"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Table_RoundSmall.fbx" id="3_table"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_1.fbx" id="4_plant"]
+
+[sub_resource type="PlaneMesh" id="1_ground"]
+size = Vector2(30, 30)
+
+[sub_resource type="Environment" id="2_env"]
+background_mode = 1
+background_color = Color(0.75, 0.8, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
+
+[node name="TestExposure" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("1_ground")
+
+[node name="StillProp" type="Node3D" parent="."]
+
+[node name="Table" parent="StillProp" instance=ExtResource("3_table")]
+
+[node name="Plant" parent="StillProp" instance=ExtResource("4_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.688, 0)
+
+[node name="Walker" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, -1.5)
+pixel_size = 0.000795
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("1_crowd")
+script = ExtResource("2_walker")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("2_env")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 1.6, 4)
+current = true
