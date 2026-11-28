@@ -2,6 +2,22 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-109 Exposure band
+- Did: [Rangga] Added camera/exposure_band.gd (class_name ExposureBand, Resource): min_time 2.0 s, max_time 6.0 s, wash_span 4.0 s; rate() → TOO_DARK / GOOD / WASHED_OUT; brightness() = open_time / min_time (capped at 1); wash() = 0 inside the band, rising to 1 over wash_span past max_time. Added shaders/photo.gdshader (develop pass: rgb × brightness, then mix toward white by wash × 0.92 so a ruined plate keeps a faint trace; alpha forced to 1). PhotoCamera got a Developer SubViewport (640×360, renders once per develop via UPDATE_ONCE) showing the accumulator through that shader; `band` export (defaults to 2–6 s), develop(open_time) runs after each exposure, last_rating, signal developed(rating, open_time). Test scene's right preview now shows the developed photo.
+- Decisions: [Rangga] Exposure is judged from open time only (PRD "Exposure = total open time compared to the job's ideal range"), not from pixels. Default band 2–6 s (PRD example) until client jobs set their own in Phase 2. Linear darkening below the band so "half the time = half as bright" is easy to read.
+- Result: [Rangga] Band table: 0.5 s → TOO_DARK 0.25; 2/4/6 s → GOOD; 8 s → WASHED_OUT wash 0.5; 10 s+ → wash 1. Same plate developed at 1/4/8/14 s → mean luminance 0.362 / 0.724 / 0.850 / 0.979, alpha 1.00. Real 1 s exposure through the controls → developed(TOO_DARK, 1.0). Images: 1 s dim, 8 s faded; walker ghost visible in both.
+- Next: [Rangga] T-110, old-photo shader (into shaders/photo.gdshader).
+
+## 2026-11-28 — Fix: visible "out of plates" cue
+- Problems / fixes: [Rangga] Reported: pressing the shutter with no plates showed nothing (T-108 only emitted the out_of_plates signal). Now the plate icons flash brick red (#A34A3B, art/STYLE.md palette) and fade back over 0.5 s (viewfinder.empty_flash, tweened by photo_camera.gd). The signal stays for a later Margot line or sound.
+- Result: [Rangga] Test: 4th press → no exposure, signal ×1, flash 0.87 right after, 0.0 after 0.7 s; screenshot shows three red plate icons.
+
+## 2026-11-28 — T-108 Hold to expose
+- Did: [Rangga] PhotoCamera now owns the renderer: PhotoView and Accumulator moved into camera/photo_camera.tscn (PhotoView.source_camera set from view_camera in _ready); test scene previews point at Player/PhotoCamera/*. Hold "shutter" (left click) while raised → spends a plate and opens the accumulator; release → closes it. Lowering the box mid-exposure ends it. No plate → no exposure, emits out_of_plates. New signals: exposure_started, exposure_finished(open_time), out_of_plates. Open time comes from Accumulator.open_time. Ticking dial (bottom right, paper on black) while open: one turn per second in 4 discrete ticks. test_exposure.gd: manual exposure removed (the real controls handle it); info line shows plates.
+- Decisions: [Rangga] The dial only shows time passing, not a target: the "too dark / good / washed out" judgment stays on the peek screen (PRD 5: satisfaction is revealed later), and T-109 sets the band. Shutter ignored while the mouse is free or the box is lowered.
+- Result: [Rangga] Automated test: shutter while lowered → nothing, plates 3; hold 1.5 s raised → exposing, plates 2, open_time 1.50; release → exposure_finished(1.52); 3 exposures → plates 0; 4th press → no exposure, out_of_plates ×1; lowering mid-exposure → closed, exposure_finished fired. Auto exposure test still runs (180 frames, 60 FPS).
+- Next: [Rangga] T-109, exposure band.
+
 ## 2026-11-28 — Slight zoom while raised
 - Did: [Rangga] camera/photo_camera.gd: new exports view_camera (set to Player/Head/Camera3D in player.tscn) and raised_fov_scale = 0.87. Raising tweens the eye camera's FOV 75° → 65.25° in parallel with the hole closing (0.2 s); lowering tweens it back.
 - Decisions: [Rangga] Looking from inside the box sits a little further back, so the view narrows slightly (team request). The photo camera copies the eye camera's FOV every frame, so **the photo zooms the same amount**: what's in the hole is what's photographed (center), and the 16:9 photo still shows a bit beyond the hole at the sides.

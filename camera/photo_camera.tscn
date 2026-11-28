@@ -2,9 +2,33 @@
 
 [ext_resource type="Script" path="res://camera/photo_camera.gd" id="1_cam"]
 [ext_resource type="Script" path="res://camera/viewfinder.gd" id="2_vf"]
+[ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="3_view"]
+[ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="4_acc"]
+[ext_resource type="Shader" path="res://shaders/photo.gdshader" id="5_photo"]
+
+[sub_resource type="ShaderMaterial" id="1_photo"]
+shader = ExtResource("5_photo")
 
 [node name="PhotoCamera" type="Node"]
 script = ExtResource("1_cam")
+
+[node name="PhotoView" parent="." instance=ExtResource("3_view")]
+
+[node name="Accumulator" parent="." node_paths=PackedStringArray("source") instance=ExtResource("4_acc")]
+source = NodePath("../PhotoView")
+
+[node name="Developer" type="SubViewport" parent="."]
+size = Vector2i(640, 360)
+render_target_update_mode = 0
+
+[node name="Plate" type="TextureRect" parent="Developer"]
+material = SubResource("1_photo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
