@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-102 Photo camera SubViewport
+- Did: [Rangga] Created branch feature/exposure-spike. Added camera/photo_view.tscn + photo_view.gd: a 640×360 SubViewport (render_target_update_mode = 4, UPDATE_ALWAYS) with a PhotoCamera that copies the source camera's global transform, fov, near and far every frame (process_priority = 100 so it runs after movement). Added it to levels/test_exposure.tscn with a test-only corner preview (levels/test_preview.gd).
+- Docs checked (Godot 4.7 SubViewport / Viewport): a SubViewport with no world_3d set uses its parent's World3D (find_world_3d searches ancestors), so it renders the same scene. get_texture() must be read after RenderingServer.frame_post_draw. render_target_clear_mode is documented as "intended for 2D usage".
+- Result: [Rangga] Photo image is 640×360; framing matches the main view; after moving and turning the main camera, the photo camera follows (transforms equal, fov 75/75). No errors.
+- Decisions: [Rangga] Because clear mode is 2D-only per the docs, T-103 should expect the "never-clear viewport" method to fail for 3D and try ping-pong accumulation as the main option.
+- Next: [Rangga] T-103, accumulation buffer.
+
 ## 2026-11-28 — T-101 Exposure test scene
 - Did: [Rangga] Built levels/test_exposure.tscn: ground, still prop (Table_RoundSmall + Houseplant_1 on top, like the opening's vase), a crowd sprite walking back and forth behind it (characters/test_walker.gd: ±3 m at 1.2 m/s, flips to face its direction), sun, environment, fixed camera at eye height (1.6 m), 4 m away.
 - Result: [Rangga] Ran it and captured two frames 1.5 s apart: walker moved 1.8 m (matches 1.2 m/s), prop unchanged, walker correctly hidden behind the table. No errors.

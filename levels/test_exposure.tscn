@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://characters/test_walker.gd" id="2_walker"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Table_RoundSmall.fbx" id="3_table"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_1.fbx" id="4_plant"]
+[ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="5_view"]
+[ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(30, 30)
@@ -44,3 +46,15 @@ environment = SubResource("2_env")
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 1.6, 4)
 current = true
+
+[node name="PhotoView" parent="." node_paths=PackedStringArray("source_camera") instance=ExtResource("5_view")]
+source_camera = NodePath("../Camera3D")
+
+[node name="Preview" type="TextureRect" parent="." node_paths=PackedStringArray("viewport")]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 336.0
+offset_bottom = 196.0
+expand_mode = 1
+script = ExtResource("6_preview")
+viewport = NodePath("../PhotoView")
