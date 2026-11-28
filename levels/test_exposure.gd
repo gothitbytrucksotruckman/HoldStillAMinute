@@ -1,7 +1,7 @@
 extends Node3D
 ## Test-only driver for the exposure spike (desktop and web):
 ## - On start: waits 2 s, runs a 3 s exposure, prints FPS and image checks to the console.
-## - Hold left mouse button: manual exposure. The right preview shows the plate.
+## - Hold "shutter" (left mouse): manual exposure. The right preview shows the plate.
 
 const AUTO_DELAY := 2.0
 const AUTO_LENGTH := 3.0
@@ -28,11 +28,12 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and _auto_done:
-		if event.pressed:
-			_acc.open_shutter()
-		else:
-			_acc.close_shutter()
+	if not _auto_done:
+		return
+	if event.is_action_pressed("shutter"):
+		_acc.open_shutter()
+	elif event.is_action_released("shutter"):
+		_acc.close_shutter()
 
 
 func _report() -> void:

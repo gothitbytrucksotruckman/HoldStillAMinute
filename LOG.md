@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-105 Input map
+- Did: [Rangga] Added 9 input actions to project.godot ([input]) via a headless ProjectSettings script: move_forward (W), move_back (S), move_left (A), move_right (D), camera_raise (right mouse), shutter (left mouse), peek (E), interact (F), pause (Esc). Mouse look needs no action (read mouse motion directly in T-106). levels/test_exposure.gd now uses the "shutter" action instead of the raw left button.
+- Decisions: [Rangga] Keys use `physical_keycode` (Godot 4.7 InputEventKey docs: "meant for game input, such as WASD movement"), so WASD stays in the same place on AZERTY/other layouts. Action names follow PRD section 4 controls.
+- Result: [Rangga] Runtime check: every key/button triggers its action (all 9 true), W does not trigger "shutter". project.godot diff = 48 added lines only. Test scene still runs (180 frames, 60 FPS, no errors).
+- Problems / fixes: [Rangga] The Godot editor was open while project.godot was written from outside: reload the project in the editor (Project → Reload Current Project) before saving there, or the editor may overwrite the new [input] section.
+- Next: [Rangga] T-106, first-person controller.
+
 ## 2026-11-28 — T-104 Exposure spike in the web build
 - Did: [Rangga] Added levels/test_exposure.gd (test-only): waits 2 s, runs a 3 s exposure, prints an "EXPOSURE TEST" line (frames, open time, avg FPS, buffer format, mean luminance); on-screen FPS line; hold left mouse for manual exposures after. Exported to web and ran it in Chromium (local server).
 - Result: [Rangga] **PASS.** Web: 180 frames in 3.00 s = 60 FPS (browser frame cap), buffer format 11 (RGBAH, so use_hdr_2d works in WebGL 2 / Compatibility), mean luminance 0.704 vs desktop 0.702, ghost visible in the plate preview, no errors. Desktop: 60 FPS, 0.702.
