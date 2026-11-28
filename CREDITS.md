@@ -2,3 +2,12 @@
 
 ## 3D models
 Quaternius (CC0) - https://quaternius.com
+
+## Wind Audio
+https://freesound.org/people/Borgory/sounds/751473/
+https://freesound.org/people/dhallcomposer/sounds/697217/
+https://freesound.org/people/Cinetony/sounds/575380/
+
+## Audio Theme
+https://musopen.org/music/44070-gnossiennes-no-1/ (Edward Rosser)
+https://musopen.org/music/8010-3-gymnopedies/ (Edward Rosser)
