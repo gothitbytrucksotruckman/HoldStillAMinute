@@ -12,7 +12,7 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 - [x] T-203 | Job judging: rules (e.g. bernard ≥ 0.8, passersby ≤ 0.2) + exposure in band → happy / unhappy / funny reaction; scorer must handle several subjects sharing one id | Rangga | done
 
 ### Dialogue
-- [ ] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | todo
+- [x] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | done
 - [ ] T-205 | Dialogue data in data/dialogue (JSON): format + Bernard's lines (intro, hint, happy, unhappy, funny, retry) | Rangga | todo
 
 ### Talking to clients
