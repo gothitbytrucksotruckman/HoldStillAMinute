@@ -13,7 +13,7 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 - [x] T-104 | Web check of the spike: export, measure FPS in the browser; if slow, lower resolution or accumulate every 2nd frame | Rangga | done
 
 ### Player and camera input
-- [ ] T-105 | Input map: WASD, mouse look, right click, left click, E, F, Esc | Rangga | todo
+- [x] T-105 | Input map: WASD, mouse look, right click, left click, E, F, Esc | Rangga | done
 - [ ] T-106 | First-person controller: WASD movement, mouse look, mouse capture (Esc releases) | Rangga | todo
 - [ ] T-107 | PhotoCamera: raise/lower on right click, viewfinder frame, placeholder hands, 3 plate icons | Rangga | todo
 - [ ] T-108 | Hold left click to expose: open/close shutter, ticking indicator, track total open time, use one plate | Rangga | todo
