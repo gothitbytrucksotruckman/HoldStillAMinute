@@ -21,6 +21,23 @@ var max_plates := 3:
 		max_plates = v
 		queue_redraw()
 
+var exposing := false: # shows the ticking dial
+	set(v):
+		exposing = v
+		queue_redraw()
+var open_time := 0.0:
+	set(v):
+		open_time = v
+		queue_redraw()
+
+var empty_flash := 0.0: # 1 -> 0 after trying to expose with no plates left
+	set(v):
+		empty_flash = v
+		queue_redraw()
+
+const TICKS_PER_SECOND := 4 # the dial hand jumps in steps, like a clock ticking
+const WARN := Color("#A34A3B") # brick red, art/STYLE.md palette
+
 var _hole: GradientTexture2D
 
 
@@ -61,5 +78,17 @@ func _draw() -> void:
 	var ph := 34.0 * k
 	for i in max_plates:
 		var r := Rect2(s.x - m - (max_plates - i) * (pw + 12.0 * k), m, pw, ph)
-		draw_rect(r, Color(PAPER, fade.a if i < plates else fade.a * 0.25))
+		var fill := Color(PAPER, fade.a if i < plates else fade.a * 0.25)
+		draw_rect(r, fill.lerp(Color(WARN, fade.a), empty_flash))
 		draw_rect(r, Color(INK, fade.a), false, 2.0 * k)
+
+	# Ticking dial (bottom right) while the shutter is open: one turn per second, in discrete ticks.
+	# It shows that time is passing, not a target: the exposure meter comes with the peek (T-112).
+	if exposing:
+		var c := Vector2(s.x - m - 30.0 * k, s.y - m - 30.0 * k)
+		var rad := 26.0 * k
+		draw_arc(c, rad, 0.0, TAU, 32, PAPER, 3.0 * k)
+		var ticks := floorf(open_time * TICKS_PER_SECOND)
+		var angle := ticks / TICKS_PER_SECOND * TAU - PI / 2.0 # start at 12 o'clock
+		draw_line(c, c + Vector2.from_angle(angle) * rad * 0.8, PAPER, 3.0 * k)
+		draw_circle(c, 3.0 * k, PAPER)

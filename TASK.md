@@ -16,13 +16,13 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 - [x] T-105 | Input map: WASD, mouse look, right click, left click, E, F, Esc | Rangga | done
 - [x] T-106 | First-person controller: WASD movement, mouse look, mouse capture (Esc releases) | Rangga | done
 - [x] T-107 | PhotoCamera: raise/lower on right click, viewfinder frame, placeholder hands, 3 plate icons | Rangga | done
-- [ ] T-108 | Hold left click to expose: open/close shutter, ticking indicator, track total open time, use one plate | Rangga | todo
+- [x] T-108 | Hold left click to expose: open/close shutter, ticking indicator, track total open time, use one plate | Rangga | done
 
 ### Photo
-- [ ] T-109 | Exposure band: brightness from open time vs an ideal range (too dark / good / washed out) | Rangga | todo
-- [ ] T-110 | Old-photo shader: grayscale, grain, vignette, slight warm tint | Rangga | todo
-- [ ] T-111 | Develop: copy the result to a saved image, slow fade-in reveal | Rangga | todo
-- [ ] T-112 | Peek screen (E): photo large, exposure meter, Keep / Discard | Rangga | todo
+- [x] T-109 | Exposure band: brightness from open time vs an ideal range (too dark / good / washed out) | Rangga | done
+- [x] T-110 | Old-photo shader: grayscale, grain, vignette, slight warm tint | Rangga | done
+- [x] T-111 | Develop: copy the result to a saved image, slow fade-in reveal | Rangga | done
+- [x] T-112 | Peek screen (E): photo large, exposure meter, Keep / Discard | Rangga | done
 
 ### Scoring
 - [ ] T-113 | PhotoSubject node: id, "is still" state; crowd sprite reports moving/still | Rangga | todo
@@ -42,4 +42,3 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 
 - Owners default to Rangga; reassign as needed (art tasks T-116, T-117 especially).
 - Which tester also handles content tasks (PRD "Still open").
-- Ideal exposure range for the test scene: start at 2.0–6.0 s (PRD example), tune in T-109.

@@ -4,9 +4,7 @@
 [ext_resource type="Script" path="res://characters/test_walker.gd" id="2_walker"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Table_RoundSmall.fbx" id="3_table"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_1.fbx" id="4_plant"]
-[ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="5_view"]
 [ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
-[ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="7_acc"]
 [ext_resource type="Script" path="res://levels/test_exposure.gd" id="8_test"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="9_player"]
 
@@ -57,9 +55,6 @@ environment = SubResource("2_env")
 [node name="Player" parent="." instance=ExtResource("9_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
-[node name="PhotoView" parent="." node_paths=PackedStringArray("source_camera") instance=ExtResource("5_view")]
-source_camera = NodePath("../Player/Head/Camera3D")
-
 [node name="Preview" type="TextureRect" parent="." node_paths=PackedStringArray("viewport")]
 offset_left = 16.0
 offset_top = 16.0
@@ -67,10 +62,7 @@ offset_right = 336.0
 offset_bottom = 196.0
 expand_mode = 1
 script = ExtResource("6_preview")
-viewport = NodePath("../PhotoView")
-
-[node name="Accumulator" parent="." node_paths=PackedStringArray("source") instance=ExtResource("7_acc")]
-source = NodePath("../PhotoView")
+viewport = NodePath("../Player/PhotoCamera/PhotoView")
 
 [node name="AccPreview" type="TextureRect" parent="." node_paths=PackedStringArray("viewport")]
 offset_left = 352.0
@@ -79,7 +71,7 @@ offset_right = 672.0
 offset_bottom = 196.0
 expand_mode = 1
 script = ExtResource("6_preview")
-viewport = NodePath("../Accumulator")
+viewport = NodePath("../Player/PhotoCamera/Developer")
 
 [node name="Info" type="Label" parent="."]
 offset_left = 16.0

@@ -1,12 +1,15 @@
 extends Node3D
 ## Test-only driver for the exposure spike (desktop and web):
-## - On start: waits 2 s, runs a 3 s exposure, prints FPS and image checks to the console.
-## - Hold "shutter" (left mouse): manual exposure. The right preview shows the plate.
+## - On start: waits 2 s, runs a 3 s exposure straight on the accumulator (no plate used), prints FPS
+##   and image checks to the console.
+## - After that, play normally: right click raises the box, hold left click to expose.
+##   The left preview is the live photo view, the right one the plate.
 
 const AUTO_DELAY := 2.0
 const AUTO_LENGTH := 3.0
 
-@onready var _acc: SubViewport = $Accumulator
+@onready var _cam: Node = $Player/PhotoCamera
+@onready var _acc: SubViewport = $Player/PhotoCamera/Accumulator
 @onready var _label: Label = $Info
 
 var _t := 0.0
@@ -22,18 +25,9 @@ func _process(delta: float) -> void:
 			_acc.close_shutter()
 			_auto_done = true
 			_report()
-	_label.text = "FPS %d | frame %.1f ms | shutter %s | n=%d  t=%.2fs" % [
+	_label.text = "FPS %d | frame %.1f ms | shutter %s | n=%d  t=%.2fs | plates %d" % [
 		Engine.get_frames_per_second(), delta * 1000.0,
-		"OPEN" if _acc.is_open else "closed", _acc.frame_count, _acc.open_time]
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not _auto_done:
-		return
-	if event.is_action_pressed("shutter"):
-		_acc.open_shutter()
-	elif event.is_action_released("shutter"):
-		_acc.close_shutter()
+		"OPEN" if _acc.is_open else "closed", _acc.frame_count, _acc.open_time, _cam.plates]
 
 
 func _report() -> void:
