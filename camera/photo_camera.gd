@@ -130,6 +130,7 @@ func develop(open_time: float) -> void:
 	var mat := _plate.material as ShaderMaterial
 	mat.set_shader_parameter("brightness", band.brightness(open_time))
 	mat.set_shader_parameter("wash", band.wash(open_time))
+	mat.set_shader_parameter("seed", randf() * 100.0) # each photo gets its own grain
 	last_rating = band.rate(open_time)
 	developer.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw

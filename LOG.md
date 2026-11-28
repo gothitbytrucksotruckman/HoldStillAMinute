@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-110 Old-photo shader
+- Did: [Rangga] Extended shaders/photo.gdshader (the develop pass): exposure (T-109) → grayscale (luma 0.299/0.587/0.114) → contrast 1.1 → overexposure wash → per-texel grain (hash, amount 0.07) → round vignette (aspect-corrected for 16:9; starts at 0.45 from center, strength 0.45) → warm tint (1.0, 0.94, 0.84) multiplied onto the gray; alpha 1. All looks are shader uniforms with hint_range for tuning. photo_camera.gd sets a random `seed` per develop so every photo has its own grain.
+- Decisions: [Rangga] Grain is fixed per photo (the plate develops once), not animated. Tint is applied last, so washed-out plates fade to warm paper, not pure white.
+- Result: [Rangga] Same plate at 1/4/8/14 s → mean luminance 0.294 / 0.629 / 0.729 / 0.828 (order kept); samples warm gray (r > g > b); corners darker than center. Images: 4 s reads as an old photograph with the walker's ghost; 14 s is warm paper with a trace of the table.
+- Next: [Rangga] T-111, develop: save the image and slow fade-in reveal.
+
 ## 2026-11-28 — T-109 Exposure band
 - Did: [Rangga] Added camera/exposure_band.gd (class_name ExposureBand, Resource): min_time 2.0 s, max_time 6.0 s, wash_span 4.0 s; rate() → TOO_DARK / GOOD / WASHED_OUT; brightness() = open_time / min_time (capped at 1); wash() = 0 inside the band, rising to 1 over wash_span past max_time. Added shaders/photo.gdshader (develop pass: rgb × brightness, then mix toward white by wash × 0.92 so a ruined plate keeps a faint trace; alpha forced to 1). PhotoCamera got a Developer SubViewport (640×360, renders once per develop via UPDATE_ONCE) showing the accumulator through that shader; `band` export (defaults to 2–6 s), develop(open_time) runs after each exposure, last_rating, signal developed(rating, open_time). Test scene's right preview now shows the developed photo.
 - Decisions: [Rangga] Exposure is judged from open time only (PRD "Exposure = total open time compared to the job's ideal range"), not from pixels. Default band 2–6 s (PRD example) until client jobs set their own in Phase 2. Linear darkening below the band so "half the time = half as bright" is easy to read.

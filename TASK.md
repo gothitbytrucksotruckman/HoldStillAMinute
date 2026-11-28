@@ -20,7 +20,7 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 
 ### Photo
 - [x] T-109 | Exposure band: brightness from open time vs an ideal range (too dark / good / washed out) | Rangga | done
-- [ ] T-110 | Old-photo shader: grayscale, grain, vignette, slight warm tint | Rangga | todo
+- [x] T-110 | Old-photo shader: grayscale, grain, vignette, slight warm tint | Rangga | done
 - [ ] T-111 | Develop: copy the result to a saved image, slow fade-in reveal | Rangga | todo
 - [ ] T-112 | Peek screen (E): photo large, exposure meter, Keep / Discard | Rangga | todo
 
