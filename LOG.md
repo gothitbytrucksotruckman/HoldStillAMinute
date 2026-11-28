@@ -2,6 +2,20 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-114 Scoring
+- Did: [Rangga] Added scoring/exposure_scorer.gd (class_name ExposureScorer) as PhotoCamera/Scorer. While active, each physics frame, for every PhotoSubject: in frame = photo camera's is_position_in_frustum (so it matches the 16:9 photo exactly); blocked = a ray from the photo camera to the subject's center hits something (player body excluded; hitting the subject's own body doesn't count); still = PhotoSubject.is_still(). In frame + not blocked + still adds the frame's delta to that id's still time. results() → id → still_time / open_time (0 if never seen). begin() / resume() (for double exposure) / stop(). last_frame keeps the per-subject booleans for the debug readout (T-115). PhotoCamera starts/stops it with the shutter and stores last_scores (and kept_scores on Keep). Test scene: table got a cylinder collider; added a tall "Screen" panel (box + collider) that the walker passes behind.
+- Docs checked (Godot 4.7 "Ray-casting"): get_world_3d().direct_space_state, PhysicsRayQueryParameters3D.create(from, to) + exclude (objects or RIDs), intersect_ray returns {} on no hit; space queries only safe in _physics_process.
+- Decisions: [Rangga] One ray to the subject's center (shortcut comment in the code: upgrade to a few sample points if half-hidden subjects feel unfair). Occluders need colliders to block.
+- Result: [Rangga] A still in the open → walker 1.0, plant 1.0; B walking → walker 0.01; C still behind the screen → walker 0.0 (in frame, still, blocked); D player facing away → both 0.0 (out of frame); E still for half then walking → walker 0.51; F real exposure via controls → last_scores plant 1.0, walker 1.0.
+- Problems / fixes: [Rangga] The table is too short to block the walker's center from eye height (ray clears it at ~1.05 m), so a taller test occluder was added.
+- Next: [Rangga] T-115, debug readout of scoring numbers.
+
+## 2026-11-28 — T-113 PhotoSubject
+- Did: [Rangga] Added scoring/photo_subject.gd (class_name PhotoSubject, Node3D): `id` (StringName, matches job rules later), joins group "photo_subjects", placed at the subject's visual center (T-114 raycasts aim there). Still/moving: auto mode measures speed from position each physics frame (still below 0.05 m/s); manual mode lets the owner set `still` for subjects that move in place (drummer, bobbing head). is_still() returns the right one. Test scene: "plant" subject on the table (y 0.75), "walker" subject on the crowd sprite.
+- Decisions: [Rangga] Auto mode by default (works for walkers, props, pets on paths) with a manual switch for in-place motion, instead of making every character report state.
+- Result: [Rangga] Test: group has plant + walker; walking → walker 1.20 m/s not still, plant 0.00 still; walker stopped → still; resumed → moving; manual mode follows `still` regardless of position.
+- Next: [Rangga] T-114, scoring per physics frame.
+
 ## 2026-11-28 — Design change: must peek before the next photo
 - Did: [Rangga] Removed the post-photo reveal (camera/photo_reveal.gd and its node deleted). After an exposure the plate is "in the box": has_pending is set when the shutter closes (not after develop's one-frame await, so no exposure can slip in), the shutter is blocked until Keep or Discard, and no plate is spent on a blocked press. Added camera/plate_prompt.gd (HUD/PlatePrompt): while pending, a steady "[E] Peek at the plate" prompt (paper key cap + label, bottom center); a blocked shutter press shows Gaston's line "The plate is still in the box, maybe I can take a look?" above it for 1.8 s, fading over 0.7 s. Text has an ink outline so it reads on any background. New signal plate_in_box. Guard: E is ignored in the one frame while the photo is still being copied out.
 - Decisions: [Rangga] **Decision (team-approved):** the player must judge each photo (peek → Keep/Discard) before taking another; the peek screen is the only place the photo is shown. Replaces PRD section 4 step 3's "develop: the plate fades in slowly"; noted in PLAN.md. Closing the peek with E/Esc without deciding keeps the shutter blocked.

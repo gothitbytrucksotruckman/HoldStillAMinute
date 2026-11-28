@@ -7,6 +7,7 @@
 [ext_resource type="Shader" path="res://shaders/photo.gdshader" id="5_photo"]
 [ext_resource type="Script" path="res://camera/plate_prompt.gd" id="6_prompt"]
 [ext_resource type="Script" path="res://camera/peek_screen.gd" id="7_peek"]
+[ext_resource type="Script" path="res://scoring/exposure_scorer.gd" id="8_scorer"]
 
 [sub_resource type="ShaderMaterial" id="1_photo"]
 shader = ExtResource("5_photo")
@@ -18,6 +19,9 @@ script = ExtResource("1_cam")
 
 [node name="Accumulator" parent="." node_paths=PackedStringArray("source") instance=ExtResource("4_acc")]
 source = NodePath("../PhotoView")
+
+[node name="Scorer" type="Node" parent="."]
+script = ExtResource("8_scorer")
 
 [node name="Developer" type="SubViewport" parent="."]
 size = Vector2i(640, 360)

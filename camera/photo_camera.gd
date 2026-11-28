@@ -30,10 +30,13 @@ var has_pending := false # a developed photo waiting for Keep / Discard
 var kept_photo: ImageTexture # the photo to hand over (F, Phase 2); discarding never refunds the plate
 var kept_rating := ExposureBand.Rating.GOOD
 var kept_open_time := 0.0
+var last_scores := {} # PhotoSubject id -> visibility 0..1 for the latest photo (ExposureScorer)
+var kept_scores := {}
 
 @onready var photo_view: SubViewport = $PhotoView
 @onready var accumulator: SubViewport = $Accumulator
 @onready var developer: SubViewport = $Developer
+@onready var scorer: ExposureScorer = $Scorer
 @onready var _plate: TextureRect = $Developer/Plate
 @onready var _viewfinder: Control = $HUD/Viewfinder
 @onready var _peek: Control = $HUD/Peek
@@ -47,6 +50,9 @@ var _tween: Tween
 func _ready() -> void:
 	photo_view.source_camera = view_camera
 	_plate.texture = accumulator.get_texture()
+	scorer.camera = photo_view.get_node("PhotoCamera")
+	if get_parent() is CollisionObject3D: # the player's own body must not block the view
+		scorer.exclude = [get_parent()]
 	if band == null:
 		band = ExposureBand.new()
 	_peek.decided.connect(_on_peek_decided)
@@ -92,6 +98,7 @@ func _on_peek_decided(keep: bool) -> void:
 		kept_photo = last_photo
 		kept_rating = last_rating
 		kept_open_time = last_open_time
+		kept_scores = last_scores
 		photo_kept.emit(kept_photo, kept_rating, kept_open_time)
 	else:
 		photo_discarded.emit()
@@ -154,6 +161,7 @@ func _open_shutter() -> void:
 		return
 	exposing = true
 	accumulator.open_shutter()
+	scorer.begin()
 	_viewfinder.exposing = true
 	_viewfinder.open_time = 0.0
 	exposure_started.emit()
@@ -162,6 +170,8 @@ func _open_shutter() -> void:
 func _close_shutter() -> void:
 	exposing = false
 	accumulator.close_shutter()
+	scorer.stop()
+	last_scores = scorer.results()
 	_viewfinder.exposing = false
 	has_pending = true # set now, not after develop's await, so no new exposure can slip in
 	_prompt.pending = true
