@@ -6,8 +6,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 | Phase | Status |
 | --- | --- |
-| 0. Setup | **CURRENT** |
-| 1. Core camera | todo |
+| 0. Setup | done (2026-11-28) |
+| 1. Core camera | **CURRENT** |
 | 2. Client loop | todo |
 | 3a. Opening + Chapter 1 | todo |
 | 3b. Chapter 2 | todo |
@@ -17,16 +17,16 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 ---
 
-## Phase 0 — Setup (CURRENT)
+## Phase 0 — Setup (done)
 
 - **Target days:** 1
 - **Goal:** a working, shared project that already exports to the web, plus proof that the art pipeline works.
 - **Deliverables:** repo; pinned Godot version; empty web export on itch.io (private); PLAN/TASK/LOG files; one test import per asset pack; art style test.
 - **Done when:**
-  - [ ] Empty web build runs in a browser.
-  - [ ] One Quaternius prop and one test sprite display correctly.
+  - [x] Empty web build runs in a browser.
+  - [x] One Quaternius prop and one test sprite display correctly.
 
-## Phase 1 — Core camera
+## Phase 1 — Core camera (CURRENT)
 
 - **Target days:** 1–3
 - **Goal:** the exposure renderer, the core risk, works and runs in the browser.

@@ -6,6 +6,7 @@
 
 # Export output (web/Windows builds); export_presets.cfg itself is committed (4.1+ keeps credentials out of it)
 /build/
+build.zip
 
 # OS files
 .DS_Store

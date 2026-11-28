@@ -2,6 +2,19 @@
 
 Newest entry first.
 
+## 2026-11-28 — Phase 1 tasks created
+- Did: [Rangga] Replaced TASK.md with Phase 1 (Core camera) tasks T-101 to T-118. Phase 0's task list is recorded in the entries below.
+- Decisions: [Rangga] Exposure-renderer spike first (T-101 to T-104), as PRD section 7 says. Exposure-mode setting (hold vs click) left to Phase 4 settings. Owners default to Rangga until reassigned.
+- Next: [Rangga] Wait for approval, then T-101.
+
+## 2026-11-28 — T-014 Phase 0 done-checks → Phase 0 closed
+- Did: [Rangga] Ran the Phase 0 "Done when" checks.
+  - **Empty web build runs in a browser: PASS.** Locally (T-005) and on itch.io, private (T-009, Asher): the boot label shows; console shows "OpenGL ES 3.0 (WebGL 2.0 …) - Compatibility" and "single-threaded, no GDExtension support".
+  - **One Quaternius prop and one test sprite display correctly: PASS.** House1.fbx at import scale 2.5 (T-010, levels/test_import.tscn); crowd.png as a Y-billboard Sprite3D at 1.7 m (T-012, levels/test_billboard.tscn).
+- Decisions: [Rangga] Phase 0 closed. CURRENT moved to Phase 1 (Core camera) in PLAN.md. T-011 (Kenney) skipped: no Kenney assets.
+- Problems / fixes: [Rangga] Carried into Phase 1: crowd.png must be redrawn to art/STYLE.md (outline vanishes past ~2 m); skin tones not defined; first-person hands not drawn yet (placeholder OK for Phase 1).
+- Next: [Rangga] Create Phase 1 tasks in TASK.md after team approval.
+
 ## 2026-11-28 — T-007 / T-008 done
 - Did: [Rangga] Confirmed Godot 4.7.2.stable on every team machine (T-007). Created the git repo, pushed to the shared remote, team agreed on branch-per-feature with a daily merge (T-008).
 - Decisions: [Rangga] None new.
