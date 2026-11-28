@@ -26,6 +26,16 @@ enum Reaction { HAPPY, UNHAPPY, FUNNY }
 const GHOST_MIN := 0.15
 
 
+## How good an accepted photo is, to keep the best one in the album (higher = better):
+## how clearly the client shows (their lowest visibility), minus how far the exposure is from the
+## middle of the band (seconds, scaled small so clarity matters most).
+func quality(scores: Dictionary, open_time: float) -> float:
+	var vals: Array = scores.get(id, [0.0])
+	var clarity: float = vals.min() if not vals.is_empty() else 0.0
+	var mid := (band.min_time + band.max_time) / 2.0
+	return clarity - absf(open_time - mid) * 0.01
+
+
 ## Judges a photo. scores = ExposureScorer.results() (id -> visibilities, one per subject).
 ## Returns {reaction: Reaction, reasons: Array[String]}; reasons feed hint dialogue, e.g.
 ## "too_dark", "washed_out", "bernard_missing", "bernard_ghost", "passersby_visible".

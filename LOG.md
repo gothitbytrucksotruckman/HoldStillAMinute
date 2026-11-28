@@ -2,6 +2,26 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-212 SaveSystem
+- Did: [Rangga] Added game/save_system.gd, autoload "SaveSystem" (registered after GameState and DialogueManager). Files: user://save/save.json (GameState.to_dict(), tab-indented) + user://save/album_<id>.png per album photo. Auto-save when a client is satisfied or the album changes, batched to one save per frame (request_save → call_deferred). Writes save.json.tmp then swaps it in. load_game() on start: restores GameState and reattaches album PNGs as textures; unreadable save → warning, fresh state, file left in place (not deleted). delete_save() for New Game. client.gd: a client already satisfied in GameState (loaded save) starts as done: no intro, F replays "happy".
+- Docs checked (Godot 4.7 "File paths in Godot projects"): user:// is always writable, also in exports; on HTML5 it is a virtual filesystem in IndexedDB.
+- Result: [Rangga] Three separate game runs: (1) satisfy Bernard with an orange test photo → 1 save, save.json + album_bernard.png written, no .tmp left; (2) new process → client bernard, satisfied, album photo loaded with the same pixel colour (0.8, 0.3, 0.1), open_time 4.5, scores kept; (3) corrupted save.json → JSON warning, starts with 0 satisfied / empty album, file kept; then cleaned up. Satisfied-from-save Bernard: started + satisfied, F plays "Magnificent...". Desktop save location: %APPDATA%/Godot/app_userdata/holdstillaminute/save.
+- Not checked: [Rangga] Saving/reloading in the web build (IndexedDB) — do in T-215 by reloading the page.
+- Next: [Rangga] T-213, Bernard's scene.
+
+## 2026-11-29 — T-211 Album entry
+- Did: [Rangga] ClientJob.quality(scores, open_time) = the client's own lowest visibility minus 0.01 × seconds away from the band's middle. client.gd: on a HAPPY hand-over, _store_in_album() writes GameState.set_album_entry(job.id, photo, rating, open_time, scores), replacing an existing entry only if the new photo's quality is higher.
+- Decisions: [Rangga] Album = accepted (HAPPY) photos only. Since a satisfied client takes no more photos, "best" only matters when a job is played again (chapter select); clarity of the client counts most, exposure closeness breaks ties.
+- Result: [Rangga] quality: 0.95 @5 s = 0.950, 0.85 @5 s = 0.850, 0.95 @3 s = 0.930. Bad photo → no album entry; accepted photo → entry with the same texture, GOOD, 5.0 s, scores; replay with a worse photo (0.82) → old entry kept; better (0.98) → replaced.
+- Next: [Rangga] T-212, SaveSystem.
+
+## 2026-11-29 — T-210 Fail and retry
+- Did: [Rangga] client.gd `_check_failed()`: if the job is started and not satisfied, plates = 0, no photo pending in the box and no kept photo → play "retry", reset_plates(), signal job_restarted. Runs after every hand-over dialogue and when a photo is discarded (camera.photo_discarded, connected once per camera).
+- Decisions: [Rangga] PRD section 4: running out restarts that client's job only, no game over. A kept or pending photo still counts as a chance, so no restart while one exists. Discard connection is CONNECT_DEFERRED: photo_discarded fires while the peek screen is still closing (and unpausing), so starting the retry dialogue right then would leave the pause state wrong.
+- Result: [Rangga] A: three bad hand-overs → plates 2, 1, then retry + refill to 3 (restarts 1). B: two bad hand-overs, last plate discarded in peek → retry line plays ("Out of plates. Back to the workshop..."), plates back to 3, game unpaused afterwards. C: 0 plates but a kept photo → no restart.
+- Note: [Rangga] The test scene's automatic Phase 1 photo (at 2 s) leaves a plate "in the box"; scripted tests now switch it off. Retire it with T-213.
+- Next: [Rangga] T-211, album entry.
+
 ## 2026-11-29 — T-209 Hand-over
 - Did: [Rangga] PhotoCamera.take_kept_photo() returns {photo, rating, open_time, scores} and clears the kept photo. characters/client.gd: once the job has started and the player holds a kept photo, the prompt reads "Hand over"; F → hand_over(): judge (ClientJob.judge on the photo's scores and open time) → HAPPY plays "happy", marks the client satisfied (client + GameState); FUNNY plays "funny"; UNHAPPY plays "unhappy_<first reason>" if written, else "unhappy". Signal photo_judged(verdict + photo) for the album (T-211). Without a photo F plays "hint" (or "happy" again once satisfied). A satisfied client no longer takes photos. Interactor now refreshes the hint text every physics frame so the prompt can change while looked at.
 - Decisions: [Rangga] Every handed-over photo is used up, good or bad (it went to the client). Only the first reason picks the reaction line; others are in the verdict for later use.
