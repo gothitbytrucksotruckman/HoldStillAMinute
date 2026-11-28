@@ -9,7 +9,7 @@ Order: the exposure renderer is the core risk, so the spike (T-101 to T-104) com
 ### Spike: exposure renderer
 - [x] T-101 | Test scene: ground, one still Quaternius prop, one crowd sprite walking a loop, fixed camera | Rangga | done
 - [x] T-102 | Second camera in a SubViewport (640×360) copying the main camera each frame | Rangga | done
-- [ ] T-103 | Accumulation buffer: running average while the shutter is open; compare "never-clear viewport" vs ping-pong, pick one | Rangga | todo
+- [x] T-103 | Accumulation buffer: running average while the shutter is open; compare "never-clear viewport" vs ping-pong, pick one | Rangga | done
 - [ ] T-104 | Web check of the spike: export, measure FPS in the browser; if slow, lower resolution or accumulate every 2nd frame | Rangga | todo
 
 ### Player and camera input

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_1.fbx" id="4_plant"]
 [ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="5_view"]
 [ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
+[ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="7_acc"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(30, 30)
@@ -58,3 +59,15 @@ offset_bottom = 196.0
 expand_mode = 1
 script = ExtResource("6_preview")
 viewport = NodePath("../PhotoView")
+
+[node name="Accumulator" parent="." node_paths=PackedStringArray("source") instance=ExtResource("7_acc")]
+source = NodePath("../PhotoView")
+
+[node name="AccPreview" type="TextureRect" parent="." node_paths=PackedStringArray("viewport")]
+offset_left = 352.0
+offset_top = 16.0
+offset_right = 672.0
+offset_bottom = 196.0
+expand_mode = 1
+script = ExtResource("6_preview")
+viewport = NodePath("../Accumulator")

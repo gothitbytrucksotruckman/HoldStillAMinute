@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-103 Accumulation buffer
+- Did: [Rangga] Added camera/exposure_accumulator.tscn/.gd and shaders/accumulate.gdshader. A 2D SubViewport (never clears, use_hdr_2d, transparent_bg) draws the PhotoView texture each frame with weight 1/n via a premultiplied-alpha shader: A_n = A_{n-1}·(n−1)/n + F_n/n. API: open_shutter() (new plate), resume() (keep adding, for double exposure later), close_shutter(); exposes frame_count and open_time. Viewport only updates while the shutter is open, so the plate holds when closed.
+- Decisions: [Rangga] **Picked "never-clear viewport"; ping-pong not needed.** The accumulator is a 2D pass (a flat TextureRect of the 3D photo), so render_target_clear_mode = Never is used as the docs intend (2D). use_hdr_2d (RGBA16, per Viewport docs) keeps tiny 1/n contributions from being lost to 8-bit rounding.
+- Result: [Rangga] Precision: still scene, 360 frames → mean luminance 0.7016 vs single frame 0.7057, max pixel diff 2/255. Ghosting: walker moving, 3.0 s (179 frames) → walker is a faint smear, table and plant stay sharp. Walker standing still → sharp.
+- Problems / fixes: [Rangga] (1) Plain alpha blending at 1/n also averaged alpha → saved image fully transparent; fixed with `render_mode blend_premul_alpha` (alpha stays ~1). (2) Alpha was still 0 until transparent_bg = true on the accumulator (an opaque viewport didn't keep its alpha channel). Alpha now ≈0.99; the photo shader (T-110) will force it to 1. (3) Image.linear_to_srgb only works on 8-bit images; not needed: accumulator values match the source directly.
+- Next: [Rangga] T-104, check the spike in the web build (HDR 2D in the browser is the main unknown).
+
 ## 2026-11-28 — T-102 Photo camera SubViewport
 - Did: [Rangga] Created branch feature/exposure-spike. Added camera/photo_view.tscn + photo_view.gd: a 640×360 SubViewport (render_target_update_mode = 4, UPDATE_ALWAYS) with a PhotoCamera that copies the source camera's global transform, fov, near and far every frame (process_priority = 100 so it runs after movement). Added it to levels/test_exposure.tscn with a test-only corner preview (levels/test_preview.gd).
 - Docs checked (Godot 4.7 SubViewport / Viewport): a SubViewport with no world_3d set uses its parent's World3D (find_world_3d searches ancestors), so it renders the same scene. get_texture() must be read after RenderingServer.frame_post_draw. render_target_clear_mode is documented as "intended for 2D usage".
