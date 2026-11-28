@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://camera/photo_view.tscn" id="5_view"]
 [ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
 [ext_resource type="PackedScene" path="res://camera/exposure_accumulator.tscn" id="7_acc"]
+[ext_resource type="Script" path="res://levels/test_exposure.gd" id="8_test"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(30, 30)
@@ -19,6 +20,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.6
 
 [node name="TestExposure" type="Node3D"]
+script = ExtResource("8_test")
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 mesh = SubResource("1_ground")
@@ -71,3 +73,9 @@ offset_bottom = 196.0
 expand_mode = 1
 script = ExtResource("6_preview")
 viewport = NodePath("../Accumulator")
+
+[node name="Info" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 204.0
+offset_right = 700.0
+offset_bottom = 230.0

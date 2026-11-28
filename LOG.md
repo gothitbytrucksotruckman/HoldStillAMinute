@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-104 Exposure spike in the web build
+- Did: [Rangga] Added levels/test_exposure.gd (test-only): waits 2 s, runs a 3 s exposure, prints an "EXPOSURE TEST" line (frames, open time, avg FPS, buffer format, mean luminance); on-screen FPS line; hold left mouse for manual exposures after. Exported to web and ran it in Chromium (local server).
+- Result: [Rangga] **PASS.** Web: 180 frames in 3.00 s = 60 FPS (browser frame cap), buffer format 11 (RGBAH, so use_hdr_2d works in WebGL 2 / Compatibility), mean luminance 0.704 vs desktop 0.702, ghost visible in the plate preview, no errors. Desktop: 60 FPS, 0.702.
+- Decisions: [Rangga] Keep 640×360 and accumulate every frame; no fallback needed. Main scene set to levels/test_exposure.tscn for Phase 1 (web build opens straight into the test; boot.tscn kept).
+- Problems / fixes: [Rangga] First web run gave 9 FPS because the browser pane was hidden (hidden tabs are throttled); rerun with the pane visible. Only tested on this machine in Chromium; 60 FPS is the cap, so headroom on weaker hardware is unknown; recheck in Firefox and a low-end laptop at the Phase 1 done-check (T-118).
+- Next: [Rangga] T-105, input map.
+
 ## 2026-11-28 — T-103 Accumulation buffer
 - Did: [Rangga] Added camera/exposure_accumulator.tscn/.gd and shaders/accumulate.gdshader. A 2D SubViewport (never clears, use_hdr_2d, transparent_bg) draws the PhotoView texture each frame with weight 1/n via a premultiplied-alpha shader: A_n = A_{n-1}·(n−1)/n + F_n/n. API: open_shutter() (new plate), resume() (keep adding, for double exposure later), close_shutter(); exposes frame_count and open_time. Viewport only updates while the shutter is open, so the plate holds when closed.
 - Decisions: [Rangga] **Picked "never-clear viewport"; ping-pong not needed.** The accumulator is a 2D pass (a flat TextureRect of the 3D photo), so render_target_clear_mode = Never is used as the docs intend (2D). use_hdr_2d (RGBA16, per Viewport docs) keeps tiny 1/n contributions from being lost to 8-bit rounding.
