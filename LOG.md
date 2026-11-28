@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-202 ClientJob resource
+- Did: [Rangga] Added jobs/job_rule.gd (class_name JobRule: subject_id, op AT_LEAST / AT_MOST, value 0..1, describe()) and jobs/client_job.gd (class_name ClientJob: id, display_name, request_text, sketch, rules: Array[JobRule], band: ExposureBand, plates, dialogue_file (JSON; keys intro/hint/happy/unhappy/funny/retry, format in T-205), finale_trick). Created jobs/bernard.tres with ResourceSaver (so the .tres format is Godot's own): rules bernard ≥ 0.80, passersby ≤ 0.20; band 3–7 s (longer than the default so the moving crowd can be erased; tune in T-213); 3 plates; dialogue res://data/dialogue/bernard.json; finale trick "Ask him to strike his statue pose".
+- Result: [Rangga] Loaded back as ClientJob with every field intact; band rates 5 s GOOD, 2 s TOO_DARK.
+- Found for T-203: ExposureScorer sums still time per id, so several subjects sharing one id (e.g. many "passersby") could score above 1. T-203 must score each subject separately and combine per id (e.g. worst case for AT_MOST, so one clear passerby fails the photo).
+- Next: [Rangga] T-203, job judging.
+
 ## 2026-11-29 — T-201 GameState autoload
 - Did: [Rangga] Added game/game_state.gd, registered as autoload "GameState" (project.godot [autoload] GameState="*res://game/game_state.gd", written via a headless ProjectSettings script; diff = that section only). Holds current_chapter, current_client, satisfied (set of client ids), unlocked_chapters, album (client id → photo, rating, open_time, scores), settings (exposure_mode hold/toggle, master/music/SFX volume, mouse_sensitivity). Methods: set_client, mark_satisfied, is_satisfied, satisfied_count, set_album_entry, unlock_chapter, reset. Signals: client_changed, client_satisfied, album_changed. to_dict()/from_dict() give JSON-safe data for SaveSystem (T-212); album photos are left out of the dict (saved as PNGs in T-212).
 - Docs checked (Godot 4.7 "Singletons (Autoload)"): an enabled autoload is reachable by name from GDScript and its node is added to the root before other scenes.

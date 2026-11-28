@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3]
+
+[ext_resource type="Script" path="res://camera/exposure_band.gd" id="1_3j1vo"]
+[ext_resource type="Script" path="res://jobs/job_rule.gd" id="2_hwwhj"]
+[ext_resource type="Script" path="res://jobs/client_job.gd" id="3_53r87"]
+
+[sub_resource type="Resource" id="Resource_nqehc"]
+script = ExtResource("1_3j1vo")
+min_time = 3.0
+max_time = 7.0
+
+[sub_resource type="Resource" id="Resource_ppjiq"]
+script = ExtResource("2_hwwhj")
+subject_id = &"bernard"
+
+[sub_resource type="Resource" id="Resource_lsl4x"]
+script = ExtResource("2_hwwhj")
+subject_id = &"passersby"
+op = 1
+value = 0.2
+
+[resource]
+script = ExtResource("3_53r87")
+id = &"bernard"
+display_name = "Bernard the Bronze"
+request_text = "Capture my art! Only me, no pigeons, no gawkers."
+rules = Array[ExtResource("2_hwwhj")]([SubResource("Resource_ppjiq"), SubResource("Resource_lsl4x")])
+band = SubResource("Resource_nqehc")
+dialogue_file = "res://data/dialogue/bernard.json"
+finale_trick = "Ask him to strike his statue pose"

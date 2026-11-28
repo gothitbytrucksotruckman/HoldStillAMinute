@@ -8,8 +8,8 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 
 ### Game data and state
 - [x] T-201 | GameState autoload: current client, satisfied clients, album (best photo per client), settings | Rangga | done
-- [ ] T-202 | ClientJob Resource: id, name, request text, rules, exposure band, plates, dialogue ids, finale_trick | Rangga | todo
-- [ ] T-203 | Job judging: rules (e.g. bernard ≥ 0.8, passersby ≤ 0.2) + exposure in band → happy / unhappy / funny reaction | Rangga | todo
+- [x] T-202 | ClientJob Resource: id, name, request text, rules, exposure band, plates, dialogue ids, finale_trick | Rangga | done
+- [ ] T-203 | Job judging: rules (e.g. bernard ≥ 0.8, passersby ≤ 0.2) + exposure in band → happy / unhappy / funny reaction; scorer must handle several subjects sharing one id | Rangga | todo
 
 ### Dialogue
 - [ ] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | todo
