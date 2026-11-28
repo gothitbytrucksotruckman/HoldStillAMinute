@@ -2,6 +2,34 @@
 
 Newest entry first.
 
+## 2026-11-28 — T-104 Exposure spike in the web build
+- Did: [Rangga] Added levels/test_exposure.gd (test-only): waits 2 s, runs a 3 s exposure, prints an "EXPOSURE TEST" line (frames, open time, avg FPS, buffer format, mean luminance); on-screen FPS line; hold left mouse for manual exposures after. Exported to web and ran it in Chromium (local server).
+- Result: [Rangga] **PASS.** Web: 180 frames in 3.00 s = 60 FPS (browser frame cap), buffer format 11 (RGBAH, so use_hdr_2d works in WebGL 2 / Compatibility), mean luminance 0.704 vs desktop 0.702, ghost visible in the plate preview, no errors. Desktop: 60 FPS, 0.702.
+- Decisions: [Rangga] Keep 640×360 and accumulate every frame; no fallback needed. Main scene set to levels/test_exposure.tscn for Phase 1 (web build opens straight into the test; boot.tscn kept).
+- Problems / fixes: [Rangga] First web run gave 9 FPS because the browser pane was hidden (hidden tabs are throttled); rerun with the pane visible. Only tested on this machine in Chromium; 60 FPS is the cap, so headroom on weaker hardware is unknown; recheck in Firefox and a low-end laptop at the Phase 1 done-check (T-118).
+- Next: [Rangga] T-105, input map.
+
+## 2026-11-28 — T-103 Accumulation buffer
+- Did: [Rangga] Added camera/exposure_accumulator.tscn/.gd and shaders/accumulate.gdshader. A 2D SubViewport (never clears, use_hdr_2d, transparent_bg) draws the PhotoView texture each frame with weight 1/n via a premultiplied-alpha shader: A_n = A_{n-1}·(n−1)/n + F_n/n. API: open_shutter() (new plate), resume() (keep adding, for double exposure later), close_shutter(); exposes frame_count and open_time. Viewport only updates while the shutter is open, so the plate holds when closed.
+- Decisions: [Rangga] **Picked "never-clear viewport"; ping-pong not needed.** The accumulator is a 2D pass (a flat TextureRect of the 3D photo), so render_target_clear_mode = Never is used as the docs intend (2D). use_hdr_2d (RGBA16, per Viewport docs) keeps tiny 1/n contributions from being lost to 8-bit rounding.
+- Result: [Rangga] Precision: still scene, 360 frames → mean luminance 0.7016 vs single frame 0.7057, max pixel diff 2/255. Ghosting: walker moving, 3.0 s (179 frames) → walker is a faint smear, table and plant stay sharp. Walker standing still → sharp.
+- Problems / fixes: [Rangga] (1) Plain alpha blending at 1/n also averaged alpha → saved image fully transparent; fixed with `render_mode blend_premul_alpha` (alpha stays ~1). (2) Alpha was still 0 until transparent_bg = true on the accumulator (an opaque viewport didn't keep its alpha channel). Alpha now ≈0.99; the photo shader (T-110) will force it to 1. (3) Image.linear_to_srgb only works on 8-bit images; not needed: accumulator values match the source directly.
+- Next: [Rangga] T-104, check the spike in the web build (HDR 2D in the browser is the main unknown).
+
+## 2026-11-28 — T-102 Photo camera SubViewport
+- Did: [Rangga] Created branch feature/exposure-spike. Added camera/photo_view.tscn + photo_view.gd: a 640×360 SubViewport (render_target_update_mode = 4, UPDATE_ALWAYS) with a PhotoCamera that copies the source camera's global transform, fov, near and far every frame (process_priority = 100 so it runs after movement). Added it to levels/test_exposure.tscn with a test-only corner preview (levels/test_preview.gd).
+- Docs checked (Godot 4.7 SubViewport / Viewport): a SubViewport with no world_3d set uses its parent's World3D (find_world_3d searches ancestors), so it renders the same scene. get_texture() must be read after RenderingServer.frame_post_draw. render_target_clear_mode is documented as "intended for 2D usage".
+- Result: [Rangga] Photo image is 640×360; framing matches the main view; after moving and turning the main camera, the photo camera follows (transforms equal, fov 75/75). No errors.
+- Decisions: [Rangga] Because clear mode is 2D-only per the docs, T-103 should expect the "never-clear viewport" method to fail for 3D and try ping-pong accumulation as the main option.
+- Next: [Rangga] T-103, accumulation buffer.
+
+## 2026-11-28 — T-101 Exposure test scene
+- Did: [Rangga] Built levels/test_exposure.tscn: ground, still prop (Table_RoundSmall + Houseplant_1 on top, like the opening's vase), a crowd sprite walking back and forth behind it (characters/test_walker.gd: ±3 m at 1.2 m/s, flips to face its direction), sun, environment, fixed camera at eye height (1.6 m), 4 m away.
+- Result: [Rangga] Ran it and captured two frames 1.5 s apart: walker moved 1.8 m (matches 1.2 m/s), prop unchanged, walker correctly hidden behind the table. No errors.
+- Decisions: [Rangga] InteriornFurniture pack imports too large (Chair_1 1.77 m, Table_RoundSmall 1.15 m tall). Set nodes/root_scale = 0.6 on Table_RoundSmall and Houseplant_1 only (table now 0.69 m, plant 0.43 m). Rest of the pack still at 1.0: check 2 more and apply pack-wide before using other furniture.
+- Problems / fixes: [Rangga] Work happened on main; per PLAN, Phase 1 work should go on a feature branch (e.g. feature/exposure-spike) before committing.
+- Next: [Rangga] T-102, SubViewport second camera.
+
 ## 2026-11-28 — Phase 1 tasks created
 - Did: [Rangga] Replaced TASK.md with Phase 1 (Core camera) tasks T-101 to T-118. Phase 0's task list is recorded in the entries below.
 - Decisions: [Rangga] Exposure-renderer spike first (T-101 to T-104), as PRD section 7 says. Exposure-mode setting (hold vs click) left to Phase 4 settings. Owners default to Rangga until reassigned.
