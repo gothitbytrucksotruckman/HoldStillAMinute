@@ -18,7 +18,7 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 ### Talking to clients
 - [x] T-206 | Interaction: ray from the eye camera, "F: Talk" / "F: Hand over" prompt, F action | Rangga | done
 - [x] T-207 | Client NPC scene: billboard sprite + PhotoSubject + ClientJob; F → intro dialogue, job starts (plates reset) | Rangga | done
-- [ ] T-208 | Request note card (sketch + one line), toggle key | Rangga | todo
+- [x] T-208 | Request note card (sketch + one line), toggle key | Rangga | done
 
 ### The loop
 - [ ] T-209 | Hand-over (F) with a kept photo → judge → reaction dialogue → kept photo used up | Rangga | todo
@@ -37,5 +37,4 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 
 - Owners default to Rangga; reassign as needed (art T-214 especially).
 - Which tester also handles content tasks (PRD "Still open").
-- Note card toggle key (T-208): PRD lists none. Suggest Tab.
 - Carried from Phase 1: web index.pck is 39 MB (all Quaternius imports exported); trim before release (Phase 5).

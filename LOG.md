@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-208 Request note card
+- Did: [Rangga] New input action "note" = Tab (physical key, added via headless ProjectSettings; project.godot +5 lines). GameState gained current_job (ClientJob, not saved) and set_client(id, job); client.gd passes its job. Added player/note_card.gd (Player/Interactor/HUD/NoteCard): top-right paper card with the client's display name, request line (wrapped) and optional sketch, "Tab to hide" in its corner. Opens when a job starts; Tab toggles; closed → a small "[Tab] Note" chip. Hidden while the box is raised and when there's no job.
+- Decisions: [Rangga] Toggle key Tab (PRD named none; question removed from TASK.md). Top-right so it doesn't collide with the test overlays or the bottom prompts; while raised the plate icons use that corner and the card is hidden anyway.
+- Result: [Rangga] Test: no job → hidden; Bernard's job starts → open card with "Bernard the Bronze" + request; Tab → chip; Tab → card; raised → hidden; lowered → shown and still open. Screenshots readable at 1152×648.
+- Next: [Rangga] T-209, hand-over.
+
 ## 2026-11-29 — No interaction while the box is raised
 - Decisions: [Rangga] Team request after playtesting: talking with the hole vignette on felt wrong. player/interactor.gd skips the look-ray while PhotoCamera.raised: no target, no "[F] …" hint, F does nothing. Hand-over (T-209) will follow the same rule: lower the box to hand a photo over.
 - Result: [Rangga] Test facing Bernard: lowered → "Talk"; raised → no target, no hint, F starts no dialogue; lowered again → "Talk".

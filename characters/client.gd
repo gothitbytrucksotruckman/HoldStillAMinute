@@ -39,7 +39,7 @@ func _on_interacted(by: Node) -> void:
 ## Points the player's camera at this job: its exposure band and a fresh set of plates.
 func start_job(camera: Node) -> void:
 	started = true
-	GameState.set_client(job.id)
+	GameState.set_client(job.id, job)
 	camera.band = job.band
 	camera.max_plates = job.plates
 	camera.reset_plates()

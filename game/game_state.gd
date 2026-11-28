@@ -8,6 +8,7 @@ signal album_changed(client_id: StringName)
 
 var current_chapter := 0 # 0 = opening, 1–3 = chapters, 4 = finale
 var current_client: StringName = &""
+var current_job: ClientJob # the active job (not saved: restored from current_client by the level)
 var satisfied := {} # client id -> true; a dictionary used as a set
 var unlocked_chapters: Array[int] = [0]
 
@@ -25,8 +26,9 @@ var settings := {
 }
 
 
-func set_client(client_id: StringName) -> void:
+func set_client(client_id: StringName, job: ClientJob = null) -> void:
 	current_client = client_id
+	current_job = job
 	client_changed.emit(client_id)
 
 
@@ -77,6 +79,7 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	current_chapter = int(d.get("current_chapter", 0))
 	current_client = StringName(d.get("current_client", ""))
+	current_job = null
 	satisfied.clear()
 	for id in d.get("satisfied", []):
 		satisfied[StringName(id)] = true
