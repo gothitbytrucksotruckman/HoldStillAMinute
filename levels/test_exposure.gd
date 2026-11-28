@@ -4,6 +4,7 @@ extends Node3D
 ## print one "PHASE 1 CHECK" line to the console (FPS, rating, per-subject visibility).
 ## Close the peek (Keep/Discard) to play normally: right click raises, hold left click to expose, E peeks.
 ## Top left: live photo view and the last developed photo (test overlays).
+## Bernard (placeholder crowd sprite) stands left of the table: look at him and press F to talk.
 
 const AUTO_RAISE := 2.0
 const AUTO_OPEN := 2.4

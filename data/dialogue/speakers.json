@@ -1,0 +1,24 @@
+{
+	"gaston": {
+		"name": "Gaston",
+		"portraits": {
+			"idle": "res://art/portraits/gaston/idle.png",
+			"hands_out": "res://art/portraits/gaston/hands-out.png",
+			"hands_crossed": "res://art/portraits/gaston/hands-crossed.png"
+		}
+	},
+	"vermillon": {
+		"name": "Sir Vermillon",
+		"portraits": {
+			"palms_out": "res://art/portraits/sir-vermillon/palms-out.png"
+		}
+	},
+	"margot": {
+		"name": "Margot",
+		"portraits": {}
+	},
+	"bernard": {
+		"name": "Bernard the Bronze",
+		"portraits": {}
+	}
+}

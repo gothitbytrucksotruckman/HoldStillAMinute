@@ -2,6 +2,35 @@
 
 Newest entry first.
 
+## 2026-11-29 — No interaction while the box is raised
+- Decisions: [Rangga] Team request after playtesting: talking with the hole vignette on felt wrong. player/interactor.gd skips the look-ray while PhotoCamera.raised: no target, no "[F] …" hint, F does nothing. Hand-over (T-209) will follow the same rule: lower the box to hand a photo over.
+- Result: [Rangga] Test facing Bernard: lowered → "Talk"; raised → no target, no hint, F starts no dialogue; lowered again → "Talk".
+
+## 2026-11-29 — T-207 Client NPC
+- Did: [Rangga] Added characters/client.tscn + client.gd: Sprite3D (Y-billboard, alpha cut; texture, pixel_size 0.000789 and center height 0.849 as exports), PhotoSubject at 0.85 m (id set from job.id), Interactable (capsule 0.35 × 1.7 m). Export `job: ClientJob`. First F → intro dialogue (DialogueData), then start_job(player's PhotoCamera): GameState.set_client, camera band = job.band, max_plates = job.plates, reset_plates(); signal job_started. Later F → hint dialogue. Test scene: Bernard (bernard.tres, crowd placeholder sprite) at (-0.9, 0, 1.6); the temporary T key is removed.
+- Problems / fixes: [Rangga] The "[F] Talk" hint stayed on screen during the dialogue (the game pauses, so the hint never updated). Interactor now clears the hint when F is used; it comes back on the next physics frame after the dialogue.
+- Result: [Rangga] Test: looking at Bernard → "Talk", subject id bernard, still; F → 6-line intro; after it: started, GameState.current_client = bernard, camera band 2–6 → 3–7 s, plates 2/5 → 3/3; second F → 2-line hint (Gaston). Screenshot: Bernard sprite + dialogue, no stray hint.
+- Note: [Rangga] The scene's automatic Phase 1 check still runs on start (raises the box, takes a photo, opens peek). Close the peek (Keep/Discard) before talking to Bernard by hand. Retire the auto run when Bernard's own scene arrives (T-213).
+- Next: [Rangga] T-208, request note card.
+
+## 2026-11-29 — T-206 Interaction (F)
+- Did: [Rangga] Added game/interactable.gd (class_name Interactable, Area3D: prompt, enabled, interact(by) → signal interacted). Added player/interactor.gd + player/interact_hint.gd and wired them into player/player.tscn (Interactor node with its own HUD/Hint). Each physics frame a ray from the eye camera (reach 3 m, areas included, player body excluded) finds the Interactable in view; the hint draws "[F] <prompt>" just below the screen center (same key-cap look as the plate prompt). F ("interact") calls interact(player) and is marked handled. DialogueManager uses _input, so while a dialogue plays F advances it instead of interacting.
+- Decisions: [Rangga] Interactables are Area3D so NPC sprites (no physics body) can be talked to; prompt text comes from the target (later "Hand over" when a kept photo is ready, T-209).
+- Result: [Rangga] Test: target 2 m ahead → current "Talk", hint shown; F → interacted ×1; facing a target ~5.8 m away → none, no hint, F does nothing; disabled target → ignored. Screenshot: "[F] Talk" readable below center.
+- Next: [Rangga] T-207, client NPC scene.
+
+## 2026-11-29 — Fix: dialogue box stays a fixed size
+- Problems / fixes: [Rangga] Reported: the box grew slightly downward when "F ▸" appeared (the label sat in the box's column, so showing it changed the column's height). "F ▸" now lives outside the column, pinned over the box's bottom-right corner. The text label also clips (clip_text) so an overlong line can't grow the box; keep lines to about 2 rows.
+- Result: [Rangga] Box rect sampled every frame over Bernard's 6 intro lines plus a deliberately overlong line (typing, finished with "F ▸", advancing): 1 distinct rect (737×104 at 1152×648). Screenshot: "F ▸" inside the bottom-right corner.
+- Also: [Rangga] Test-only T key in levels/test_exposure.gd plays Bernard's intro (removed when the client NPC lands in T-207).
+
+## 2026-11-29 — T-205 Dialogue data + Bernard's lines
+- Did: [Rangga] Format: data/dialogue/speakers.json (speaker id → display name + portraits by mood: gaston idle/hands_out/hands_crossed, vermillon palms_out, margot and bernard with no portraits yet) and one JSON per client: key → list of {speaker, mood (optional), text}. Added dialogue/dialogue_data.gd (class_name DialogueData, static): lines(file, key) → lines for DialogueManager.play() (name + portrait texture + text; unknown mood → speaker's first portrait; no portraits → none), first_lines(file, keys) for "most specific first" (e.g. ["unhappy_too_dark", "unhappy"]), has_key(); files cached; missing file / bad JSON → push_error, missing key → push_warning + []. Wrote data/dialogue/bernard.json: intro (6), hint (2), happy (2), unhappy (1), reason lines unhappy_too_dark / unhappy_washed_out / unhappy_passersby_visible / unhappy_bernard_missing, funny (3, "Why am I see-through?! I am BRONZE, not glass!"), retry (2). Web export preset: include_filter "*.json" so the data files are packed.
+- Decisions: [Rangga] Reason keys match ClientJob.judge reasons, so hint lines follow what went wrong, with plain "unhappy" as the fallback. Lines are placeholder writing in the PRD's cozy/funny tone; edit freely in the JSON.
+- Result: [Rangga] All six keys load (Gaston lines with portrait, Bernard without); too_dark picks its own line; an unwritten reason falls back to "unhappy"; a missing key warns and gives 0 lines; Bernard's intro plays in the dialogue box (screenshot: Gaston portrait + line 2).
+- Not checked: [Rangga] JSON files inside the web build (include filter added; verify at T-215).
+- Next: [Rangga] T-206, interaction (F).
+
 ## 2026-11-29 — Dialogue box revision
 - Did: [Rangga] dialogue_manager.gd layout: the box is smaller (bottom center, 18–82% of the width, 80–96% of the height; name 22 px, text 19 px) and the portrait moved out of the box: large (14–40% of the width, 30–86% of the height), standing on the box's top-left with its feet tucked behind the box's top edge (portrait drawn first, box over it).
 - Decisions: [Rangga] Team request: smaller box, portrait bigger and outside the box so the drawing reads clearly. Portrait folder renamed by the team to art/portraits/sir-vermillon (matches the PRD's "Vermillon"); no code referenced the old name.

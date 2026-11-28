@@ -13,11 +13,11 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 
 ### Dialogue
 - [x] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | done
-- [ ] T-205 | Dialogue data in data/dialogue (JSON): format + Bernard's lines (intro, hint, happy, unhappy, funny, retry) | Rangga | todo
+- [x] T-205 | Dialogue data in data/dialogue (JSON): format + Bernard's lines (intro, hint, happy, unhappy, funny, retry) | Rangga | done
 
 ### Talking to clients
-- [ ] T-206 | Interaction: ray from the eye camera, "F: Talk" / "F: Hand over" prompt, F action | Rangga | todo
-- [ ] T-207 | Client NPC scene: billboard sprite + PhotoSubject + ClientJob; F → intro dialogue, job starts (plates reset) | Rangga | todo
+- [x] T-206 | Interaction: ray from the eye camera, "F: Talk" / "F: Hand over" prompt, F action | Rangga | done
+- [x] T-207 | Client NPC scene: billboard sprite + PhotoSubject + ClientJob; F → intro dialogue, job starts (plates reset) | Rangga | done
 - [ ] T-208 | Request note card (sketch + one line), toggle key | Rangga | todo
 
 ### The loop

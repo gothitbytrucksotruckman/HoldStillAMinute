@@ -1,0 +1,45 @@
+{
+	"intro": [
+		{ "speaker": "bernard", "text": "..." },
+		{ "speaker": "gaston", "mood": "idle", "text": "Excuse me, sir? Are you... alive?" },
+		{ "speaker": "bernard", "text": "Alive? I am ART. Bernard the Bronze. I have not moved since Tuesday." },
+		{ "speaker": "bernard", "text": "Your little box. Margot says it catches what holds still. Then catch my art!" },
+		{ "speaker": "bernard", "text": "Only me. No pigeons, no gawkers. They ruin everything by existing." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Hold still, then. Pigeons never do. Maybe that's the trick..." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Bernard stays put. Everyone else wanders. If I keep the box open long enough, maybe the wanderers fade away." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "But not too long, or the plate turns to milk." }
+	],
+	"happy": [
+		{ "speaker": "bernard", "text": "Magnificent. Not a single pigeon. Just me, and my perfect stillness." },
+		{ "speaker": "bernard", "text": "Hang it somewhere tall. People should look UP at it." }
+	],
+	"unhappy": [
+		{ "speaker": "bernard", "text": "No, no, no. This is not art. Try again, box man." }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "bernard", "text": "Is this a photograph of the night? Where is my glorious bronze?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs more time to drink the light." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "bernard", "text": "It's... a fog. A blank, milky fog. Am I a ghost of fog?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. The light flooded the plate." }
+	],
+	"unhappy_passersby_visible": [
+		{ "speaker": "bernard", "text": "Who is THAT? Some fool is standing in my masterpiece!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone held still too. I need people moving, or out of the shot." }
+	],
+	"unhappy_bernard_missing": [
+		{ "speaker": "bernard", "text": "A lovely photo of the square. Where. Is. Bernard." }
+	],
+	"funny": [
+		{ "speaker": "bernard", "text": "Why am I see-through?! I am BRONZE, not glass!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you... scratch your nose?" },
+		{ "speaker": "bernard", "text": "...Perhaps a small scratch. Once. Silence." }
+	],
+	"retry": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. Back to the workshop for fresh ones..." },
+		{ "speaker": "bernard", "text": "I will wait. Waiting is my art." }
+	]
+}

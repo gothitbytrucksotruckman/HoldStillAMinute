@@ -174,6 +174,7 @@ func _build_ui() -> void:
 	_text = Label.new()
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_text.clip_text = true # a long line clips instead of growing the box (keep lines to ~2 rows)
 	_text.add_theme_color_override("font_color", INK)
 	_text.add_theme_font_size_override("font_size", 19)
 	col.add_child(_text)
@@ -183,7 +184,17 @@ func _build_ui() -> void:
 	_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_more.add_theme_color_override("font_color", INK)
 	_more.add_theme_font_size_override("font_size", 16)
-	col.add_child(_more)
+	# Outside the box's column, pinned over its bottom-right corner: showing it must not resize the box.
+	_more.anchor_left = 0.82
+	_more.anchor_right = 0.82
+	_more.anchor_top = 0.96
+	_more.anchor_bottom = 0.96
+	_more.offset_left = -70
+	_more.offset_right = -18
+	_more.offset_top = -34
+	_more.offset_bottom = -8
+	_more.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(_more)
 
 
 ## A 35 ms soft tone made at startup (no audio file needed; a plain sample, so it also plays on web).
