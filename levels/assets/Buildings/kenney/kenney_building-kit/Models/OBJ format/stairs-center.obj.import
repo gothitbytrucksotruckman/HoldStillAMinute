@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://galy0wbofb0k"
+path="res://.godot/imported/stairs-center.obj-e8a2f720f83c3b3a8c42d7125d45b31c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/stairs-center.obj-e8a2f720f83c3b3a8c42d7125d45b31c.mesh"]
+
+source_file="res://levels/assets/Buildings/kenney/kenney_building-kit/Models/OBJ format/stairs-center.obj"
+dest_files=["res://.godot/imported/stairs-center.obj-e8a2f720f83c3b3a8c42d7125d45b31c.mesh", "res://.godot/imported/stairs-center.obj-e8a2f720f83c3b3a8c42d7125d45b31c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120828Z-1-001/FBX/Building4.fbx" id="9_b4"]
 [ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120858Z-1-001/FBX/2Story_Mat.fbx" id="10_s2"]
 [ext_resource type="Script" path="res://levels/phase2_check.gd" id="11_check"]
+[ext_resource type="Script" path="res://game/chapter_director.gd" id="12_director"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(60, 60)
@@ -140,3 +141,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 
 [node name="Phase2Check" type="Node" parent="."]
 script = ExtResource("11_check")
+
+[node name="ChapterDirector" type="Node" parent="."]
+script = ExtResource("12_director")
+clients = Array[StringName]([&"bernard", &"babette", &"newlyweds"])
+dialogue_file = "res://data/dialogue/chapter1.json"

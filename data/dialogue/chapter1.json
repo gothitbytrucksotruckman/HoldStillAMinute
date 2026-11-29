@@ -1,0 +1,7 @@
+{
+	"end": [
+		{ "speaker": "margot", "text": "Grandpa! Three photographs, three happy customers!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Three plates that didn't turn to milk, at least." },
+		{ "speaker": "margot", "text": "Tomorrow, the market. The exhibition WILL happen." }
+	]
+}

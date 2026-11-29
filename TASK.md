@@ -8,7 +8,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 
 ### Flow between scenes
 - [x] T-301 | Scene flow: load a chapter/area by id, fade out/in, set GameState.current_chapter, auto-save on chapter change | Rangga | done
-- [ ] T-302 | Chapter 1 progression: track the 3 clients; when all are satisfied → Vermillon/Margot beat → unlock Chapter 2 | Rangga | todo
+- [x] T-302 | Chapter 1 progression: track the 3 clients; when all are satisfied → Vermillon/Margot beat → unlock Chapter 2 | Rangga | done
 
 ### Opening: Gaston's workshop
 - [ ] T-303 | Workshop room: interior (Quaternius furniture, scaled), workbench with the box, windowsill, vase | Rangga | todo

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://4qi6ponk4wgp"
+path="res://.godot/imported/barricade-doorway-a.obj-1b13fbe320102fe7195b83a3e9c5037e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/barricade-doorway-a.obj-1b13fbe320102fe7195b83a3e9c5037e.mesh"]
+
+source_file="res://levels/assets/Buildings/kenney/kenney_building-kit/Models/OBJ format/barricade-doorway-a.obj"
+dest_files=["res://.godot/imported/barricade-doorway-a.obj-1b13fbe320102fe7195b83a3e9c5037e.mesh", "res://.godot/imported/barricade-doorway-a.obj-1b13fbe320102fe7195b83a3e9c5037e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

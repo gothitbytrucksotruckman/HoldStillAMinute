@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-302 Chapter progression
+- Did: [Rangga] Added game/chapter_director.gd (class_name ChapterDirector): exports chapter, clients (job ids), dialogue_file, end_key. Listens to GameState.client_satisfied; progress_changed(done, total); when all listed clients are satisfied and the chapter isn't completed yet: waits for any playing dialogue (the last client's happy lines), plays the end beat, unlock_chapter(chapter + 1), saves, chapter_completed. "Completed" = next chapter unlocked (already saved, so it never replays after loading). Also unlocks its own chapter on start. Added to bernard_square.tscn: chapter 1, clients [bernard, babette, newlyweds], data/dialogue/chapter1.json (placeholder Margot/Gaston end lines; the Vermillon scene replaces/extends this in T-310, final writing in T-311).
+- Result: [Rangga] Test: bernard → 1/3, an unrelated id ignored, babette → 2/3 (not complete); newlyweds while a client line is playing → end beat waits, then 3 end lines play; chapter_completed(1), unlocked includes 2, saved in save.json; satisfying again → no replay.
+- Note: [Rangga] Babette and the newlyweds don't exist yet (T-307, T-309), so Chapter 1 can't complete in real play until then.
+- Next: [Rangga] T-308, held item (code; no new assets needed). T-303/T-306 wait for the team's asset packs.
+
 ## 2026-11-29 — T-301 Scene flow
 - Did: [Rangga] Added game/scene_flow.gd, autoload "SceneFlow" (CanvasLayer 50, PROCESS_MODE_ALWAYS; registered after SaveSystem). AREAS table: area id → scene path + chapter (workshop → levels/workshop.tscn, chapter 0; square → levels/bernard_square.tscn, chapter 1). `await SceneFlow.go_to(&"square")`: fade to black (0.5 s, clicks blocked), change_scene_to_file, await SceneTree.scene_changed, unpause, set GameState.current_area; if the area's chapter is later than the current one → set current_chapter, unlock_chapter, save; signal area_changed; fade in. Returns false for an unknown area / unloadable scene, or while a move is already running. GameState gained current_area (saved, for Continue). Added levels/workshop.tscn: a test-only placeholder (invisible floor, player, a "waiting for assets" label) until T-303.
 - Docs checked (Godot 4.7 SceneTree): change_scene_to_file returns OK / ERR_CANT_OPEN / ERR_CANT_CREATE; the swap happens at the end of the frame; scene_changed is emitted when the new scene is ready.
