@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameState="*res://game/game_state.gd"
 DialogueManager="*res://dialogue/dialogue_manager.gd"
 SaveSystem="*res://game/save_system.gd"
+SceneFlow="*res://game/scene_flow.gd"
 
 [display]
 

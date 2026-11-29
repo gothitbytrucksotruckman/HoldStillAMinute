@@ -1,40 +1,41 @@
-# TASK — Phase 2: Client loop (CURRENT)
+# TASK — Phase 3a: Opening + Chapter 1 (CURRENT)
 
 Format: `- [ ] T-### | short title | owner | status` (todo / doing / done / blocked). Each task fits in under ~2 hours.
 
-Done when (PLAN.md): Bernard the Bronze is playable start to finish, including failing and retrying.
+Done when (PLAN.md): a new player finishes Chapter 1 without help.
 
-Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard, kept_photo / kept_rating / kept_scores, and per-subject visibility (ExposureScorer).
+Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album + save all work (Bernard). Chapter 1 adds the opening, two more clients, the first staging puzzle, and the chapter's story beats.
 
-### Game data and state
-- [x] T-201 | GameState autoload: current client, satisfied clients, album (best photo per client), settings | Rangga | done
-- [x] T-202 | ClientJob Resource: id, name, request text, rules, exposure band, plates, dialogue ids, finale_trick | Rangga | done
-- [x] T-203 | Job judging: rules (e.g. bernard ≥ 0.8, passersby ≤ 0.2) + exposure in band → happy / unhappy / funny reaction; scorer must handle several subjects sharing one id | Rangga | done
+### Flow between scenes
+- [x] T-301 | Scene flow: load a chapter/area by id, fade out/in, set GameState.current_chapter, auto-save on chapter change | Rangga | done
+- [ ] T-302 | Chapter 1 progression: track the 3 clients; when all are satisfied → Vermillon/Margot beat → unlock Chapter 2 | Rangga | todo
 
-### Dialogue
-- [x] T-204 | DialogueManager autoload + dialogue box: portrait, name, typed text, blip per letter, "finished" signal (check plugins vs a small custom system first) | Rangga | done
-- [x] T-205 | Dialogue data in data/dialogue (JSON): format + Bernard's lines (intro, hint, happy, unhappy, funny, retry) | Rangga | done
+### Opening: Gaston's workshop
+- [ ] T-303 | Workshop room: interior (Quaternius furniture, scaled), workbench with the box, windowsill, vase | Rangga | todo
+- [ ] T-304 | Biscuit walks along the windowsill past the vase (walker on a path) | Rangga | todo
+- [ ] T-305 | Opening sequence: wake-up (alarm + short camera move), "Try it" prompt, first photo (vase sharp, Biscuit a ghost), Gaston's line, Margot bursts in and books the exhibition, then go to the square | Rangga | todo
 
-### Talking to clients
-- [x] T-206 | Interaction: ray from the eye camera, "F: Talk" / "F: Hand over" prompt, F action | Rangga | done
-- [x] T-207 | Client NPC scene: billboard sprite + PhotoSubject + ClientJob; F → intro dialogue, job starts (plates reset) | Rangga | done
-- [x] T-208 | Request note card (sketch + one line), toggle key | Rangga | done
+### Chapter 1: Town Square
+- [ ] T-306 | Square level: grow bernard_square into the Chapter 1 square (Babette's shop front, a spot for Jules & Amélie, props that block/cover) | Rangga | todo
+- [ ] T-307 | Babette job: shop sign as the subject, customers going in and out (busy walkers), "no customers, not overexposed"; band + rules tuned like Bernard | Rangga | todo
+- [ ] T-308 | Held item: pick up (F) one item, show it in the corner, give it (F) to a client | Rangga | todo
+- [ ] T-309 | Jules & Amélie job: two subjects; Amélie fidgets (manual PhotoSubject) until given the calming item found in the square; then both hold still | Rangga | todo
+- [ ] T-310 | Sir Vermillon mocks Gaston in public; Margot vows the exhibition will happen (camera move + dialogue) | Rangga | todo
 
-### The loop
-- [x] T-209 | Hand-over (F) with a kept photo → judge → reaction dialogue → kept photo used up | Rangga | done
-- [x] T-210 | Fail and retry: out of plates with no good photo → job restarts (plates refill, retry line) | Rangga | done
-- [x] T-211 | Album entry: best accepted photo per client stored in GameState | Rangga | done
-- [x] T-212 | SaveSystem autoload: auto-save to user:// (JSON + photo PNGs) after each client; load on start | Rangga | done
+### Writing
+- [ ] T-311 | Dialogue: opening (Gaston, Margot), Babette, Jules & Amélie, Vermillon scene (data/dialogue JSON) | Rangga | todo
 
-### Bernard the Bronze
-- [x] T-213 | Bernard test scene: Bernard (still "statue" pose) + moving pigeons/passersby (crowd sprite); set his band and rules | Rangga | done
-- [x] T-214 | Bernard art: world sprite + dialogue portrait (placeholder OK: crowd sprite / Gaston portrait) | Rangga | done (team art)
+### Art (placeholders OK until drawn)
+- [ ] T-312 | Biscuit (world sprite, walk + sitting), Margot (portrait), Vermillon (world sprite) | Rangga | todo
+- [ ] T-313 | Babette, Jules & Amélie (world sprites + portraits), the calming item | Rangga | todo
 
 ### Close
-- [x] T-215 | Run the Phase 2 "Done when" check (win, fail, retry) in the web build and record results in LOG.md | Rangga | done (pass)
+- [ ] T-314 | Web check: opening → Chapter 1 complete in the web build (self-check like T-215) | Rangga | todo
+- [ ] T-315 | Playtest: a new player plays the opening + Chapter 1 without help; testers watch silently and log where they get stuck | Rangga | todo
 
 ## Blocked / questions
 
-- Owners default to Rangga; reassign as needed (art T-214 especially).
-- Which tester also handles content tasks (PRD "Still open").
-- Carried from Phase 1: web index.pck is 39 MB (all Quaternius imports exported); trim before release (Phase 5).
+- Owners default to Rangga; reassign as needed (art T-312, T-313).
+- **Blocked on assets (team is sourcing, non-AI packs only):** walls/floor/ceiling pieces (workshop), town ground (cobblestone/paths), street props (benches, lamps, fences, crates, barrels, cart, market stalls, shop sign), a vase. Later: farm gate/fence, bell (Ch2); stage, lanterns, bunting (Ch3). T-303 and T-306 wait for these.
+- Title screen intro (PRD section 5) is Phase 4; the opening here starts in the workshop directly.
+- Carried: web index.pck 40.7 MB (trim in Phase 5); Bernard's thin lines fade at ~6 m.

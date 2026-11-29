@@ -8,8 +8,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 | --- | --- |
 | 0. Setup | done (2026-11-28) |
 | 1. Core camera | done (2026-11-28) |
-| 2. Client loop | **CURRENT** |
-| 3a. Opening + Chapter 1 | todo |
+| 2. Client loop | done (2026-11-29) |
+| 3a. Opening + Chapter 1 | **CURRENT** |
 | 3b. Chapter 2 | todo |
 | 3c. Chapter 3 | todo |
 | 4. Finale and wrap-up | todo |
@@ -41,7 +41,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
   - [x] Exposure meter reacts correctly.
   - [x] It runs smoothly in the web build.
 
-## Phase 2 — Client loop (CURRENT)
+## Phase 2 — Client loop (done)
 
 - **Target days:** 3–4
 - **Goal:** one complete client job, start to finish.
@@ -49,7 +49,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Done when:**
   - [x] Bernard the Bronze is playable start to finish, including failing and retrying.
 
-## Phase 3a — Opening + Chapter 1
+## Phase 3a — Opening + Chapter 1 (CURRENT)
 
 - **Target days:** 4–5
 - **Goal:** the opening teaches the rule by play; Day One is complete.

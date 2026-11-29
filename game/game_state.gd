@@ -7,6 +7,7 @@ signal client_satisfied(client_id: StringName)
 signal album_changed(client_id: StringName)
 
 var current_chapter := 0 # 0 = opening, 1–3 = chapters, 4 = finale
+var current_area: StringName = &"" # SceneFlow area id; where Continue starts
 var current_client: StringName = &""
 var current_job: ClientJob # the active job (not saved: restored from current_client by the level)
 var satisfied := {} # client id -> true; a dictionary used as a set
@@ -67,6 +68,7 @@ func to_dict() -> Dictionary:
 	return {
 		"version": 1,
 		"current_chapter": current_chapter,
+		"current_area": String(current_area),
 		"current_client": String(current_client),
 		"satisfied": satisfied.keys().map(func(k): return String(k)),
 		"unlocked_chapters": unlocked_chapters,
@@ -78,6 +80,7 @@ func to_dict() -> Dictionary:
 ## Restores from to_dict() data. Album photos are attached afterwards by SaveSystem.
 func from_dict(d: Dictionary) -> void:
 	current_chapter = int(d.get("current_chapter", 0))
+	current_area = StringName(d.get("current_area", ""))
 	current_client = StringName(d.get("current_client", ""))
 	current_job = null
 	satisfied.clear()

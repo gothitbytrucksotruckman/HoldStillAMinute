@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+
+[sub_resource type="WorldBoundaryShape3D" id="1_floor"]
+
+[node name="Workshop" type="Node3D"]
+
+[node name="PlaceholderNote" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 700.0
+offset_bottom = 60.0
+text = "Workshop: placeholder (waiting for the team's 3D assets, T-303)"
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("1_floor")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
