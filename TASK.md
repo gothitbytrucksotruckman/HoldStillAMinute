@@ -16,7 +16,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 - [ ] T-305 | Opening sequence: wake-up (alarm + short camera move), "Try it" prompt, first photo (vase sharp, Biscuit a ghost), Gaston's line, Margot bursts in and books the exhibition, then go to the square | Rangga | todo
 
 ### Chapter 1: Town Square
-- [ ] T-306 | Square level: grow bernard_square into the Chapter 1 square (Babette's shop front, a spot for Jules & Amélie, props that block/cover) | Rangga | todo
+- [ ] T-306 | Square level: grow bernard_square into the Chapter 1 square (Babette's shop front, a spot for Jules & Amélie, props that block/cover) | Rangga | doing (town with route built and tested; tune after playtest)
 - [x] T-307 | Babette job: shop sign as the subject, customers going in and out (busy walkers), "no customers, not overexposed"; band + rules tuned like Bernard | Rangga | done (placeholder sprite; shop placement provisional until T-306)
 - [x] T-308 | Held item: pick up (F) one item, show it in the corner, give it (F) to a client | Rangga | done
 - [x] T-309 | Jules & Amélie job: two subjects; Amélie fidgets (manual PhotoSubject) until given the calming item found in the square; then both hold still | Rangga | done (placeholder sprites; positions provisional until T-306)

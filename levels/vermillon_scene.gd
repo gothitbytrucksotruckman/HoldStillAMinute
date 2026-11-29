@@ -19,9 +19,10 @@ func _ready() -> void:
 func play() -> void:
 	var player: Node3D = get_tree().get_first_node_in_group(&"player")
 	get_tree().paused = true # freeze walking/looking during the camera moves
-	# shortcut: actors spawn next to wherever the player stands (no wall check); place them by hand in T-306.
-	vermillon.global_position = _beside(player, deg_to_rad(-55.0), 4.0)
-	margot.global_position = _beside(player, deg_to_rad(50.0), 2.2)
+	# The last client can be anywhere in town, so the actors appear around the player: the first spot in
+	# clear view (not behind or inside a wall), Vermillon on the right, Margot on the left.
+	vermillon.global_position = _free_spot(player, [-55, -30, -85, -120, 30, 85, 150, 180], [4.0, 3.0, 2.0])
+	margot.global_position = _free_spot(player, [50, 80, 25, 120, -20, -150], [2.2, 1.6])
 	vermillon.show()
 	await _look_at(player, vermillon.global_position + Vector3.UP * 1.1)
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "vermillon"))
@@ -38,6 +39,25 @@ func _beside(player: Node3D, angle: float, dist: float) -> Vector3:
 	var fwd := -player.global_basis.z
 	fwd.y = 0.0
 	return player.global_position + fwd.normalized().rotated(Vector3.UP, angle) * dist
+
+
+## First candidate (angles in degrees, then distances) with nothing between the player's eye and the
+## spot, at knee and head height. Falls back to the first candidate.
+func _free_spot(player: CollisionObject3D, angles: Array, dists: Array) -> Vector3:
+	var space := player.get_world_3d().direct_space_state
+	var eye: Vector3 = player.get_node("Head").global_position
+	for d in dists:
+		for a in angles:
+			var p := _beside(player, deg_to_rad(a), d)
+			var clear := true
+			for h in [0.4, 1.6]:
+				var q := PhysicsRayQueryParameters3D.create(eye, p + Vector3.UP * h + (p - player.global_position).normalized() * 0.4)
+				q.exclude = [player.get_rid()]
+				if not space.intersect_ray(q).is_empty():
+					clear = false
+			if clear:
+				return p
+	return _beside(player, deg_to_rad(angles[0]), dists[0])
 
 
 ## Turn body (yaw) and head (pitch) the way mouse look does, eased.

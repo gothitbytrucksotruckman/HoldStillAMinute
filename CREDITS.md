@@ -2,6 +2,7 @@
 
 ## 3D models
 Quaternius (CC0) - https://quaternius.com
+Kenney (CC0) - https://www.kenney.nl (Retro Fantasy Kit, Building Kit, Retro Textures)
 
 ## Wind Audio
 https://freesound.org/people/Borgory/sounds/751473/

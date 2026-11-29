@@ -1,7 +1,8 @@
 extends Control
 ## Request note card (PRD section 5, In-game HUD): the current client's name, request line and optional
 ## sketch, top-right. Opens when a job starts; Tab ("note") toggles it. When closed, a small "Tab Note"
-## chip remains. Hidden while the box is raised (the view is from inside the box) and with no job.
+## chip remains. Hidden while the box is raised (the view is from inside the box), with no job, and once
+## the job is done (client satisfied).
 
 const INK := Color("#2F2F2F")
 const PAPER := Color(0.95, 0.9, 0.81)
@@ -21,15 +22,19 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if GameState.current_job and event.is_action_pressed("note"):
+	if _active() and event.is_action_pressed("note"):
 		open = not open
 		get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:
-	var show_it: bool = GameState.current_job != null and not (_photo_camera and _photo_camera.raised)
+	var show_it: bool = _active() and not (_photo_camera and _photo_camera.raised)
 	if visible != show_it:
 		visible = show_it
+
+
+func _active() -> bool:
+	return GameState.current_job != null and not GameState.is_satisfied(GameState.current_job.id)
 
 
 func _draw() -> void:

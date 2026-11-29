@@ -43,8 +43,8 @@ func _run() -> void:
 	_bernard.started = false
 	_say("start: dialogue file loaded=%s" % DialogueData.has_key(_bernard.job.dialogue_file, "intro"))
 	# Walk up and talk: intro, job starts
-	_player.position = Vector3(0, 0, 2.4)
-	_player.look_at(Vector3(0, 0, 0))
+	_player.position = _bernard.global_position + Vector3(0, 0, 2.4)
+	_player.look_at(_bernard.global_position)
 	await _frames(5)
 	await _press_f_until_quiet()
 	_say("intro done: started=%s plates=%d band=%.0f-%.0f" % [_bernard.started, _cam.plates, _cam.band.min_time, _cam.band.max_time])
@@ -73,8 +73,8 @@ func _report_reload() -> void:
 
 
 func _take_photo(seconds: float) -> void:
-	_player.position = Vector3(0, 0, 6)
-	_player.look_at(Vector3(0, 0, 0))
+	_player.position = _bernard.global_position + Vector3(0, 0, 6)
+	_player.look_at(_bernard.global_position)
 	_cam.set_raised(true)
 	await get_tree().create_timer(0.4).timeout
 	_cam._open_shutter()
@@ -91,8 +91,8 @@ func _take_photo(seconds: float) -> void:
 
 
 func _hand_over() -> Dictionary:
-	_player.position = Vector3(0, 0, 2.4)
-	_player.look_at(Vector3(0, 0, 0))
+	_player.position = _bernard.global_position + Vector3(0, 0, 2.4)
+	_player.look_at(_bernard.global_position)
 	await _frames(5)
 	var got: Array = []
 	var grab := func(v): got.append(v)

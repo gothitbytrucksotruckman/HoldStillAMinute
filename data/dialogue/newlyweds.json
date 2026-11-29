@@ -7,8 +7,8 @@
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Jules is a rock. Amélie is a hummingbird." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the square. Maybe there's something here that would make her stop and smile..." },
-		{ "speaker": "jules", "text": "She, um... she does love flowers. I saw some growing at the edge of the square." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the garden. Maybe there's something here that would make her stop and smile..." },
+		{ "speaker": "jules", "text": "She, um... she does love flowers. I saw one growing by the fence, near the garden wall." }
 	],
 	"given": [
 		{ "speaker": "amelie", "text": "For me? Oh... it's beautiful." },
