@@ -19,6 +19,8 @@
 	},
 	"bernard": {
 		"name": "Bernard the Bronze",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/bernard/idle-pose.png"
+		}
 	}
 }

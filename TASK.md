@@ -27,11 +27,11 @@ Builds on Phase 1: PhotoCamera already has plates + reset_plates(), Keep/Discard
 - [x] T-212 | SaveSystem autoload: auto-save to user:// (JSON + photo PNGs) after each client; load on start | Rangga | done
 
 ### Bernard the Bronze
-- [ ] T-213 | Bernard test scene: Bernard (still "statue" pose) + moving pigeons/passersby (crowd sprite); set his band and rules | Rangga | todo
-- [ ] T-214 | Bernard art: world sprite + dialogue portrait (placeholder OK: crowd sprite / Gaston portrait) | Rangga | todo
+- [x] T-213 | Bernard test scene: Bernard (still "statue" pose) + moving pigeons/passersby (crowd sprite); set his band and rules | Rangga | done
+- [x] T-214 | Bernard art: world sprite + dialogue portrait (placeholder OK: crowd sprite / Gaston portrait) | Rangga | done (team art)
 
 ### Close
-- [ ] T-215 | Run the Phase 2 "Done when" check (win, fail, retry) in the web build and record results in LOG.md | Rangga | todo
+- [x] T-215 | Run the Phase 2 "Done when" check (win, fail, retry) in the web build and record results in LOG.md | Rangga | done (pass)
 
 ## Blocked / questions
 

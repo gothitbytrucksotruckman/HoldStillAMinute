@@ -2,6 +2,24 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-215 Phase 2 done-check: PASS
+- Did: [Rangga] Added levels/phase2_check.gd (node in bernard_square.tscn, test-only, dormant unless asked: desktop `-- --check=phase2` / `--check=reload`, web `index.html?check=phase2` / `?check=reload`, read via JavaScriptBridge.eval("window.location.search")). It plays Bernard's job through the real systems: walk up, F to talk (intro), three 1 s exposures (raise, shutter, peek → Keep, F to hand over), then one 5 s exposure, and prints "PHASE2 …" lines; the reload mode reads the save back and deletes it.
+- Results: [Rangga] **"Bernard the Bronze is playable start to finish, including failing and retrying": PASS** on desktop and in the debug web build (Chromium, pane visible).
+  - Intro → job started, band 3–7 s, 3 plates; dialogue JSON loads in the web build (include_filter works).
+  - Fail: three 1 s photos → UNHAPPY (too_dark, plus passersby_visible), plates 2 → 1 → retry line → refilled to 3.
+  - Win: 5 s photo → HAPPY; Bernard 1.0, passersby 0.01–0.22 (web) / 0.00–0.23 (desktop).
+  - Save: written after the win; desktop restart and web page reload both load Bernard satisfied with his album photo (open time 5.02 s). Web save persists in IndexedDB as the docs describe.
+- Problems / fixes: [Rangga] First desktop run: a save left by an earlier test loaded Bernard as already satisfied (no intro, no hand-overs). The check now deletes the save and resets Bernard's state before playing, and deletes its save at the end.
+- Open: [Rangga] index.pck is now 40.7 MB (all Quaternius imports exported); trim before release (Phase 5). Bernard's thin sketch lines fade at ~6 m.
+- Next: [Rangga] Close Phase 2 on approval; create Phase 3a tasks.
+
+## 2026-11-29 — T-213 Bernard's square + T-214 Bernard art
+- Did: [Rangga] Team art: characters/bernard.png (world sprite; figure 2279 px, hat to feet) and art/portraits/bernard/idle-pose.png (portrait), both imported with mipmaps on; speakers.json bernard → portrait "idle". Added characters/walker.gd (passerby: walks back and forth on local X, stops now and then; pause 0.5–1.2 s, walk 3.5–7 s, start_offset so walkers aren't in step). Added levels/bernard_square.tscn: ground + collider, three Quaternius buildings behind, Bernard (client.tscn, bernard.tres, pixel_size 0.000768 = 1.75 m with hat, sprite_center_y 0.869), four crowd-sprite passersby (PhotoSubject id "passersby") on paths in front of, behind and beside him, player at z = 6 facing him. Main scene → levels/bernard_square.tscn (test_exposure.tscn and its automatic Phase 1 check stay as a test scene only).
+- Tuning: [Rangga] 8 simulated exposures per length from the start spot (box raised). First pass (pauses 0.8–2 s every 2–5 s, rule passersby ≤ 0.2): 0/8 at every length; one of four walkers always stayed ~0.3–0.4 visible. Second pass (pauses 0.5–1.2 s every 3.5–7 s, rule ≤ 0.3): 1 s 0/8, 2 s 0/8, 3 s 2/8, 4–7 s 8/8; Bernard 1.00 throughout. Band 3–7 s kept.
+- Decisions: [Rangga] bernard.tres passersby rule 0.2 → 0.3; walker pause defaults lowered. "Hold long enough (≥ 4 s) but not past 7 s" now emerges from the numbers, matching PRD Chapter 1's "Hold long enough to erase them".
+- Notes: [Rangga] Bernard's sketch lines are thin (~0.3% of his height vs art/STYLE.md's ~1.2%); he reads well up close, faint at ~6 m. Thicker outer lines would help at distance. No pigeons yet (no art); passersby cover the rule.
+- Next: [Rangga] T-215, Phase 2 done-check (win, fail, retry) in the web build.
+
 ## 2026-11-29 — T-212 SaveSystem
 - Did: [Rangga] Added game/save_system.gd, autoload "SaveSystem" (registered after GameState and DialogueManager). Files: user://save/save.json (GameState.to_dict(), tab-indented) + user://save/album_<id>.png per album photo. Auto-save when a client is satisfied or the album changes, batched to one save per frame (request_save → call_deferred). Writes save.json.tmp then swaps it in. load_game() on start: restores GameState and reattaches album PNGs as textures; unreadable save → warning, fresh state, file left in place (not deleted). delete_save() for New Game. client.gd: a client already satisfied in GameState (loaded save) starts as done: no intro, F replays "happy".
 - Docs checked (Godot 4.7 "File paths in Godot projects"): user:// is always writable, also in exports; on HTML5 it is a virtual filesystem in IndexedDB.

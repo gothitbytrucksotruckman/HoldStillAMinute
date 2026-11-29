@@ -47,7 +47,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Goal:** one complete client job, start to finish.
 - **Deliverables:** dialogue system with portraits; client job data; 3 plates; hand-over (F); reactions; album entry; auto-save.
 - **Done when:**
-  - [ ] Bernard the Bronze is playable start to finish, including failing and retrying.
+  - [x] Bernard the Bronze is playable start to finish, including failing and retrying.
 
 ## Phase 3a — Opening + Chapter 1
 
