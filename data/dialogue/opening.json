@@ -1,27 +1,39 @@
 {
 	"wake": [
-		{ "speaker": "gaston", "mood": "idle", "text": "Mmf. Morning already? Who set that alarm... Oh. Me." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Good morning, box. Did you sleep? I didn't. I was thinking about you all night." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Light goes in the little hole, and the plate drinks it up. In theory. Let's see if you're a genius or a breadbin." }
+		{ "speaker": "gaston", "mood": "idle", "text": "Mmf. Morning already." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Now then. What does an old man do with a whole day? Fix the chair? Feed the birds? Fix the chair again?" }
+	],
+	"box_found": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hm? What's this on my workbench... A box. With a little hole in the front." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Did I build this? I must have. It has my bad nails in it." }
+	],
+	"plate_found": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "There's a plate inside. And there's... a picture on it?!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "That's my fireplace! Every brick! Clear as day!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "The box sat open all night, and nothing in here moved. So it drew the room. By itself." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Well, box. Let's see if you can do it again, with me watching this time." }
 	],
 	"first_photo": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "It captured the vase! Every petal! Look at that!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "It captured the cactus! Every spine! Look at that!" },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "But where did the cat go?! Biscuit was right there. Now she's... a little cloud." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "The vase held still. Biscuit didn't. So the box keeps what stays, and forgets what wanders." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "The cactus held still. Biscuit didn't. So the box keeps what stays, and forgets what wanders." }
 	],
 	"first_photo_miss": [
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Not much of a vase in that one." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Again, box. Point at the vase, hold the shutter, and count to a few." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Not much of a cactus in that one." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Again, box. Point at the cactus, hold the shutter, and count to a few." }
+	],
+	"door_not_yet": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Not really the time to head outside. I feel like I have something to do first..." }
 	],
 	"margot": [
-		{ "speaker": "margot", "text": "GRANDPA! You're awake! Is it working? Did the box do the thing?" },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Margot! Look! A vase. On a plate. Forever." },
-		{ "speaker": "margot", "text": "That's... that's REAL. That's better than a painting! Is that a ghost?" },
+		{ "speaker": "margot", "text": "Grandpa? What's that? Is that your cactus? On a PLATE?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Margot! Where did you come from? How long have you been standing there?" },
+		{ "speaker": "margot", "text": "Long enough. The door was open. Grandpa, that's better than a painting! Is that a ghost?" },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "That's Biscuit. She wouldn't sit still." },
-		{ "speaker": "margot", "text": "Grandpa, this is it. People need to see this. I'm booking the town hall. An exhibition!" },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "An exhibition? Of what? I have one vase and half a cat." },
-		{ "speaker": "margot", "text": "So take more! Portraits of the whole town. The show is in three days." },
-		{ "speaker": "margot", "text": "I already told everyone in the square. They're waiting for you. Starting with the statue man." },
+		{ "speaker": "margot", "text": "People need to see this. All of them. I'm booking the town hall. An exhibition!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "An exhibition? Of what? I have one cactus, half a cat, and a picture of my fireplace." },
+		{ "speaker": "margot", "text": "So take more! Portraits of the whole town. Get your magic box ready, the show is in three days." },
+		{ "speaker": "margot", "text": "Go to the square, Grandpa. Start with the statue man. I'll tell everyone you're coming!" },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Three days. Hm. Well, box... you heard her. Let's go to work." }
 	]
 }

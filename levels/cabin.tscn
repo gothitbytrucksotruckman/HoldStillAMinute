@@ -1,0 +1,1650 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://levels/box_colliders.gd" id="2_colliders"]
+[ext_resource type="Texture2D" path="res://levels/assets/textures/kenney_retro-textures-fantasy/PNG/floor_ground_grass.png" id="3_grass"]
+[ext_resource type="Script" path="res://characters/walker.gd" id="4_walker"]
+[ext_resource type="Script" path="res://scoring/photo_subject.gd" id="5_subject"]
+[ext_resource type="Texture2D" path="res://characters/biscuit.png" id="6_biscuit"]
+[ext_resource type="Script" path="res://levels/opening_director.gd" id="7_opening"]
+[ext_resource type="Script" path="res://game/interactable.gd" id="8_interactable"]
+[ext_resource type="Resource" path="res://jobs/first_photo.tres" id="9_job"]
+[ext_resource type="Texture2D" path="res://characters/crowd.png" id="10_crowd"]
+[ext_resource type="Texture2D" path="res://art/plates/first_plate_fireplace.png" id="11_plate"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood.glb" id="r_0"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood-window.glb" id="r_1"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-flat-gate.glb" id="r_2"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wood-floor.glb" id="r_3"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/roof-edge.glb" id="r_4"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Bed_Single.fbx" id="r_5"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/NightStand_1.fbx" id="r_6"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Desk.fbx" id="r_7"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Stool.fbx" id="r_8"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Drawer_1.fbx" id="r_9"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Fireplace.fbx" id="r_10"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Bookcase_Books.fbx" id="r_11"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Table_RoundSmall.fbx" id="r_12"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Chair.fbx" id="r_13"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Door_2.fbx" id="r_14"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Shelf_Small1.fbx" id="r_15"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/detail-crate.glb" id="r_16"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_3.fbx" id="r_17"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Light_Desk.fbx" id="r_18"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Carpet_1.fbx" id="r_19"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Bush_2.fbx" id="r_20"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Bush_1.fbx" id="r_21"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/BushBerries_1.fbx" id="r_22"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/BushBerries_2.fbx" id="r_23"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/PineTree_1.fbx" id="r_24"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/PineTree_2.fbx" id="r_25"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/CommonTree_3.fbx" id="r_26"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/CommonTree_1.fbx" id="r_27"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/BirchTree_1.fbx" id="r_28"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/PineTree_3.fbx" id="r_29"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/BirchTree_2.fbx" id="r_30"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/CommonTree_2.fbx" id="r_31"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/WoodLog_Moss.fbx" id="r_32"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/TreeStump_Moss.fbx" id="r_33"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Rock_Moss_1.fbx" id="r_34"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Rock_Moss_3.fbx" id="r_35"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Rock_1.fbx" id="r_36"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/fence-wood.glb" id="r_37"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Grass_Short.fbx" id="r_38"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Flowers.fbx" id="r_39"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Plant_1.fbx" id="r_40"]
+
+[ext_resource type="Texture2D" path="res://levels/assets/textures/kenney_retro-textures-fantasy/PNG/floor_ground_dirt.png" id="12_dirt"]
+[ext_resource type="Script" path="res://levels/area_exit.gd" id="13_exit"]
+
+[sub_resource type="BoxShape3D" id="door_trigger"]
+size = Vector3(2.0, 2.0, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_area"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="box_mat"]
+albedo_color = Color(0.753, 0.663, 0.506, 1)
+
+[sub_resource type="StandardMaterial3D" id="grass_mat"]
+albedo_texture = ExtResource("3_grass")
+uv1_scale = Vector3(45, 45, 1)
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("grass_mat")
+size = Vector2(90, 90)
+
+[sub_resource type="WorldBoundaryShape3D" id="floor_shape"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.72, 0.82, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.96, 0.88, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="BoxShape3D" id="wall_0"]
+size = Vector3(12.40, 4.00, 0.20)
+
+[sub_resource type="BoxShape3D" id="wall_1"]
+size = Vector3(0.20, 4.00, 8.40)
+
+[sub_resource type="BoxShape3D" id="wall_2"]
+size = Vector3(0.20, 4.00, 8.40)
+
+[sub_resource type="BoxShape3D" id="wall_3"]
+size = Vector3(5.40, 4.00, 0.20)
+
+[sub_resource type="BoxShape3D" id="wall_4"]
+size = Vector3(5.40, 4.00, 0.20)
+
+[sub_resource type="BoxShape3D" id="wall_5"]
+size = Vector3(1.60, 1.40, 0.20)
+
+[sub_resource type="StandardMaterial3D" id="dirt_mat"]
+albedo_texture = ExtResource("12_dirt")
+uv1_scale = Vector3(1, 1.2, 1)
+
+[sub_resource type="PlaneMesh" id="path_mesh"]
+material = SubResource("dirt_mat")
+size = Vector2(2.6, 3.2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(7, 3, 1.5)
+
+[node name="CabinArea" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 3)
+mesh = SubResource("ground_mesh")
+
+[node name="Floor" type="StaticBody3D" parent="Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, 0.6, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="CabinLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.2, 0)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.8
+omni_range = 9.0
+
+[node name="Cabin" type="Node3D" parent="."]
+
+[node name="CabinWalls" type="StaticBody3D" parent="."]
+
+[node name="Wall0" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(0.00, 2.00, -4.10)
+shape = SubResource("wall_0")
+
+[node name="Wall1" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(-6.10, 2.00, 0.00)
+shape = SubResource("wall_1")
+
+[node name="Wall2" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(6.10, 2.00, 0.00)
+shape = SubResource("wall_2")
+
+[node name="Wall3" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(-3.50, 2.00, 4.10)
+shape = SubResource("wall_3")
+
+[node name="Wall4" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(3.50, 2.00, 4.10)
+shape = SubResource("wall_4")
+
+[node name="Wall5" type="CollisionShape3D" parent="CabinWalls"]
+position = Vector3(0.00, 3.30, 4.10)
+shape = SubResource("wall_5")
+
+[node name="Furniture" type="Node3D" parent="."]
+script = ExtResource("2_colliders")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Ring" type="Node3D" parent="."]
+script = ExtResource("2_colliders")
+
+[node name="Trees" type="Node3D" parent="."]
+script = ExtResource("2_colliders")
+trunk_only = true
+
+[node name="Props" type="Node3D" parent="."]
+script = ExtResource("2_colliders")
+
+[node name="Cover" type="Node3D" parent="."]
+
+[node name="Back0" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(-4.000, 0.000, -4.000)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Front0" parent="Cabin" instance=ExtResource("r_1")]
+position = Vector3(-4.000, 0.000, 4.000)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Back1" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(0.000, 0.000, -4.000)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Front1" parent="Cabin" instance=ExtResource("r_2")]
+position = Vector3(0.000, 0.000, 4.000)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Back2" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(4.000, 0.000, -4.000)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Front2" parent="Cabin" instance=ExtResource("r_1")]
+position = Vector3(4.000, 0.000, 4.000)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Left0" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(-6.000, 0.000, -2.000)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Right0" parent="Cabin" instance=ExtResource("r_1")]
+position = Vector3(6.000, 0.000, -2.000)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Left1" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(-6.000, 0.000, 2.000)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Right1" parent="Cabin" instance=ExtResource("r_0")]
+position = Vector3(6.000, 0.000, 2.000)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(4.000, 4.000, 4.000)
+
+[node name="Floor00" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(-4.000, -0.110, -2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="Floor01" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(-4.000, -0.110, 2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="Floor10" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(0.000, -0.110, -2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="Floor11" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(0.000, -0.110, 2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="Floor20" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(4.000, -0.110, -2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="Floor21" parent="Cabin" instance=ExtResource("r_3")]
+position = Vector3(4.000, -0.110, 2.000)
+scale = Vector3(4.000, 1.000, 4.000)
+
+[node name="RoofW" parent="Cabin" instance=ExtResource("r_4")]
+position = Vector3(0.000, 4.000, 0.000)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(8.000, 4.000, 12.000)
+
+[node name="RoofE" parent="Cabin" instance=ExtResource("r_4")]
+position = Vector3(0.000, 4.020, 0.000)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(8.040, 4.000, 12.000)
+
+[node name="Bed" parent="Furniture" instance=ExtResource("r_5")]
+position = Vector3(-4.700, 0.000, -2.900)
+scale = Vector3(0.550, 0.550, 0.550)
+
+[node name="NightStand" parent="Furniture" instance=ExtResource("r_6")]
+position = Vector3(-3.550, 0.000, -3.650)
+scale = Vector3(0.500, 0.500, 0.500)
+
+[node name="Workbench" parent="Furniture" instance=ExtResource("r_7")]
+position = Vector3(0.500, 0.000, -3.550)
+scale = Vector3(0.850, 0.850, 0.850)
+
+[node name="Stool" parent="Furniture" instance=ExtResource("r_8")]
+position = Vector3(0.500, 0.000, -2.750)
+
+[node name="Windowsill" parent="Furniture" instance=ExtResource("r_9")]
+position = Vector3(-4.000, 0.000, 3.600)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(0.600, 0.600, 0.600)
+
+[node name="Fireplace" parent="Furniture" instance=ExtResource("r_10")]
+position = Vector3(-5.700, 0.000, 1.600)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.550, 0.550, 0.550)
+
+[node name="Bookcase" parent="Furniture" instance=ExtResource("r_11")]
+position = Vector3(5.750, 0.000, 1.400)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.650, 0.650, 0.650)
+
+[node name="Table" parent="Furniture" instance=ExtResource("r_12")]
+position = Vector3(3.000, 0.000, -1.600)
+scale = Vector3(0.750, 0.750, 0.750)
+
+[node name="Chair" parent="Furniture" instance=ExtResource("r_13")]
+position = Vector3(3.000, 0.000, -0.750)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="FrontDoor" parent="Furniture" instance=ExtResource("r_14")]
+position = Vector3(1.000, 0.000, 3.100)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.900, 0.520, 0.520)
+
+[node name="Shelf" parent="Furniture" instance=ExtResource("r_15")]
+position = Vector3(4.000, 0.000, 3.700)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(0.600, 0.600, 0.600)
+
+[node name="MagicBox" parent="Decor" instance=ExtResource("r_16")]
+position = Vector3(0.300, 0.780, -3.600)
+rotation = Vector3(0, 0.2618, 0)
+scale = Vector3(1.200, 1.200, 1.200)
+
+[node name="detail-crate" parent="Decor/MagicBox" index="0"]
+material_override = SubResource("box_mat")
+
+[node name="Cactus" parent="Decor" instance=ExtResource("r_17")]
+position = Vector3(-4.400, 0.810, 3.500)
+scale = Vector3(0.450, 0.450, 0.450)
+
+[node name="PhotoSubject" type="Node3D" parent="Decor/Cactus"]
+position = Vector3(0, 0.4, 0)
+script = ExtResource("5_subject")
+id = &"cactus"
+
+[node name="Biscuit" type="Node3D" parent="."]
+position = Vector3(-4, 0.81, 3.8)
+script = ExtResource("4_walker")
+half_width = 0.55
+speed = 0.3
+pause_min = 0.0
+pause_max = 0.0
+walk_min = 600.0
+walk_max = 600.0
+start_offset = 0.1
+
+[node name="Sprite3D" type="Sprite3D" parent="Biscuit"]
+position = Vector3(0, 0.211, 0)
+pixel_size = 0.0003597
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("6_biscuit")
+
+[node name="PhotoSubject" type="Node3D" parent="Biscuit"]
+position = Vector3(0, 0.22, 0)
+script = ExtResource("5_subject")
+id = &"biscuit"
+
+[node name="DeskLamp" parent="Decor" instance=ExtResource("r_18")]
+position = Vector3(1.100, 0.780, -3.700)
+scale = Vector3(0.800, 0.800, 0.800)
+
+[node name="Carpet" parent="Decor" instance=ExtResource("r_19")]
+position = Vector3(0.000, 0.030, 0.800)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Interactable" type="Area3D" parent="Decor/MagicBox"]
+script = ExtResource("8_interactable")
+prompt = "Look"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Decor/MagicBox/Interactable"]
+position = Vector3(0, 0.15, 0)
+shape = SubResource("box_area")
+
+[node name="Bush_0" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(14.859, 0.000, 3.000)
+rotation = Vector3(0, 2.4807, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_1" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(14.389, 0.000, 5.690)
+rotation = Vector3(0, 2.2977, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_2" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(13.657, 0.000, 8.291)
+rotation = Vector3(0, 0.2356, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_3" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(12.708, 0.000, 10.869)
+rotation = Vector3(0, 1.5121, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_4" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(11.115, 0.000, 13.133)
+rotation = Vector3(0, 5.1953, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_5" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(8.858, 0.000, 14.730)
+rotation = Vector3(0, 3.9623, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_6" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(6.716, 0.000, 16.487)
+rotation = Vector3(0, 3.6260, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_7" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(4.082, 0.000, 17.348)
+rotation = Vector3(0, 0.2927, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_10" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-4.145, 0.000, 17.567)
+rotation = Vector3(0, 3.6543, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_11" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(-6.736, 0.000, 16.527)
+rotation = Vector3(0, 0.6122, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_12" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-9.142, 0.000, 15.106)
+rotation = Vector3(0, 3.8894, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_13" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-11.083, 0.000, 13.104)
+rotation = Vector3(0, 4.8835, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_14" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-12.730, 0.000, 10.882)
+rotation = Vector3(0, 2.2719, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_15" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-13.799, 0.000, 8.346)
+rotation = Vector3(0, 4.3919, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_16" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(-14.543, 0.000, 5.719)
+rotation = Vector3(0, 3.2999, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_17" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-15.300, 0.000, 3.000)
+rotation = Vector3(0, 1.8092, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_18" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-15.122, 0.000, 0.173)
+rotation = Vector3(0, 3.2166, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_19" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(-13.737, 0.000, -2.322)
+rotation = Vector3(0, 0.9549, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_20" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-12.746, 0.000, -4.892)
+rotation = Vector3(0, 6.0445, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_21" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(-10.835, 0.000, -6.878)
+rotation = Vector3(0, 2.1371, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_22" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-8.967, 0.000, -8.875)
+rotation = Vector3(0, 3.6436, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_23" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-6.670, 0.000, -10.396)
+rotation = Vector3(0, 5.9356, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_24" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-4.099, 0.000, -11.407)
+rotation = Vector3(0, 0.3812, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_25" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-1.399, 0.000, -12.097)
+rotation = Vector3(0, 1.7882, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_26" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(1.376, 0.000, -11.845)
+rotation = Vector3(0, 0.1418, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_27" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(4.097, 0.000, -11.398)
+rotation = Vector3(0, 3.8385, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_28" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(6.684, 0.000, -10.423)
+rotation = Vector3(0, 4.8270, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_29" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(8.861, 0.000, -8.734)
+rotation = Vector3(0, 2.5001, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_30" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(11.332, 0.000, -7.330)
+rotation = Vector3(0, 0.5063, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_31" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(12.719, 0.000, -4.875)
+rotation = Vector3(0, 5.5505, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_32" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(14.225, 0.000, -2.511)
+rotation = Vector3(0, 4.4384, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Bush_33" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(15.127, 0.000, 0.172)
+rotation = Vector3(0, 6.0176, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Tree_0" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(17.349, 0.000, 3.329)
+rotation = Vector3(0, 4.1376, 0)
+scale = Vector3(2.308, 2.308, 2.308)
+
+[node name="Tree_1" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(16.516, 0.000, 8.361)
+rotation = Vector3(0, 0.0257, 0)
+scale = Vector3(2.593, 2.593, 2.593)
+
+[node name="Tree_2" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(16.205, 0.000, 11.136)
+rotation = Vector3(0, 4.3385, 0)
+scale = Vector3(2.661, 2.661, 2.661)
+
+[node name="Tree_3" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(13.966, 0.000, 14.906)
+rotation = Vector3(0, 2.8692, 0)
+scale = Vector3(2.910, 2.910, 2.910)
+
+[node name="Tree_4" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(10.570, 0.000, 18.014)
+rotation = Vector3(0, 2.5011, 0)
+scale = Vector3(2.576, 2.576, 2.576)
+
+[node name="Tree_5" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(7.952, 0.000, 18.926)
+rotation = Vector3(0, 0.4232, 0)
+scale = Vector3(2.446, 2.446, 2.446)
+
+[node name="Tree_6" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(5.119, 0.000, 19.923)
+rotation = Vector3(0, 0.6433, 0)
+scale = Vector3(2.697, 2.697, 2.697)
+
+[node name="Tree_8" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-2.766, 0.000, 21.058)
+rotation = Vector3(0, 3.7842, 0)
+scale = Vector3(2.632, 2.632, 2.632)
+
+[node name="Tree_9" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-5.802, 0.000, 20.014)
+rotation = Vector3(0, 3.0184, 0)
+scale = Vector3(2.518, 2.518, 2.518)
+
+[node name="Tree_10" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-9.538, 0.000, 18.851)
+rotation = Vector3(0, 3.0073, 0)
+scale = Vector3(2.784, 2.784, 2.784)
+
+[node name="Tree_11" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-12.464, 0.000, 15.156)
+rotation = Vector3(0, 0.9211, 0)
+scale = Vector3(2.680, 2.680, 2.680)
+
+[node name="Tree_12" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-14.644, 0.000, 13.563)
+rotation = Vector3(0, 4.3743, 0)
+scale = Vector3(2.483, 2.483, 2.483)
+
+[node name="Tree_13" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-16.143, 0.000, 9.313)
+rotation = Vector3(0, 3.3464, 0)
+scale = Vector3(2.845, 2.845, 2.845)
+
+[node name="Tree_14" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-17.200, 0.000, 5.917)
+rotation = Vector3(0, 5.0647, 0)
+scale = Vector3(2.873, 2.873, 2.873)
+
+[node name="Tree_15" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-17.378, 0.000, 1.380)
+rotation = Vector3(0, 2.2341, 0)
+scale = Vector3(2.320, 2.320, 2.320)
+
+[node name="Tree_16" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-17.162, 0.000, -0.711)
+rotation = Vector3(0, 1.2167, 0)
+scale = Vector3(2.724, 2.724, 2.724)
+
+[node name="Tree_17" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-16.664, 0.000, -5.301)
+rotation = Vector3(0, 6.0004, 0)
+scale = Vector3(2.555, 2.555, 2.555)
+
+[node name="Tree_18" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-13.831, 0.000, -7.646)
+rotation = Vector3(0, 2.1221, 0)
+scale = Vector3(2.638, 2.638, 2.638)
+
+[node name="Tree_19" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-10.426, 0.000, -11.942)
+rotation = Vector3(0, 3.0126, 0)
+scale = Vector3(2.757, 2.757, 2.757)
+
+[node name="Tree_20" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-7.050, 0.000, -12.655)
+rotation = Vector3(0, 5.7163, 0)
+scale = Vector3(2.848, 2.848, 2.848)
+
+[node name="Tree_21" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-3.917, 0.000, -14.524)
+rotation = Vector3(0, 2.7264, 0)
+scale = Vector3(2.745, 2.745, 2.745)
+
+[node name="Tree_22" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-1.770, 0.000, -15.809)
+rotation = Vector3(0, 2.9101, 0)
+scale = Vector3(2.820, 2.820, 2.820)
+
+[node name="Tree_23" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(1.994, 0.000, -14.203)
+rotation = Vector3(0, 0.1731, 0)
+scale = Vector3(2.714, 2.714, 2.714)
+
+[node name="Tree_24" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(6.667, 0.000, -14.055)
+rotation = Vector3(0, 4.1297, 0)
+scale = Vector3(2.545, 2.545, 2.545)
+
+[node name="Tree_25" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(9.640, 0.000, -11.319)
+rotation = Vector3(0, 5.0225, 0)
+scale = Vector3(2.808, 2.808, 2.808)
+
+[node name="Tree_26" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(12.555, 0.000, -10.586)
+rotation = Vector3(0, 2.7257, 0)
+scale = Vector3(2.910, 2.910, 2.910)
+
+[node name="Tree_27" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(15.080, 0.000, -5.725)
+rotation = Vector3(0, 1.3369, 0)
+scale = Vector3(2.651, 2.651, 2.651)
+
+[node name="Tree_28" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(16.740, 0.000, -2.601)
+rotation = Vector3(0, 5.2414, 0)
+scale = Vector3(2.343, 2.343, 2.343)
+
+[node name="Tree_29" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(18.668, 0.000, 0.816)
+rotation = Vector3(0, 5.1971, 0)
+scale = Vector3(2.915, 2.915, 2.915)
+
+[node name="Tree_30" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(21.302, 0.000, 3.292)
+rotation = Vector3(0, 5.4840, 0)
+scale = Vector3(2.844, 2.844, 2.844)
+
+[node name="Tree_31" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(21.915, 0.000, 8.323)
+rotation = Vector3(0, 1.0829, 0)
+scale = Vector3(2.631, 2.631, 2.631)
+
+[node name="Tree_32" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(20.146, 0.000, 12.118)
+rotation = Vector3(0, 4.2872, 0)
+scale = Vector3(2.672, 2.672, 2.672)
+
+[node name="Tree_33" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(18.937, 0.000, 15.249)
+rotation = Vector3(0, 1.5613, 0)
+scale = Vector3(2.494, 2.494, 2.494)
+
+[node name="Tree_34" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(15.666, 0.000, 18.467)
+rotation = Vector3(0, 4.7752, 0)
+scale = Vector3(2.939, 2.939, 2.939)
+
+[node name="Tree_35" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(13.481, 0.000, 20.670)
+rotation = Vector3(0, 4.3526, 0)
+scale = Vector3(2.617, 2.617, 2.617)
+
+[node name="Tree_36" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(9.900, 0.000, 22.598)
+rotation = Vector3(0, 4.3933, 0)
+scale = Vector3(2.914, 2.914, 2.914)
+
+[node name="Tree_37" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(5.332, 0.000, 23.848)
+rotation = Vector3(0, 5.2779, 0)
+scale = Vector3(2.396, 2.396, 2.396)
+
+[node name="Tree_38" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(3.525, 0.000, 24.598)
+rotation = Vector3(0, 4.2170, 0)
+scale = Vector3(2.600, 2.600, 2.600)
+
+[node name="Tree_40" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-5.512, 0.000, 24.629)
+rotation = Vector3(0, 1.5903, 0)
+scale = Vector3(2.396, 2.396, 2.396)
+
+[node name="Tree_41" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-8.719, 0.000, 23.735)
+rotation = Vector3(0, 2.5023, 0)
+scale = Vector3(2.641, 2.641, 2.641)
+
+[node name="Tree_42" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-13.303, 0.000, 21.350)
+rotation = Vector3(0, 4.4380, 0)
+scale = Vector3(2.996, 2.996, 2.996)
+
+[node name="Tree_43" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-14.735, 0.000, 19.124)
+rotation = Vector3(0, 2.0014, 0)
+scale = Vector3(2.806, 2.806, 2.806)
+
+[node name="Tree_44" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-16.965, 0.000, 17.176)
+rotation = Vector3(0, 4.4180, 0)
+scale = Vector3(2.569, 2.569, 2.569)
+
+[node name="Tree_45" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-19.256, 0.000, 12.767)
+rotation = Vector3(0, 0.7091, 0)
+scale = Vector3(2.943, 2.943, 2.943)
+
+[node name="Tree_46" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-21.561, 0.000, 10.268)
+rotation = Vector3(0, 1.6686, 0)
+scale = Vector3(2.328, 2.328, 2.328)
+
+[node name="Tree_47" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-21.448, 0.000, 4.999)
+rotation = Vector3(0, 5.1508, 0)
+scale = Vector3(2.895, 2.895, 2.895)
+
+[node name="Tree_48" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-22.835, 0.000, 1.381)
+rotation = Vector3(0, 0.9385, 0)
+scale = Vector3(2.943, 2.943, 2.943)
+
+[node name="Tree_49" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-21.789, 0.000, -2.200)
+rotation = Vector3(0, 1.7534, 0)
+scale = Vector3(2.860, 2.860, 2.860)
+
+[node name="Tree_50" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-21.263, 0.000, -5.205)
+rotation = Vector3(0, 5.8958, 0)
+scale = Vector3(2.744, 2.744, 2.744)
+
+[node name="Tree_51" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-17.380, 0.000, -9.084)
+rotation = Vector3(0, 0.4186, 0)
+scale = Vector3(2.904, 2.904, 2.904)
+
+[node name="Tree_52" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-15.926, 0.000, -11.708)
+rotation = Vector3(0, 5.8224, 0)
+scale = Vector3(2.488, 2.488, 2.488)
+
+[node name="Tree_53" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-13.946, 0.000, -14.084)
+rotation = Vector3(0, 5.8944, 0)
+scale = Vector3(2.978, 2.978, 2.978)
+
+[node name="Tree_54" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-10.170, 0.000, -15.786)
+rotation = Vector3(0, 3.9501, 0)
+scale = Vector3(2.672, 2.672, 2.672)
+
+[node name="Tree_55" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-7.042, 0.000, -17.728)
+rotation = Vector3(0, 1.6997, 0)
+scale = Vector3(2.863, 2.863, 2.863)
+
+[node name="Tree_56" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-1.482, 0.000, -18.022)
+rotation = Vector3(0, 4.6061, 0)
+scale = Vector3(2.686, 2.686, 2.686)
+
+[node name="Tree_57" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(0.435, 0.000, -18.945)
+rotation = Vector3(0, 0.6678, 0)
+scale = Vector3(2.873, 2.873, 2.873)
+
+[node name="Tree_58" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(4.794, 0.000, -18.461)
+rotation = Vector3(0, 6.0967, 0)
+scale = Vector3(2.515, 2.515, 2.515)
+
+[node name="Tree_59" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(7.792, 0.000, -16.994)
+rotation = Vector3(0, 5.2294, 0)
+scale = Vector3(2.795, 2.795, 2.795)
+
+[node name="Tree_60" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(12.137, 0.000, -15.120)
+rotation = Vector3(0, 6.1693, 0)
+scale = Vector3(2.886, 2.886, 2.886)
+
+[node name="Tree_61" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(14.328, 0.000, -14.024)
+rotation = Vector3(0, 2.7064, 0)
+scale = Vector3(2.339, 2.339, 2.339)
+
+[node name="Tree_62" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(17.604, 0.000, -9.794)
+rotation = Vector3(0, 3.7622, 0)
+scale = Vector3(2.785, 2.785, 2.785)
+
+[node name="Tree_63" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(18.558, 0.000, -7.598)
+rotation = Vector3(0, 2.8012, 0)
+scale = Vector3(2.484, 2.484, 2.484)
+
+[node name="Tree_64" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(22.241, 0.000, -2.640)
+rotation = Vector3(0, 1.5359, 0)
+scale = Vector3(2.976, 2.976, 2.976)
+
+[node name="Tree_65" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(21.494, 0.000, -0.075)
+rotation = Vector3(0, 2.1070, 0)
+scale = Vector3(2.359, 2.359, 2.359)
+
+[node name="Tree_66" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(26.303, 0.000, 3.692)
+rotation = Vector3(0, 3.1713, 0)
+scale = Vector3(2.303, 2.303, 2.303)
+
+[node name="Tree_67" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(24.764, 0.000, 7.557)
+rotation = Vector3(0, 3.6870, 0)
+scale = Vector3(2.576, 2.576, 2.576)
+
+[node name="Tree_68" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(24.735, 0.000, 11.817)
+rotation = Vector3(0, 3.6793, 0)
+scale = Vector3(2.670, 2.670, 2.670)
+
+[node name="Tree_69" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(22.544, 0.000, 16.574)
+rotation = Vector3(0, 4.8023, 0)
+scale = Vector3(2.804, 2.804, 2.804)
+
+[node name="Tree_70" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(19.963, 0.000, 18.975)
+rotation = Vector3(0, 0.2751, 0)
+scale = Vector3(2.885, 2.885, 2.885)
+
+[node name="Tree_71" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(16.941, 0.000, 23.058)
+rotation = Vector3(0, 5.7170, 0)
+scale = Vector3(2.827, 2.827, 2.827)
+
+[node name="Tree_72" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(14.474, 0.000, 25.348)
+rotation = Vector3(0, 5.1925, 0)
+scale = Vector3(2.709, 2.709, 2.709)
+
+[node name="Tree_73" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(9.953, 0.000, 27.415)
+rotation = Vector3(0, 0.5346, 0)
+scale = Vector3(2.329, 2.329, 2.329)
+
+[node name="Tree_74" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(6.767, 0.000, 29.055)
+rotation = Vector3(0, 5.2516, 0)
+scale = Vector3(2.691, 2.691, 2.691)
+
+[node name="Tree_75" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(2.566, 0.000, 29.127)
+rotation = Vector3(0, 3.0743, 0)
+scale = Vector3(2.302, 2.302, 2.302)
+
+[node name="Tree_77" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-5.728, 0.000, 27.853)
+rotation = Vector3(0, 5.3164, 0)
+scale = Vector3(2.464, 2.464, 2.464)
+
+[node name="Tree_78" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-9.573, 0.000, 26.593)
+rotation = Vector3(0, 3.1036, 0)
+scale = Vector3(2.568, 2.568, 2.568)
+
+[node name="Tree_79" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-13.019, 0.000, 25.929)
+rotation = Vector3(0, 3.8766, 0)
+scale = Vector3(2.750, 2.750, 2.750)
+
+[node name="Tree_80" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-15.017, 0.000, 23.355)
+rotation = Vector3(0, 4.0937, 0)
+scale = Vector3(2.785, 2.785, 2.785)
+
+[node name="Tree_81" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-18.881, 0.000, 19.790)
+rotation = Vector3(0, 0.3811, 0)
+scale = Vector3(2.488, 2.488, 2.488)
+
+[node name="Tree_82" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-22.284, 0.000, 17.126)
+rotation = Vector3(0, 1.8275, 0)
+scale = Vector3(2.662, 2.662, 2.662)
+
+[node name="Tree_83" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-23.599, 0.000, 13.750)
+rotation = Vector3(0, 6.2411, 0)
+scale = Vector3(2.684, 2.684, 2.684)
+
+[node name="Tree_84" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-24.158, 0.000, 10.072)
+rotation = Vector3(0, 0.1100, 0)
+scale = Vector3(2.621, 2.621, 2.621)
+
+[node name="Tree_85" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-26.850, 0.000, 5.147)
+rotation = Vector3(0, 6.2453, 0)
+scale = Vector3(2.571, 2.571, 2.571)
+
+[node name="Tree_86" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-26.761, 0.000, 0.683)
+rotation = Vector3(0, 3.6535, 0)
+scale = Vector3(2.399, 2.399, 2.399)
+
+[node name="Tree_87" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-26.334, 0.000, -2.516)
+rotation = Vector3(0, 3.7911, 0)
+scale = Vector3(2.742, 2.742, 2.742)
+
+[node name="Tree_88" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-23.777, 0.000, -5.424)
+rotation = Vector3(0, 1.4538, 0)
+scale = Vector3(2.928, 2.928, 2.928)
+
+[node name="Tree_89" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-21.775, 0.000, -9.383)
+rotation = Vector3(0, 5.9688, 0)
+scale = Vector3(2.777, 2.777, 2.777)
+
+[node name="Tree_90" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-20.792, 0.000, -13.356)
+rotation = Vector3(0, 2.1612, 0)
+scale = Vector3(2.521, 2.521, 2.521)
+
+[node name="Tree_91" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(-16.226, 0.000, -16.023)
+rotation = Vector3(0, 5.2723, 0)
+scale = Vector3(2.384, 2.384, 2.384)
+
+[node name="Tree_92" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-13.609, 0.000, -19.652)
+rotation = Vector3(0, 1.5910, 0)
+scale = Vector3(2.345, 2.345, 2.345)
+
+[node name="Tree_93" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-11.256, 0.000, -21.256)
+rotation = Vector3(0, 2.2664, 0)
+scale = Vector3(2.600, 2.600, 2.600)
+
+[node name="Tree_94" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-7.134, 0.000, -21.061)
+rotation = Vector3(0, 0.3243, 0)
+scale = Vector3(2.763, 2.763, 2.763)
+
+[node name="Tree_95" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-2.456, 0.000, -22.178)
+rotation = Vector3(0, 2.7410, 0)
+scale = Vector3(2.521, 2.521, 2.521)
+
+[node name="Tree_96" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(1.934, 0.000, -23.500)
+rotation = Vector3(0, 5.5560, 0)
+scale = Vector3(2.868, 2.868, 2.868)
+
+[node name="Tree_97" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(5.764, 0.000, -23.200)
+rotation = Vector3(0, 4.5212, 0)
+scale = Vector3(2.335, 2.335, 2.335)
+
+[node name="Tree_98" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(9.684, 0.000, -21.023)
+rotation = Vector3(0, 4.0495, 0)
+scale = Vector3(2.500, 2.500, 2.500)
+
+[node name="Tree_99" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(12.302, 0.000, -20.870)
+rotation = Vector3(0, 1.0729, 0)
+scale = Vector3(2.590, 2.590, 2.590)
+
+[node name="Tree_100" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(15.538, 0.000, -17.234)
+rotation = Vector3(0, 2.5523, 0)
+scale = Vector3(2.467, 2.467, 2.467)
+
+[node name="Tree_101" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(19.452, 0.000, -14.756)
+rotation = Vector3(0, 1.0514, 0)
+scale = Vector3(2.413, 2.413, 2.413)
+
+[node name="Tree_102" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(21.996, 0.000, -12.332)
+rotation = Vector3(0, 3.4582, 0)
+scale = Vector3(2.617, 2.617, 2.617)
+
+[node name="Tree_103" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(23.994, 0.000, -8.292)
+rotation = Vector3(0, 0.8771, 0)
+scale = Vector3(2.435, 2.435, 2.435)
+
+[node name="Tree_104" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(24.494, 0.000, -4.728)
+rotation = Vector3(0, 2.0061, 0)
+scale = Vector3(2.558, 2.558, 2.558)
+
+[node name="Tree_105" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(25.321, 0.000, 0.950)
+rotation = Vector3(0, 4.7102, 0)
+scale = Vector3(2.589, 2.589, 2.589)
+
+[node name="Tree_in0" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-10.000, 0.000, -6.000)
+rotation = Vector3(0, 4.6863, 0)
+scale = Vector3(2.384, 2.384, 2.384)
+
+[node name="Tree_in1" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(10.000, 0.000, -5.000)
+rotation = Vector3(0, 2.1250, 0)
+scale = Vector3(2.325, 2.325, 2.325)
+
+[node name="Tree_in2" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-11.000, 0.000, 9.000)
+rotation = Vector3(0, 3.6083, 0)
+scale = Vector3(2.444, 2.444, 2.444)
+
+[node name="Tree_in3" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(9.000, 0.000, 12.000)
+rotation = Vector3(0, 0.5818, 0)
+scale = Vector3(2.659, 2.659, 2.659)
+
+[node name="Prop_0" parent="Props" instance=ExtResource("r_32")]
+position = Vector3(8.000, 0.000, 5.000)
+rotation = Vector3(0, 1.2217, 0)
+scale = Vector3(1.600, 1.600, 1.600)
+
+[node name="Prop_1" parent="Props" instance=ExtResource("r_33")]
+position = Vector3(7.000, 0.000, 3.000)
+scale = Vector3(1.500, 1.500, 1.500)
+
+[node name="Prop_2" parent="Props" instance=ExtResource("r_34")]
+position = Vector3(-9.000, 0.000, 2.000)
+scale = Vector3(2.000, 2.000, 2.000)
+
+[node name="Prop_3" parent="Props" instance=ExtResource("r_35")]
+position = Vector3(-8.000, 0.000, 11.000)
+rotation = Vector3(0, 0.6981, 0)
+scale = Vector3(2.200, 2.200, 2.200)
+
+[node name="Prop_4" parent="Props" instance=ExtResource("r_36")]
+position = Vector3(11.000, 0.000, -1.000)
+scale = Vector3(1.800, 1.800, 1.800)
+
+[node name="Prop_5" parent="Props" instance=ExtResource("r_33")]
+position = Vector3(-12.000, 0.000, -2.000)
+rotation = Vector3(0, 2.0944, 0)
+scale = Vector3(1.400, 1.400, 1.400)
+
+[node name="Fence_0" parent="Props" instance=ExtResource("r_37")]
+position = Vector3(7.500, 0.000, -3.000)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(2.500, 3.000, 3.000)
+
+[node name="Fence_1" parent="Props" instance=ExtResource("r_37")]
+position = Vector3(7.500, 0.000, -0.500)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(2.500, 3.000, 3.000)
+
+[node name="Fence_2" parent="Props" instance=ExtResource("r_37")]
+position = Vector3(7.500, 0.000, 2.000)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(2.500, 3.000, 3.000)
+
+[node name="Cover_0" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-8.379, 0.000, 10.428)
+rotation = Vector3(0, 5.9938, 0)
+scale = Vector3(1.239, 1.239, 1.239)
+
+[node name="Cover_2" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(11.374, 0.000, 5.336)
+rotation = Vector3(0, 6.0839, 0)
+scale = Vector3(1.096, 1.096, 1.096)
+
+[node name="Cover_3" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(11.693, 0.000, 8.787)
+rotation = Vector3(0, 6.1088, 0)
+scale = Vector3(0.999, 0.999, 0.999)
+
+[node name="Cover_4" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(6.197, 0.000, 8.065)
+rotation = Vector3(0, 5.9156, 0)
+scale = Vector3(1.189, 1.189, 1.189)
+
+[node name="Cover_6" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-10.207, 0.000, 5.804)
+rotation = Vector3(0, 0.0086, 0)
+scale = Vector3(0.950, 0.950, 0.950)
+
+[node name="Cover_10" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-11.052, 0.000, 7.584)
+rotation = Vector3(0, 0.4420, 0)
+scale = Vector3(1.110, 1.110, 1.110)
+
+[node name="Cover_11" parent="Cover" instance=ExtResource("r_39")]
+position = Vector3(-8.260, 0.000, -1.738)
+rotation = Vector3(0, 4.9668, 0)
+scale = Vector3(0.900, 0.900, 0.900)
+
+[node name="Cover_12" parent="Cover" instance=ExtResource("r_40")]
+position = Vector3(-13.105, 0.000, -0.144)
+rotation = Vector3(0, 6.0252, 0)
+scale = Vector3(1.158, 1.158, 1.158)
+
+[node name="Cover_14" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(0.822, 0.000, 11.566)
+rotation = Vector3(0, 4.4275, 0)
+scale = Vector3(1.023, 1.023, 1.023)
+
+[node name="Cover_15" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(10.143, 0.000, 4.397)
+rotation = Vector3(0, 0.5095, 0)
+scale = Vector3(0.991, 0.991, 0.991)
+
+[node name="Cover_16" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-8.363, 0.000, 7.306)
+rotation = Vector3(0, 0.2142, 0)
+scale = Vector3(1.035, 1.035, 1.035)
+
+[node name="Cover_17" parent="Cover" instance=ExtResource("r_39")]
+position = Vector3(-10.041, 0.000, 8.475)
+rotation = Vector3(0, 0.0424, 0)
+scale = Vector3(1.017, 1.017, 1.017)
+
+[node name="Cover_19" parent="Cover" instance=ExtResource("r_39")]
+position = Vector3(-8.300, 0.000, 3.225)
+rotation = Vector3(0, 1.4502, 0)
+scale = Vector3(0.989, 0.989, 0.989)
+
+[node name="Cover_21" parent="Cover" instance=ExtResource("r_39")]
+position = Vector3(9.760, 0.000, -0.041)
+rotation = Vector3(0, 5.6327, 0)
+scale = Vector3(1.094, 1.094, 1.094)
+
+[node name="Cover_23" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-10.755, 0.000, -4.290)
+rotation = Vector3(0, 1.3380, 0)
+scale = Vector3(1.290, 1.290, 1.290)
+
+[node name="Cover_24" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(4.609, 0.000, 8.709)
+rotation = Vector3(0, 1.1568, 0)
+scale = Vector3(1.080, 1.080, 1.080)
+
+[node name="Cover_26" parent="Cover" instance=ExtResource("r_39")]
+position = Vector3(5.693, 0.000, 7.906)
+rotation = Vector3(0, 2.0687, 0)
+scale = Vector3(0.974, 0.974, 0.974)
+
+[node name="Cover_27" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(10.902, 0.000, -1.646)
+rotation = Vector3(0, 1.9593, 0)
+scale = Vector3(1.190, 1.190, 1.190)
+
+[node name="Cover_30" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(6.634, 0.000, 6.552)
+rotation = Vector3(0, 6.0037, 0)
+scale = Vector3(0.949, 0.949, 0.949)
+
+[node name="Cover_31" parent="Cover" instance=ExtResource("r_40")]
+position = Vector3(8.139, 0.000, 1.142)
+rotation = Vector3(0, 4.8301, 0)
+scale = Vector3(1.023, 1.023, 1.023)
+
+[node name="Cover_34" parent="Cover" instance=ExtResource("r_40")]
+position = Vector3(-9.566, 0.000, 0.446)
+rotation = Vector3(0, 2.2886, 0)
+scale = Vector3(1.259, 1.259, 1.259)
+
+[node name="Cover_35" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(9.496, 0.000, 4.829)
+rotation = Vector3(0, 0.2554, 0)
+scale = Vector3(0.914, 0.914, 0.914)
+
+[node name="Cover_36" parent="Cover" instance=ExtResource("r_40")]
+position = Vector3(11.990, 0.000, 7.973)
+rotation = Vector3(0, 1.2249, 0)
+scale = Vector3(0.925, 0.925, 0.925)
+
+[node name="Cover_38" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-6.717, 0.000, 14.363)
+rotation = Vector3(0, 1.6473, 0)
+scale = Vector3(1.187, 1.187, 1.187)
+
+[node name="Cover_39" parent="Cover" instance=ExtResource("r_38")]
+position = Vector3(-3.567, 0.000, 11.036)
+rotation = Vector3(0, 4.5338, 0)
+scale = Vector3(1.138, 1.138, 1.138)
+
+[node name="ForestPath" type="Node3D" parent="."]
+
+[node name="DirtYard0" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(0.000, 0.012, 5.600)
+mesh = SubResource("path_mesh")
+
+[node name="DirtYard1" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(-0.200, 0.012, 8.600)
+mesh = SubResource("path_mesh")
+
+[node name="DirtYard2" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(-0.600, 0.012, 11.600)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt0" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(-0.340, 0.012, 14.500)
+rotation = Vector3(0, 0.2196, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt1" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(0.340, 0.012, 17.500)
+rotation = Vector3(0, 0.2196, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt2" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(0.959, 0.012, 20.500)
+rotation = Vector3(0, 0.1808, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt3" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(1.405, 0.012, 23.500)
+rotation = Vector3(0, 0.1089, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt4" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(1.596, 0.012, 26.500)
+rotation = Vector3(0, 0.0162, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt5" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(1.499, 0.012, 29.500)
+rotation = Vector3(0, -0.0798, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt6" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(1.130, 0.012, 32.500)
+rotation = Vector3(0, -0.1603, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt7" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(0.557, 0.012, 35.500)
+rotation = Vector3(0, -0.2109, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt8" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(-0.116, 0.012, 38.500)
+rotation = Vector3(0, -0.2240, 0)
+mesh = SubResource("path_mesh")
+
+[node name="Dirt9" type="MeshInstance3D" parent="ForestPath"]
+position = Vector3(-0.769, 0.012, 41.500)
+rotation = Vector3(0, -0.1977, 0)
+mesh = SubResource("path_mesh")
+
+[node name="PathBush_0" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-2.435, 0, 19.000)
+rotation = Vector3(0, 5.0607, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_1" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(3.765, 0, 19.000)
+rotation = Vector3(0, 5.0926, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_2" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-1.985, 0, 21.400)
+rotation = Vector3(0, 5.1112, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_3" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(4.215, 0, 21.400)
+rotation = Vector3(0, 1.5695, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_4" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-1.664, 0, 23.800)
+rotation = Vector3(0, 2.8647, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_5" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(4.536, 0, 23.800)
+rotation = Vector3(0, 3.0122, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_6" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-1.510, 0, 26.200)
+rotation = Vector3(0, 1.4487, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_7" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(4.690, 0, 26.200)
+rotation = Vector3(0, 6.1096, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_8" parent="Ring" instance=ExtResource("r_21")]
+position = Vector3(-1.542, 0, 28.600)
+rotation = Vector3(0, 3.3909, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_9" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(4.658, 0, 28.600)
+rotation = Vector3(0, 2.3491, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_10" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-1.755, 0, 31.000)
+rotation = Vector3(0, 1.6560, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_11" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(4.445, 0, 31.000)
+rotation = Vector3(0, 0.0039, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_12" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(-2.124, 0, 33.400)
+rotation = Vector3(0, 3.2828, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_13" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(4.076, 0, 33.400)
+rotation = Vector3(0, 2.3906, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_14" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-2.607, 0, 35.800)
+rotation = Vector3(0, 5.6441, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_15" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(3.593, 0, 35.800)
+rotation = Vector3(0, 5.8499, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_16" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-3.148, 0, 38.200)
+rotation = Vector3(0, 3.6082, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_17" parent="Ring" instance=ExtResource("r_22")]
+position = Vector3(3.052, 0, 38.200)
+rotation = Vector3(0, 3.0073, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_18" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-3.683, 0, 40.600)
+rotation = Vector3(0, 4.2503, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_19" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(2.517, 0, 40.600)
+rotation = Vector3(0, 0.8171, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_20" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-4.150, 0, 43.000)
+rotation = Vector3(0, 5.1974, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_21" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(2.050, 0, 43.000)
+rotation = Vector3(0, 1.7937, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_22" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(-4.457, 0, 46.0)
+rotation = Vector3(0, 1.1620, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_23" parent="Ring" instance=ExtResource("r_23")]
+position = Vector3(-1.457, 0, 46.0)
+rotation = Vector3(0, 5.3105, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathBush_24" parent="Ring" instance=ExtResource("r_20")]
+position = Vector3(1.543, 0, 46.0)
+rotation = Vector3(0, 1.6752, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="PathTree_0" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-4.350, 0, 19.578)
+rotation = Vector3(0, 5.6170, 0)
+scale = Vector3(2.90, 2.90, 2.90)
+
+[node name="PathTree_1" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-7.949, 0, 19.926)
+rotation = Vector3(0, 4.8942, 0)
+scale = Vector3(2.51, 2.51, 2.51)
+
+[node name="PathTree_2" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(5.954, 0, 20.189)
+rotation = Vector3(0, 5.3629, 0)
+scale = Vector3(2.99, 2.99, 2.99)
+
+[node name="PathTree_3" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(10.402, 0, 19.314)
+rotation = Vector3(0, 4.8314, 0)
+scale = Vector3(2.94, 2.94, 2.94)
+
+[node name="PathTree_4" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-4.117, 0, 23.095)
+rotation = Vector3(0, 3.4426, 0)
+scale = Vector3(2.60, 2.60, 2.60)
+
+[node name="PathTree_5" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(-7.256, 0, 22.820)
+rotation = Vector3(0, 1.1747, 0)
+scale = Vector3(2.81, 2.81, 2.81)
+
+[node name="PathTree_6" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(7.634, 0, 23.345)
+rotation = Vector3(0, 2.0210, 0)
+scale = Vector3(2.57, 2.57, 2.57)
+
+[node name="PathTree_7" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(10.704, 0, 23.828)
+rotation = Vector3(0, 2.8219, 0)
+scale = Vector3(2.78, 2.78, 2.78)
+
+[node name="PathTree_8" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-4.404, 0, 26.012)
+rotation = Vector3(0, 5.2412, 0)
+scale = Vector3(2.95, 2.95, 2.95)
+
+[node name="PathTree_9" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-7.739, 0, 25.594)
+rotation = Vector3(0, 0.9166, 0)
+scale = Vector3(2.59, 2.59, 2.59)
+
+[node name="PathTree_10" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(6.508, 0, 26.347)
+rotation = Vector3(0, 2.1683, 0)
+scale = Vector3(2.35, 2.35, 2.35)
+
+[node name="PathTree_11" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(10.265, 0, 26.020)
+rotation = Vector3(0, 0.6304, 0)
+scale = Vector3(2.73, 2.73, 2.73)
+
+[node name="PathTree_12" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-4.423, 0, 30.042)
+rotation = Vector3(0, 4.7114, 0)
+scale = Vector3(2.42, 2.42, 2.42)
+
+[node name="PathTree_13" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-6.969, 0, 29.863)
+rotation = Vector3(0, 3.6641, 0)
+scale = Vector3(2.30, 2.30, 2.30)
+
+[node name="PathTree_14" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(6.637, 0, 30.440)
+rotation = Vector3(0, 0.2217, 0)
+scale = Vector3(2.54, 2.54, 2.54)
+
+[node name="PathTree_15" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(9.851, 0, 29.445)
+rotation = Vector3(0, 1.9280, 0)
+scale = Vector3(2.93, 2.93, 2.93)
+
+[node name="PathTree_16" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-4.586, 0, 32.640)
+rotation = Vector3(0, 5.2621, 0)
+scale = Vector3(2.39, 2.39, 2.39)
+
+[node name="PathTree_17" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-7.749, 0, 33.474)
+rotation = Vector3(0, 0.4443, 0)
+scale = Vector3(2.55, 2.55, 2.55)
+
+[node name="PathTree_18" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(5.954, 0, 32.401)
+rotation = Vector3(0, 5.4909, 0)
+scale = Vector3(2.81, 2.81, 2.81)
+
+[node name="PathTree_19" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(9.402, 0, 32.954)
+rotation = Vector3(0, 4.2759, 0)
+scale = Vector3(2.47, 2.47, 2.47)
+
+[node name="PathTree_20" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-5.730, 0, 36.784)
+rotation = Vector3(0, 1.5218, 0)
+scale = Vector3(2.78, 2.78, 2.78)
+
+[node name="PathTree_21" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-7.916, 0, 35.981)
+rotation = Vector3(0, 1.7710, 0)
+scale = Vector3(2.83, 2.83, 2.83)
+
+[node name="PathTree_22" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(5.530, 0, 35.578)
+rotation = Vector3(0, 0.1558, 0)
+scale = Vector3(2.42, 2.42, 2.42)
+
+[node name="PathTree_23" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(9.614, 0, 36.452)
+rotation = Vector3(0, 2.1841, 0)
+scale = Vector3(2.92, 2.92, 2.92)
+
+[node name="PathTree_24" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(-5.947, 0, 39.769)
+rotation = Vector3(0, 3.2529, 0)
+scale = Vector3(2.53, 2.53, 2.53)
+
+[node name="PathTree_25" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(-9.072, 0, 39.408)
+rotation = Vector3(0, 2.6530, 0)
+scale = Vector3(2.49, 2.49, 2.49)
+
+[node name="PathTree_26" parent="Trees" instance=ExtResource("r_25")]
+position = Vector3(5.263, 0, 39.448)
+rotation = Vector3(0, 1.3616, 0)
+scale = Vector3(2.54, 2.54, 2.54)
+
+[node name="PathTree_27" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(9.143, 0, 38.554)
+rotation = Vector3(0, 4.8838, 0)
+scale = Vector3(2.78, 2.78, 2.78)
+
+[node name="PathTree_28" parent="Trees" instance=ExtResource("r_30")]
+position = Vector3(-6.228, 0, 41.798)
+rotation = Vector3(0, 3.1593, 0)
+scale = Vector3(2.58, 2.58, 2.58)
+
+[node name="PathTree_29" parent="Trees" instance=ExtResource("r_28")]
+position = Vector3(-9.751, 0, 43.398)
+rotation = Vector3(0, 4.5426, 0)
+scale = Vector3(2.94, 2.94, 2.94)
+
+[node name="PathTree_30" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(4.473, 0, 41.659)
+rotation = Vector3(0, 4.3689, 0)
+scale = Vector3(2.34, 2.34, 2.34)
+
+[node name="PathTree_31" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(8.609, 0, 42.922)
+rotation = Vector3(0, 1.4212, 0)
+scale = Vector3(2.88, 2.88, 2.88)
+
+[node name="PathTree_32" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-6.157, 0, 45.096)
+rotation = Vector3(0, 4.8573, 0)
+scale = Vector3(2.54, 2.54, 2.54)
+
+[node name="PathTree_33" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-11.192, 0, 45.696)
+rotation = Vector3(0, 6.1822, 0)
+scale = Vector3(2.99, 2.99, 2.99)
+
+[node name="PathTree_34" parent="Trees" instance=ExtResource("r_26")]
+position = Vector3(4.480, 0, 46.258)
+rotation = Vector3(0, 2.2812, 0)
+scale = Vector3(2.45, 2.45, 2.45)
+
+[node name="PathTree_35" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(7.339, 0, 46.287)
+rotation = Vector3(0, 4.5345, 0)
+scale = Vector3(2.60, 2.60, 2.60)
+
+[node name="PathTree_36" parent="Trees" instance=ExtResource("r_31")]
+position = Vector3(-7.584, 0, 49.0)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="PathTree_37" parent="Trees" instance=ExtResource("r_27")]
+position = Vector3(-3.584, 0, 49.0)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="PathTree_38" parent="Trees" instance=ExtResource("r_29")]
+position = Vector3(0.416, 0, 49.0)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="PathTree_39" parent="Trees" instance=ExtResource("r_24")]
+position = Vector3(4.416, 0, 49.0)
+scale = Vector3(2.7, 2.7, 2.7)
+
+[node name="TownExit" type="Area3D" parent="."]
+position = Vector3(-0.961, 1.5, 42.5)
+script = ExtResource("13_exit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TownExit"]
+shape = SubResource("exit_shape")
+
+[node name="DoorTrigger" type="Area3D" parent="."]
+position = Vector3(0, 1, 3.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorTrigger"]
+shape = SubResource("door_trigger")
+
+[node name="Margot" type="Node3D" parent="."]
+position = Vector3(0.6, 0, 2.6)
+
+[node name="Sprite3D" type="Sprite3D" parent="Margot"]
+position = Vector3(0, 0.6, 0)
+pixel_size = 0.00055
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("10_crowd")
+
+[node name="OpeningDirector" type="Node" parent="." node_paths=PackedStringArray("box", "box_interactable", "margot", "door_trigger")]
+script = ExtResource("7_opening")
+job = ExtResource("9_job")
+plate_photo = ExtResource("11_plate")
+box = NodePath("../Decor/MagicBox")
+box_interactable = NodePath("../Decor/MagicBox/Interactable")
+margot = NodePath("../Margot")
+door_trigger = NodePath("../DoorTrigger")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(-2.6, 0, -1.6)
+rotation = Vector3(0, 0.6, 0)

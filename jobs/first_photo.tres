@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3]
+
+[ext_resource type="Script" path="res://camera/exposure_band.gd" id="1_band"]
+[ext_resource type="Script" path="res://jobs/job_rule.gd" id="2_rule"]
+[ext_resource type="Script" path="res://jobs/client_job.gd" id="3_job"]
+
+[sub_resource type="Resource" id="band"]
+script = ExtResource("1_band")
+min_time = 2.0
+max_time = 8.0
+
+[sub_resource type="Resource" id="cactus_rule"]
+script = ExtResource("2_rule")
+subject_id = &"cactus"
+value = 0.7
+
+[resource]
+script = ExtResource("3_job")
+id = &"first_photo"
+display_name = "The cactus"
+request_text = "Try it: photograph the cactus on the windowsill. Hold the shutter and count to a few."
+rules = Array[ExtResource("2_rule")]([SubResource("cactus_rule")])
+band = SubResource("band")
+dialogue_file = "res://data/dialogue/opening.json"

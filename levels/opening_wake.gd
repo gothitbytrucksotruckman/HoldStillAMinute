@@ -7,7 +7,7 @@ const FRAME := "res://art/cutscenes/opening/gaston_wake/scene_1/gaston_wake_%04d
 const KEYS := [[1, 38], [39, 3], [42, 13], [55, 16], [71, 62], [133, 12], [145, 4], [149, 10]]
 
 @export var fps := 24.0
-@export var next_area: StringName = &"workshop"
+@export var next_area: StringName = &"cabin"
 
 @onready var _gaston: AnimatedSprite2D = $Overlay/Gaston
 

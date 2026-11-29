@@ -2,6 +2,59 @@
 
 Newest entry first.
 
+## 2026-11-30 — Main scene is the opening
+- Did: [Rangga] project.godot run/main_scene = res://levels/opening_wake.tscn (was bernard_square), so F5 / the exported game start with the wake-up cutscene → cabin → path → town. The town alone: open levels/bernard_square.tscn and press F6. The Phase 2 self-check (--check=phase2) lives in bernard_square, so run it with that scene path on the command line.
+- Result: [Rangga] Project starts with no errors.
+
+## 2026-11-30 — T-316 Forest path to town
+- Did: [Rangga] levels/cabin.tscn edited directly (no generator rerun, so editor changes such as the door polish stay): two bushes and three trees removed from the south of the clearing ring; a dirt path (Kenney floor_ground_dirt on small planes) from the front door through the gap and down a gentle S-curve to z 44; berry bushes wall both sides every 2.4 m (box colliders), two rows of trees behind each side, bushes and trees close the far end. New levels/area_exit.gd (Area3D: player enters → SceneFlow.go_to(to_area)); TownExit at the end of the path goes to "square" (South Street spawn). Opening hint now "Head out the door and follow the path to town."
+- Result: [Rangga] Flood fill: 453 m2 reachable (clearing + path), nothing past the path walls or its end. Walking down the path: TownExit after ~3 s → fade → bernard_square, player at South Street spawn (4, 0, 54.5), chapter 1 set and unlocked, area "square", saved.
+- Note: [Rangga] The project's main scene is still bernard_square; the full run starts from levels/opening_wake.tscn (F6) until the title screen (Phase 4).
+
+## 2026-11-30 — Opening: cactus, open front door
+- Did: [Rangga] The windowsill pot is a cactus, so the lines now say so: "It captured the cactus! Every spine!", "The cactus held still...", "Not much of a cactus...", Margot "Is that your cactus?", "I have one cactus, half a cat...". Hints, the job (jobs/first_photo.tres: subject id "cactus") and the PRD follow.
+- Did: [Rangga] The front door stands open (Margot: "The door was open"): the Kenney door panel has its door baked in, so the doorway is now Kenney wall-flat-gate (stone panel with an open arch, scale 4) and a Quaternius door leaf (Door_2, 1.6 x 2.2 m) swung into the room on the hinge side. Wall colliders: door gap widened to 1.6 m to match the arch.
+- Did: [Rangga] Leaving before finding the box: a trigger just inside the door stops Gaston with "Not really the time to head outside. I feel like I have something to do first..." (opening.json "door_not_yet"), then he steps back into the room facing it. After the box is picked up the door is free.
+- Result: [Rangga] Play-through: walking out early → the line → back at z 2.0 facing the room; the rest as before (cactus 1.0, Biscuit 0.0). Flood fill after the box: 406 m2, inside and outside, ring still closed. Note: the test clears the save, so a finished opening from manual play is reset.
+
+## 2026-11-30 — T-305 Opening sequence
+- Did: [Rangga] levels/opening_director.gd (node OpeningDirector in levels/cabin.tscn) runs the opening after the wake-up fade: "wake" lines → hint "Look around" → the box on the workbench has an Interactable ("F Look") → "box_found" → the plate is shown on a paper card while "plate_found" plays → box leaves the bench, the player has the camera → "Try it" job (jobs/first_photo.tres: vase visible ≥ 0.7, band 2–8 s, 3 plates, refilled if all used) with step hints (raise, point at the vase and hold, peek/keep) → a kept photo is judged: miss = "first_photo_miss" and try again; hit = box lowered, "first_photo", then Margot (hidden by the door) appears, the view turns to her, "margot" lines, she leaves → save → hint "Head out the door." The player has no box (camera off, its HUD hidden) until it is picked up. Opening done = GameState "first_photo" satisfied: on reload the cabin skips it all.
+- Did: [Rangga] art/plates/first_plate_fireplace.png: the first plate, rendered in-engine from the box's spot on the workbench toward the fireplace through shaders/photo.gdshader (640x360, like real plates).
+- Problems / fixes: [Rangga] The plate card covered Gaston's portrait: moved right of it. The box stayed raised during Margot's scene (dialogue pauses the tree mid-lowering): it is now lowered before the dialogue.
+- Result: [Rangga] Scripted play-through: wake (2 lines) → "F Look" on the box → box_found + plate (card shown) → camera on, 3 plates → a 0.6 s shot (too dark) → miss lines, 2 plates left → a 4 s shot: vase 1.0, Biscuit 0.01 (a cloud) → first_photo → Margot visible by the door → satisfied, unpaused, hint "Head out the door". Margot is a crowd placeholder (T-312).
+
+## 2026-11-30 — First plate shows the fireplace
+- Decision: [Rangga] The pre-filled plate no longer shows Gaston asleep (too much to draw). The box sat on the workbench pointed at the fireplace all night: the plate shows the fireplace, sharp. It can be captured in-engine in the cabin (T-305), no drawing needed.
+- Did: [Rangga] opening.json: plate_found (fireplace lines; "with me watching this time") and Margot's "a picture of my fireplace". PRD opening step 3 and TASK.md T-305 updated.
+
+## 2026-11-30 — Biscuit bigger
+- Did: [Rangga] Feedback: too small. Drawn part now 0.45 m tall (was 0.3), feet still on the sill; walk shortened to 1.1 m (half_width 0.55) so she stays on the dresser top; her PhotoSubject raised to her new centre (0.22 m).
+- Result: [Rangga] 10 s run: walks behind the vase and back, still moving (0.3 m/s), vase still. Lines read better at this size.
+
+## 2026-11-30 — Biscuit's drawing in
+- Did: [Rangga] characters/biscuit.png (Rangga's drawing, 1791 x 2537 canvas, cat in rows 603-1854) replaces the stand-in on the windowsill walker. Drawn part scaled to 0.3 m tall, sprite lifted so her feet touch the sill. Generator updated.
+- Result: [Rangga] 10 s run: she walks behind the vase and back; facing follows the walk direction from the room side (head leads both ways); vase still. Her thin lines break up a little at room distance (same as Bernard's).
+
+## 2026-11-30 — T-304 Biscuit on the windowsill
+- Did: [Rangga] levels/cabin.tscn: Biscuit is a walker (characters/walker.gd) on the windowsill dresser top, 0.3 m tall, strolling 1.3 m back and forth behind the vase at 0.3 m/s with no stops (she must blur in the first photo). Static sprite slid along the path, flipped by direction: no walk animation, by design ("that's called style"). PhotoSubjects: "biscuit" on her, "vase" on the vase (moved 10 cm forward so she passes behind it). Also in the generator.
+- Problems / fixes: [Rangga] Her drawing isn't in the project yet (not in Downloads/Desktop/Pictures either), so the sprite uses the crowd stand-in scaled to 0.3 m. Swap: one line in the generator (BISCUIT_TEX + its pixel height), rerun.
+- Result: [Rangga] 10 s run: she moves (x -4.5 → -3.8 → -3.64 → -4.39), measured speed 0.3 m/s (counts as moving), the vase reads still. Renders show her passing behind the vase. The scored first photo itself comes with T-305.
+
+## 2026-11-30 — Cabin: plain brown box on the workbench
+- Did: [Rangga] The box on the workbench (Kenney crate) had printed planks and a motif that clash with the drawn style. levels/cabin.tscn now overrides its mesh with a plain brown material (albedo 0.42, 0.27, 0.15; then Rangga's sample, 0.753, 0.663, 0.506 = #C0A981); same shape and size. Also in the generator, so a rerun keeps it.
+- Result: [Rangga] Render: a plain brown box on the bench; walk test unchanged (406 m2, ring closed).
+
+## 2026-11-30 — T-303 Gaston's cabin + forest clearing
+- Did: [Rangga] New levels/cabin.tscn, generated by a script (scratchpad gen_cabin.py) like the town. Cabin: Kenney Retro Fantasy pieces at scale 4 (1 kit unit = 4 m, so the door is tall enough for the player), 12 x 8 m inside: wood-pane walls, door + two windows in front, one window on the east side, wood floor, gable roof. Inside (Quaternius, scaled to the player): bed + nightstand (back left), workbench (Desk) with the box and a desk lamp (back centre), "windowsill" dresser under the front-left window with the vase on it, fireplace (left wall), bookcase (right wall), small round table + chair, rug, warm ceiling light. Outside: a clearing around the cabin closed by a ring of bushes (box colliders) with three rings of trees behind (trunk colliders), a few trees, rocks, stumps and a log inside, a short wood fence by the east wall, low ground plants.
+- Decisions: [Rangga] The kit has no log walls; its wood-framed stone panes read as a cottage. Walls are zero-thickness panes, so the cabin has its own box colliders (door gap left open) instead of box_colliders.gd. Kenney roof-edge is one gable end with a hipped back end: two full-length copies with gables at opposite ends (one 2 cm higher) make one clean gable roof. Box = Kenney crate and vase = Quaternius houseplant until real ones exist. The Kenney windows sit high (about 1.8 m at this scale), so the "windowsill" is a dresser below the window: Biscuit (T-304) walks along its top. The clearing ring is closed for now; T-316 opens the south side for the path.
+- Did: [Rangga] SceneFlow area "workshop" replaced by "cabin" (levels/cabin.tscn); opening_wake now fades into the cabin. Bernard's out-of-plates line says "cabin". levels/workshop.tscn is no longer used (not deleted).
+- Result: [Rangga] Flood fill with the player's capsule: about 406 m2 reachable, inside the cabin and out the door, never past the ring (farthest 13.3 m from the clearing centre, ring at 15 m). Wake-up cutscene → fade → cabin works.
+
+## 2026-11-30 — Opening story flow (from Rangga) + dialogue rewrite
+- Decision: [Rangga] Opening order: wake-up (2D cutscene) → Gaston wonders what to do → finds a box with a hole → opens it: a plate already holds an image → decides to test it (tutorial: vase + Biscuit) → Margot is suddenly there looking at the photo (no 2D cutscene) → she decides the box belongs in an exhibition, ready in three days → out the door. No more 2D cutscenes for now.
+- Decision: [Rangga] The pre-filled plate shows his room with Gaston asleep, sharp (the box sat open all night and he held still while sleeping). Proposed by Claude; it previews the core rule. To be confirmed.
+- Did: [Rangga] PRD "Opening: Gaston's cabin" steps rewritten (6 steps). TASK.md T-305 updated. data/dialogue/opening.json: wake (shortened, no alarm), new box_found and plate_found, first_photo/first_photo_miss kept, margot rewritten so she appears quietly instead of bursting in.
+
 ## 2026-11-30 — Wake-up cutscene: top-down camera over the bed
 - Did: [Rangga] Feedback: Gaston is lying in bed at the start, but the front-facing camera made him look seated. The camera in levels/opening_wake.tscn now looks straight down at the Quaternius Bed_Single from 1.8 m (screen up = headboard), like the reference top view: pillow behind his head, blanket below. No new model needed.
 - Revision: [Rangga] Camera moved 0.15 m toward the headboard (z -1.03 → -1.18, then -1.26, then -1.34) so his head sits on the middle of the pillow.

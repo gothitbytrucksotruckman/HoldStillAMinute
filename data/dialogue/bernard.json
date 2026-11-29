@@ -39,7 +39,7 @@
 		{ "speaker": "bernard", "text": "...Perhaps a small scratch. Once. Silence." }
 	],
 	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. Back to the workshop for fresh ones..." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. Back to the cabin for fresh ones..." },
 		{ "speaker": "bernard", "text": "I will wait. Waiting is my art." }
 	]
 }

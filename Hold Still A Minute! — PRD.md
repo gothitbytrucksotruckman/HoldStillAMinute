@@ -77,10 +77,12 @@ The game is one continuous story: an opening, three chapters (one day and one ar
 
 Gaston lives in a small cabin in a forest clearing at the edge of the woods, just outside town. The opening is its own area (separate scene); the town is another. Moving between them is a fade with a load, and that's fine: it reads as the walk into town.
 
-1. The title screen view (the box on the workbench) pulls back; Gaston's alarm rings and he wakes in his cabin.
-2. **Playable first photo:** a prompt says "Try it." Biscuit walks along the windowsill past a vase. The developed photo shows the vase sharp and Biscuit as a ghost: the core rule, taught by play.
-3. Gaston: "It captured the vase! But where did the cat go?!" Margot bursts in (she ran over from town), sees the photo, and books the exhibition.
-4. Gaston steps out into the clearing and follows a short forest path. At its end the screen fades and Chapter 1 begins at the edge of town (South Street).
+1. **Wake-up (2D cutscene over the 3D bed, top-down):** Gaston wakes and sits up.
+2. He wonders what to do with his day, then finds a box with a hole in it (on the workbench).
+3. He opens it: a plate inside already holds an image. He is surprised. The plate shows his fireplace, sharp: the box sat open on the workbench all night, pointed at it, and nothing moved.
+4. **Playable first photo (tutorial):** he decides to test it. A prompt says "Try it." Biscuit walks along the windowsill past a potted cactus. The developed photo shows the cactus sharp and Biscuit as a ghost: the core rule, taught by play. Gaston: "It captured the cactus! But where did the cat go?!" The front door stands open; trying to leave before finding the box, Gaston stops ("Not really the time to head outside...").
+5. Margot (his grandkid) is suddenly there, looking at the photo over his shoulder (in-engine and dialogue only, no 2D cutscene). She decides Grandpa's magic box belongs in an exhibition and tells him to get it ready: the show is in three days.
+6. Gaston steps out into the clearing and follows a short forest path. At its end the screen fades and Chapter 1 begins at the edge of town (South Street).
 
 ### Chapter 1: Town Square (Day One). Mechanic: basic timing
 

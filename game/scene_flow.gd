@@ -8,7 +8,7 @@ signal area_changed(area: StringName)
 
 ## Area id -> scene and chapter (0 opening, 1–3 chapters, 4 finale). Add areas here as they're built.
 const AREAS := {
-	&"workshop": {"path": "res://levels/workshop.tscn", "chapter": 0},
+	&"cabin": {"path": "res://levels/cabin.tscn", "chapter": 0},
 	&"square": {"path": "res://levels/bernard_square.tscn", "chapter": 1},
 }
 

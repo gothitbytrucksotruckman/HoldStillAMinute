@@ -11,10 +11,10 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 - [x] T-302 | Chapter 1 progression: track the 3 clients; when all are satisfied → Vermillon/Margot beat → unlock Chapter 2 | Rangga | done
 
 ### Opening: Gaston's cabin (own area, replaces the placeholder levels/workshop.tscn)
-- [ ] T-303 | Cabin: one-room interior (Kenney Retro Fantasy wood floor/walls/roof + Quaternius furniture), workbench with the box, windowsill, vase; outside: a small forest clearing (colored Quaternius trees, bushes, rocks, logs) bounded by trees/rocks/fences | Rangga | todo
-- [ ] T-304 | Biscuit walks along the windowsill past the vase (walker on a path) | Rangga | todo
-- [ ] T-305 | Opening sequence: wake-up (alarm + short camera move), "Try it" prompt, first photo (vase sharp, Biscuit a ghost), Gaston's line, Margot bursts in and books the exhibition, then out the door | Rangga | todo
-- [ ] T-316 | Forest path from the clearing to town: walk it, fade at the end (SceneFlow, the load is fine), arrive at the start of South Street | Rangga | todo
+- [x] T-303 | Cabin: one-room interior (Kenney Retro Fantasy wood floor/walls/roof + Quaternius furniture), workbench with the box, windowsill, vase; outside: a small forest clearing (colored Quaternius trees, bushes, rocks, logs) bounded by trees/rocks/fences | Rangga | done (levels/cabin.tscn; box = Kenney crate in plain brown, the "vase" is a Quaternius potted cactus (kept); front door: open arch + door leaf swung in; ring closed until T-316 opens the path)
+- [x] T-304 | Biscuit walks along the windowsill past the vase (walker on a path) | Rangga | done (static sprite slid along the dresser top behind the vase, no stops; characters/biscuit.png)
+- [x] T-305 | Opening sequence: wake-up 2D cutscene (levels/opening_wake, done as a test), Gaston wonders what to do, finds the box, opens it to a plate that already holds an image (his fireplace, captured in-engine), "Try it" prompt, first photo (cactus sharp, Biscuit a ghost), Gaston's line, Margot suddenly there looking at the photo (no cutscene), exhibition in 3 days, then out the door | Rangga | done (levels/opening_director.gd in the cabin; Margot is a crowd placeholder until T-312; exit path is T-316)
+- [x] T-316 | Forest path from the clearing to town: walk it, fade at the end (SceneFlow, the load is fine), arrive at the start of South Street | Rangga | done (edited in levels/cabin.tscn directly; levels/area_exit.gd)
 
 ### Chapter 1: Town Square
 - [ ] T-306 | Town level: grow bernard_square into the Chapter 1 town (South Street, Statue Plaza, Market Square with Babette's shop, walled garden for Jules & Amélie, props that block/cover) | Rangga | doing (town with route built and tested; tune after playtest)
@@ -37,7 +37,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 ## Blocked / questions
 
 - Owners default to Rangga; reassign as needed (art T-312, T-313).
-- **Assets:** town done from Quaternius + Kenney packs. The cabin can be built from the Kenney Retro Fantasy kit (wood floor, wood-panel walls with doors/windows, roof pieces) + Quaternius furniture and the colored 120725Z nature pack. Still missing: a vase (or use a Quaternius houseplant/jar). Later: farm gate/fence, bell (Ch2); stage, lanterns, bunting (Ch3).
+- **Assets:** town done from Quaternius + Kenney packs. The cabin can be built from the Kenney Retro Fantasy kit (wood floor, wood-panel walls with doors/windows, roof pieces) + Quaternius furniture and the colored 120725Z nature pack. The windowsill pot is a Quaternius cactus (dialogue says cactus). Later: farm gate/fence, bell (Ch2); stage, lanterns, bunting (Ch3).
 - Title screen intro (PRD section 5) is Phase 4; the opening here starts in the cabin directly.
 - Biscuit is Auntie Minou's cat (Ch2): in the opening she has wandered over from town to the cabin, which sits at the edge of the woods just outside town.
 - Carried: web index.pck 40.7 MB (trim in Phase 5); Bernard's thin lines fade at ~6 m.
