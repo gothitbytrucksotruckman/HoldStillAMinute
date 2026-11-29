@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-11-29 — T-311 Dialogue writing
+- Did: [Rangga] New data/dialogue/opening.json for T-305, keys: "wake" (Gaston wakes, talks to the box like a pet), "first_photo" (PRD line "It captured the vase! But where did the cat go?!" + the rule said plainly: the box keeps what stays, forgets what wanders), "first_photo_miss" (fallback if the vase isn't in the shot), "margot" (bursts in, sees the photo, books the town hall, "three days", sends Gaston to the square and Bernard). newlyweds.json: Jules made shy ("Um... sorry"), per PRD "one shy, one fidgety". chapter1.json: Vermillon now shows his secret fear ("No machine will ever replace the artist's hand. Never. Ha. Ha ha."), his rival show is across the street (Margot has the town hall), Margot notices his shaking hands, then the vow with "two days left". Bernard and Babette unchanged (already match the PRD voices).
+- Result: [Rangga] Check script: all 5 files parse, 94 lines, every speaker and mood exists in speakers.json. Long lines page automatically (earlier fix).
+- Note: [Rangga] Margot has no portrait yet (T-312), so her lines show the name only.
+- Next: [Rangga] T-303/T-304/T-305/T-306 wait for the asset packs; art T-312/T-313 by the team.
+
 ## 2026-11-29 — Fix: "F" hint showing during dialogue
 - Did: [Rangga] The interactor (which sets the hint) is paused with the game during dialogue, so a prompt set just before a dialogue froze on screen (seen in the Vermillon scene: "F Hand over"). player/interact_hint.gd now runs while paused, hides on DialogueManager.line_started and stays hidden while DialogueManager.is_playing. Covers every dialogue, not just this scene.
 - Result: [Rangga] Test: hint "Talk" up before; hidden on all 10 lines (newlyweds happy + Vermillon/Margot); back after.

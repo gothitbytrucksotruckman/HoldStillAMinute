@@ -23,7 +23,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 - [x] T-310 | Sir Vermillon mocks Gaston in public; Margot vows the exhibition will happen (camera move + dialogue) | Rangga | done (placeholder sprites; actors placed beside the player until T-306)
 
 ### Writing
-- [ ] T-311 | Dialogue: opening (Gaston, Margot), Babette, Jules & Amélie, Vermillon scene (data/dialogue JSON) | Rangga | todo
+- [ ] T-311 | Dialogue: opening (Gaston, Margot), Babette, Jules & Amélie, Vermillon scene (data/dialogue JSON) | Rangga | done (opening.json ready for T-305)
 
 ### Art (placeholders OK until drawn)
 - [ ] T-312 | Biscuit (world sprite, walk + sitting), Margot (portrait), Vermillon (world sprite) | Rangga | todo

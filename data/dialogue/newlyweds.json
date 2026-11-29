@@ -1,14 +1,14 @@
 {
 	"intro": [
-		{ "speaker": "jules", "text": "Excuse me, sir! Are you the man with the picture box?" },
+		{ "speaker": "jules", "text": "Um... excuse me, sir? Sorry. Are you the man with the picture box?" },
 		{ "speaker": "amelie", "text": "We were married this morning! We want a portrait, a real one, to hang over the fireplace!" },
-		{ "speaker": "jules", "text": "Amélie, darling, you have to stand still for it." },
+		{ "speaker": "jules", "text": "Amélie, darling... I think you have to stand still for it." },
 		{ "speaker": "amelie", "text": "I AM standing still! I'm just... very happy! Oh, look, a pigeon!" },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Jules is a rock. Amélie is a hummingbird." }
 	],
 	"hint": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the square. Maybe there's something here that would make her stop and smile..." },
-		{ "speaker": "jules", "text": "She does love flowers. There were some growing by the square, I think." }
+		{ "speaker": "jules", "text": "She, um... she does love flowers. I saw some growing at the edge of the square." }
 	],
 	"given": [
 		{ "speaker": "amelie", "text": "For me? Oh... it's beautiful." },
@@ -17,10 +17,10 @@
 	],
 	"happy": [
 		{ "speaker": "amelie", "text": "That's us! That's really us! Jules, we're FOREVER!" },
-		{ "speaker": "jules", "text": "Thank you, sir. We'll hang it over the fireplace. Above the clock." }
+		{ "speaker": "jules", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
 	],
 	"unhappy": [
-		{ "speaker": "jules", "text": "It's... almost us. Could we try again?" }
+		{ "speaker": "jules", "text": "It's... almost us. Sorry. Could we try again?" }
 	],
 	"unhappy_amelie_missing": [
 		{ "speaker": "amelie", "text": "Where am I?! I'm just a smudge next to Jules!" },

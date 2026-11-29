@@ -3,12 +3,13 @@
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston and his little wooden box. Everyone, come and look!" },
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Your kings had to sit for six weeks. Mine sat for five seconds." },
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "A toy for fools. I show my paintings the same night as your 'exhibition'. We shall see who the town comes to see." },
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "Ta-ta!" }
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "A toy for fools! No machine will ever replace the artist's hand. Never. Ha. Ha ha." },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "I show my paintings that same night, right across the street from your little 'exhibition'. We shall see where the town goes." },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "Ta-ta, box man!" }
 	],
 	"end": [
-		{ "speaker": "margot", "text": "Grandpa! Don't listen to that peacock. Three photographs, three happy customers!" },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Three plates that didn't turn to milk, at least." },
-		{ "speaker": "margot", "text": "Tomorrow, the market. The exhibition WILL happen. I promise." }
+		{ "speaker": "margot", "text": "Grandpa! Don't listen to that peacock. Did you see his hands shaking? He's scared of your box!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Three photographs, three happy customers. And not one plate turned to milk." },
+		{ "speaker": "margot", "text": "Tomorrow, the market and the farm. Two days left. The exhibition WILL happen, Grandpa. I promise." }
 	]
 }

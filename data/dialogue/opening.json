@@ -1,0 +1,27 @@
+{
+	"wake": [
+		{ "speaker": "gaston", "mood": "idle", "text": "Mmf. Morning already? Who set that alarm... Oh. Me." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Good morning, box. Did you sleep? I didn't. I was thinking about you all night." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Light goes in the little hole, and the plate drinks it up. In theory. Let's see if you're a genius or a breadbin." }
+	],
+	"first_photo": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "It captured the vase! Every petal! Look at that!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "But where did the cat go?! Biscuit was right there. Now she's... a little cloud." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "The vase held still. Biscuit didn't. So the box keeps what stays, and forgets what wanders." }
+	],
+	"first_photo_miss": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Not much of a vase in that one." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Again, box. Point at the vase, hold the shutter, and count to a few." }
+	],
+	"margot": [
+		{ "speaker": "margot", "text": "GRANDPA! You're awake! Is it working? Did the box do the thing?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Margot! Look! A vase. On a plate. Forever." },
+		{ "speaker": "margot", "text": "That's... that's REAL. That's better than a painting! Is that a ghost?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "That's Biscuit. She wouldn't sit still." },
+		{ "speaker": "margot", "text": "Grandpa, this is it. People need to see this. I'm booking the town hall. An exhibition!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "An exhibition? Of what? I have one vase and half a cat." },
+		{ "speaker": "margot", "text": "So take more! Portraits of the whole town. The show is in three days." },
+		{ "speaker": "margot", "text": "I already told everyone in the square. They're waiting for you. Starting with the statue man." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Three days. Hm. Well, box... you heard her. Let's go to work." }
+	]
+}
