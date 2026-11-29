@@ -65,7 +65,7 @@ Nov 27, 2026 · @Rangga Arsandy
 | **Ondine** | 3 | Elegant dancer who never stops twirling |
 | **The Tambourines** | 3 | Festival band: **Lucien** (dramatic vocalist), **Tito** (hyperactive drummer), **Noël** (shy guitarist), **Mimi & Momo** (tambourine). Named after the twins' tambourine, "the only instrument they couldn't break." |
 
-**Biscuit** also appears in the opening, on Gaston's windowsill, so players meet her before Chapter 2.
+**Biscuit** also appears in the opening, on Gaston's cabin windowsill (she wanders over from town), so players meet her before Chapter 2.
 
 **Art count (corrected):** 16 named people: 3 main cast + Bernard, Babette, Jules, Amélie, Auntie Minou, Farmer Bastien, Mimi, Momo, Mayor Bouffant, Ondine, Lucien, Tito, Noël. If pairs share one portrait (Jules & Amélie, Mimi & Momo), that is **14 portraits**. Plus 2 pets (Biscuit, Duchess) and 3–4 reusable townsfolk sprites for crowds. Earlier brainstorm notes said 12; this count supersedes it.
 
@@ -73,11 +73,14 @@ Nov 27, 2026 · @Rangga Arsandy
 
 The game is one continuous story: an opening, three chapters (one day and one area each), and a finale. Each chapter introduces one new mechanic, and clients within a chapter go from easy to harder.
 
-### Opening: Gaston's workshop
+### Opening: Gaston's cabin
 
-1. The title screen view (the box on the workbench) pulls back; Gaston's alarm rings and he wakes.
+Gaston lives in a small cabin in a forest clearing at the edge of the woods, just outside town. The opening is its own area (separate scene); the town is another. Moving between them is a fade with a load, and that's fine: it reads as the walk into town.
+
+1. The title screen view (the box on the workbench) pulls back; Gaston's alarm rings and he wakes in his cabin.
 2. **Playable first photo:** a prompt says "Try it." Biscuit walks along the windowsill past a vase. The developed photo shows the vase sharp and Biscuit as a ghost: the core rule, taught by play.
-3. Gaston: "It captured the vase! But where did the cat go?!" Margot bursts in, sees the photo, and books the exhibition.
+3. Gaston: "It captured the vase! But where did the cat go?!" Margot bursts in (she ran over from town), sees the photo, and books the exhibition.
+4. Gaston steps out into the clearing and follows a short forest path. At its end the screen fades and Chapter 1 begins at the edge of town (South Street).
 
 ### Chapter 1: Town Square (Day One). Mechanic: basic timing
 
@@ -198,7 +201,7 @@ All 2D UI uses the same clean line-art style, line weight and palette as the cha
 
 ### Title screen
 
-- The magic box sits on Gaston's workbench (same room as the opening, so the room is built once).
+- The magic box sits on Gaston's workbench (inside the opening's cabin, so the room is built once).
 - **Long-exposure intro:** the background scene moves, the shutter clicks, moving things fade out, and the title *Hold Still A Minute!* appears in the developed image.
 - Any key skips the intro.
 - Menu labels (clean line art) appear over the developed photo.
@@ -389,7 +392,7 @@ The game is built **phase by phase**. A phase is closed only when its done check
 | **0. Setup** | 1 | Repo, pinned Godot version, empty web export on itch.io (private), PLAN/TASK/LOG files, one test import per asset pack, art style test | Empty web build runs in a browser; one Quaternius prop and one test sprite display correctly |
 | **1. Core camera** | 1–3 | First-person movement, raise camera, hold-to-expose, real-time accumulation, old-photo shader, exposure band, peek (E), scoring numbers, one test scene | Still prop comes out sharp, moving sprite comes out as a ghost, exposure meter reacts correctly, it runs smoothly in the web build |
 | **2. Client loop** | 3–4 | Dialogue system with portraits, client job data, 3 plates, hand-over (F), reactions, album entry, auto-save | Bernard the Bronze is playable start to finish, including failing and retrying |
-| **3a. Opening + Chapter 1** | 4–5 | Workshop opening with Biscuit, town square, Babette, Jules & Amélie, Vermillon scene | A new player finishes Chapter 1 without help |
+| **3a. Opening + Chapter 1** | 4–5 | Cabin opening with Biscuit (cabin, clearing, forest path), town square, Babette, Jules & Amélie, Vermillon scene | A new player finishes Chapter 1 without help |
 | **3b. Chapter 2** | 5–6 | Market and farm, staging items (fish, gate, bell/carrot, candy), Minou, Bastien, Mimi & Momo, sabotage beat | All 3 staging puzzles solvable; testers understand them from dialogue hints |
 | **3c. Chapter 3** | 6–7 | Festival, Mayor, Ondine (double exposure), The Tambourines (briefing + live show with cymbal cue) | All 3 jobs solvable. **Feature freeze at end of day 7** |
 | **4. Finale and wrap-up** | 8–9 | Finale crowd shot, 3 endings, title screen intro, main menu, chapter select, settings, audio pass, tuning, bug fixing | Full playthrough with each ending reached at least once; no blocking bugs |

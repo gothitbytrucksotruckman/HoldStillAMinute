@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/opening_wake.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Bed_Single.fbx" id="2_bed"]
+[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/NightStand_1.fbx" id="3_stand"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood.glb" id="4_wall"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood-window.glb" id="5_window"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wood-floor.glb" id="6_floor"]
+
+[sub_resource type="Environment" id="1_env"]
+background_mode = 1
+background_color = Color(0.75, 0.85, 0.95, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.93, 0.82, 1)
+ambient_light_energy = 0.6
+
+[node name="OpeningWake" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("1_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 4, 0)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.1
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.8, -1.34)
+current = true
+fov = 60.0
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="WallL" parent="Room" instance=ExtResource("4_wall")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3, 0, -2.6)
+
+[node name="WallC" parent="Room" instance=ExtResource("4_wall")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -2.6)
+
+[node name="WallR" parent="Room" instance=ExtResource("5_window")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, 0, -2.6)
+
+[node name="WallTopL" parent="Room" instance=ExtResource("4_wall")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3, 3, -2.6)
+
+[node name="WallTopC" parent="Room" instance=ExtResource("4_wall")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 3, -2.6)
+
+[node name="WallTopR" parent="Room" instance=ExtResource("4_wall")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, 3, -2.6)
+
+[node name="FloorL" parent="Room" instance=ExtResource("6_floor")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.5, 0, -1)
+
+[node name="FloorR" parent="Room" instance=ExtResource("6_floor")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.5, 0, -1)
+
+[node name="FloorL2" parent="Room" instance=ExtResource("6_floor")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.5, 0, 2)
+
+[node name="FloorR2" parent="Room" instance=ExtResource("6_floor")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.5, 0, 2)
+
+[node name="Bed" parent="Room" instance=ExtResource("2_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+
+[node name="NightStand" parent="Room" instance=ExtResource("3_stand")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -1.7, 0, -1.9)
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Gaston" type="AnimatedSprite2D" parent="Overlay"]

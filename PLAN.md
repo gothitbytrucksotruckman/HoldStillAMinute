@@ -53,7 +53,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 - **Target days:** 4–5
 - **Goal:** the opening teaches the rule by play; Day One is complete.
-- **Deliverables:** workshop opening with Biscuit; town square; Babette; Jules & Amélie; Vermillon scene.
+- **Deliverables:** cabin opening with Biscuit (cabin interior, forest clearing, path to town; its own area, fade to the town); town (street, Statue Plaza, Market Square, garden); Babette; Jules & Amélie; Vermillon scene.
 - **Done when:**
   - [ ] A new player finishes Chapter 1 without help.
 

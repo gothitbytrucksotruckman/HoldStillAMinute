@@ -2,6 +2,21 @@
 
 Newest entry first.
 
+## 2026-11-30 — Wake-up cutscene: top-down camera over the bed
+- Did: [Rangga] Feedback: Gaston is lying in bed at the start, but the front-facing camera made him look seated. The camera in levels/opening_wake.tscn now looks straight down at the Quaternius Bed_Single from 1.8 m (screen up = headboard), like the reference top view: pillow behind his head, blanket below. No new model needed.
+- Revision: [Rangga] Camera moved 0.15 m toward the headboard (z -1.03 → -1.18, then -1.26, then -1.34) so his head sits on the middle of the pillow.
+- Result: [Rangga] Ran it: lying frames sit on the pillow; the sit-up frames (top of his head toward the camera) read correctly from above; ends and fades to Workshop.
+
+## 2026-11-30 — Test: Gaston wake-up cutscene (2D over 3D)
+- Did: [Rangga] New levels/opening_wake.tscn + .gd: a 3D bedroom (Kenney wall-pane-wood walls, window, wood floor; Quaternius Bed_Single + NightStand) with a fixed camera facing the bed, and an AnimatedSprite2D on a CanvasLayer playing art/cutscenes/opening/gaston_wake/scene_1 over it, scaled to the screen height and centred. When the animation ends it fades (SceneFlow) to the workshop placeholder.
+- Decisions: [Rangga] The 158 frames are 8 distinct drawings on holds, so only those 8 are loaded, each with its hold as the SpriteFrames frame duration, at 24 fps (about 6.6 s). That keeps video memory at ~8 textures instead of 158. Export already uses "all_resources", so the frames loaded by path are included.
+- Result: [Rangga] Ran the scene: animation plays over the room, ends, fades to Workshop. Not wired to a title screen yet (none exists; Phase 4). Room is a test backdrop, not the final cabin (T-303).
+
+## 2026-11-29 — Plan change: the opening moves to Gaston's cabin
+- Decision: [Rangga] Gaston lives in a cabin in a forest clearing at the edge of the woods, just outside town (not a workshop in town). The opening is its own area (separate scene), the town another; the move between them is a SceneFlow fade with a load, which is fine ("that's the beauty of it"). After the first photo and Margot's visit, Gaston walks a short forest path; at its end the fade brings Chapter 1 in at the start of South Street.
+- Did: [Rangga] PRD: "Opening: Gaston's cabin" (new step 4: the path and fade), Biscuit wanders over from town to the cabin windowsill, title screen box sits in the cabin, Phase 3a row. PLAN.md Phase 3a deliverables. TASK.md: T-303 is now cabin interior + forest clearing; T-305 ends out the door; new T-316 forest path → fade → South Street; T-306 renamed "town"; assets note updated (cabin buildable from the Kenney Retro Fantasy kit + Quaternius furniture + the colored nature pack; vase still missing). T-311 checkbox ticked (was done, box left empty).
+- Why: [Rangga] Fits the asset packs we have, gives the "walk into town" moment, and keeps the tested town scene untouched.
+
 ## 2026-11-29 — Note card hides when the job is done
 - Did: [Rangga] The request card (Tab) kept showing a finished job, because the job stays GameState.current_job until the player talks to another client. player/note_card.gd now treats a satisfied current job like no job: card and "Tab Note" chip hidden, Tab does nothing. Nothing else that reads current_job changed.
 - Result: [Rangga] Newlyweds test: card visible during the job, hidden right after the happy hand-over.
