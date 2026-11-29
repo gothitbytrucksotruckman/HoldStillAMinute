@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://player/interactor.gd" id="3_interactor"]
 [ext_resource type="Script" path="res://player/interact_hint.gd" id="4_hint"]
 [ext_resource type="Script" path="res://player/note_card.gd" id="5_note"]
+[ext_resource type="Script" path="res://player/hands.gd" id="6_hands"]
 
 [sub_resource type="CapsuleShape3D" id="1_shape"]
 radius = 0.3
@@ -25,6 +26,9 @@ current = true
 
 [node name="PhotoCamera" parent="." node_paths=PackedStringArray("view_camera") instance=ExtResource("2_photocam")]
 view_camera = NodePath("../Head/Camera3D")
+
+[node name="Hands" type="Node" parent="."]
+script = ExtResource("6_hands")
 
 [node name="Interactor" type="Node" parent="." node_paths=PackedStringArray("camera", "exclude")]
 script = ExtResource("3_interactor")

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/newlyweds.gd" id="1_script"]
+[ext_resource type="Script" path="res://scoring/photo_subject.gd" id="2_subject"]
+[ext_resource type="Script" path="res://game/interactable.gd" id="3_interact"]
+[ext_resource type="Script" path="res://characters/fidget.gd" id="4_fidget"]
+[ext_resource type="Texture2D" path="res://characters/crowd.png" id="5_crowd"]
+
+[sub_resource type="CapsuleShape3D" id="1_talk"]
+radius = 0.7
+height = 1.7
+
+[node name="Newlyweds" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 2
+alpha_cut = 1
+
+[node name="PhotoSubject" type="Node3D" parent="."]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("2_subject")
+
+[node name="Interactable" type="Area3D" parent="."]
+script = ExtResource("3_interact")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("1_talk")
+
+[node name="Jules" type="Node3D" parent="."]
+position = Vector3(-0.4, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Jules"]
+position = Vector3(0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Jules"]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("2_subject")
+id = &"jules"
+
+[node name="Amelie" type="Node3D" parent="."]
+position = Vector3(0.4, 0, 0)
+script = ExtResource("4_fidget")
+
+[node name="Sprite3D" type="Sprite3D" parent="Amelie"]
+position = Vector3(0, 0.8, 0)
+pixel_size = 0.00074
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Amelie"]
+position = Vector3(0, 0.8, 0)
+script = ExtResource("2_subject")
+id = &"amelie"

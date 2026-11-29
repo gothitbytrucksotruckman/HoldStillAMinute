@@ -13,6 +13,12 @@ var text_prompt := "":
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	process_mode = Node.PROCESS_MODE_ALWAYS # dialogue pauses the interactor, so the hint hides itself
+	DialogueManager.line_started.connect(func(_i: int): hide()) # at once, not a frame later
+
+
+func _process(_delta: float) -> void:
+	visible = not DialogueManager.is_playing # no "F" prompt during any dialogue
 
 
 func _draw() -> void:

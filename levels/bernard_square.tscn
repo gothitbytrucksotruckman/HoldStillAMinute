@@ -12,6 +12,13 @@
 [ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120858Z-1-001/FBX/2Story_Mat.fbx" id="10_s2"]
 [ext_resource type="Script" path="res://levels/phase2_check.gd" id="11_check"]
 [ext_resource type="Script" path="res://game/chapter_director.gd" id="12_director"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120858Z-1-001/FBX/1Story_Sign_Mat.fbx" id="13_shop"]
+[ext_resource type="Resource" path="res://jobs/babette.tres" id="14_babette_job"]
+[ext_resource type="PackedScene" path="res://characters/newlyweds.tscn" id="15_newlyweds"]
+[ext_resource type="Resource" path="res://jobs/newlyweds.tres" id="16_newlyweds_job"]
+[ext_resource type="PackedScene" path="res://game/pickup_item.tscn" id="17_pickup"]
+[ext_resource type="PackedScene" path="res://levels/assets/TreesnNature/FBX-20261128T120522Z-1-001/FBX/Flower_3.fbx" id="18_flower"]
+[ext_resource type="Script" path="res://levels/vermillon_scene.gd" id="19_vscene"]
 
 [sub_resource type="PlaneMesh" id="1_ground"]
 size = Vector2(60, 60)
@@ -130,6 +137,93 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 script = ExtResource("7_subject")
 id = &"passersby"
 
+[node name="BabetteShop" type="Node3D" parent="."]
+position = Vector3(-8, 0, 1.5)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Building" parent="BabetteShop" instance=ExtResource("13_shop")]
+
+[node name="ShopSign" type="Node3D" parent="BabetteShop"]
+position = Vector3(0, 3.6, 2.75)
+script = ExtResource("7_subject")
+id = &"shop_sign"
+
+[node name="Babette" parent="." instance=ExtResource("2_client")]
+position = Vector3(-4.6, 0, 3.6)
+job = ExtResource("14_babette_job")
+texture = ExtResource("5_crowd")
+
+[node name="Newlyweds" parent="." instance=ExtResource("15_newlyweds")]
+position = Vector3(5, 0, 1.5)
+job = ExtResource("16_newlyweds_job")
+
+[node name="Flower" parent="." instance=ExtResource("17_pickup")]
+position = Vector3(-4, 0, -6)
+
+[node name="Flower_3" parent="Flower" instance=ExtResource("18_flower")]
+
+[node name="Customers" type="Node3D" parent="."]
+
+[node name="Customer1" type="Node3D" parent="Customers"]
+position = Vector3(-2.8, 0, 1.1)
+script = ExtResource("6_walker")
+half_width = 2.5
+speed = 1.0
+start_offset = 0.1
+enters_at_start = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Customers/Customer1"]
+position = Vector3(0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Customers/Customer1"]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"customers"
+
+[node name="Customer2" type="Node3D" parent="Customers"]
+position = Vector3(-2.8, 0, 1.4)
+script = ExtResource("6_walker")
+half_width = 2.5
+speed = 0.85
+start_offset = 0.55
+enters_at_start = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Customers/Customer2"]
+position = Vector3(0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Customers/Customer2"]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"customers"
+
+[node name="Customer3" type="Node3D" parent="Customers"]
+position = Vector3(-2.8, 0, 0.8)
+script = ExtResource("6_walker")
+half_width = 2.5
+speed = 1.15
+start_offset = 0.9
+enters_at_start = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Customers/Customer3"]
+position = Vector3(0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Customers/Customer3"]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"customers"
+
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
 
@@ -142,7 +236,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 [node name="Phase2Check" type="Node" parent="."]
 script = ExtResource("11_check")
 
-[node name="ChapterDirector" type="Node" parent="."]
+[node name="VermillonScene" type="Node3D" parent="."]
+script = ExtResource("19_vscene")
+
+[node name="Vermillon" type="Node3D" parent="VermillonScene"]
+
+[node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Vermillon"]
+position = Vector3(0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="Margot" type="Node3D" parent="VermillonScene"]
+
+[node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Margot"]
+position = Vector3(0, 0.6, 0)
+pixel_size = 0.00055
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="ChapterDirector" type="Node" parent="." node_paths=PackedStringArray("end_scene")]
 script = ExtResource("12_director")
+end_scene = NodePath("../VermillonScene")
 clients = Array[StringName]([&"bernard", &"babette", &"newlyweds"])
 dialogue_file = "res://data/dialogue/chapter1.json"

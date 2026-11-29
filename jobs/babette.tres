@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3]
+
+[ext_resource type="Script" path="res://camera/exposure_band.gd" id="1_qpyrv"]
+[ext_resource type="Script" path="res://jobs/job_rule.gd" id="2_6fyfa"]
+[ext_resource type="Script" path="res://jobs/client_job.gd" id="3_631l3"]
+
+[sub_resource type="Resource" id="Resource_lves0"]
+script = ExtResource("1_qpyrv")
+min_time = 3.5
+max_time = 5.5
+wash_span = 2.5
+
+[sub_resource type="Resource" id="Resource_xuuyx"]
+script = ExtResource("2_6fyfa")
+subject_id = &"shop_sign"
+
+[sub_resource type="Resource" id="Resource_0t5lb"]
+script = ExtResource("2_6fyfa")
+subject_id = &"customers"
+op = 1
+value = 0.25
+
+[resource]
+script = ExtResource("3_631l3")
+id = &"babette"
+display_name = "Babette"
+request_text = "My shop sign, with NO customers! A crowd makes it look cheap."
+rules = Array[ExtResource("2_6fyfa")]([SubResource("Resource_xuuyx"), SubResource("Resource_0t5lb")])
+band = SubResource("Resource_lves0")
+dialogue_file = "res://data/dialogue/babette.json"
+finale_trick = "A fresh croissant to hold"

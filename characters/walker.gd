@@ -10,12 +10,18 @@ extends Node3D
 @export var walk_min := 3.5 # seconds walking between stops
 @export var walk_max := 7.0
 @export var start_offset := 0.0 # 0..1 along the path, so several walkers don't move in step
+## Customer mode: the -half_width end is a shop door. Reaching it, the walker goes inside (hidden, so
+## photos don't see them) for a while, then comes back out.
+@export var enters_at_start := false
+@export var inside_min := 1.5 # seconds inside
+@export var inside_max := 4.0
 
 var _start: Vector3
 var _x := 0.0
 var _dir := 1.0
 var _timer := 0.0
 var _paused := false
+var _inside := 0.0 # seconds left inside the shop
 
 @onready var _sprite: Sprite3D = get_node_or_null("Sprite3D")
 
@@ -27,6 +33,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _inside > 0.0:
+		_inside -= delta
+		if _inside <= 0.0:
+			show() # back out the door
+		return
 	_timer -= delta
 	if _timer <= 0.0:
 		_paused = not _paused
@@ -35,6 +46,9 @@ func _process(delta: float) -> void:
 		return
 	_x += _dir * speed * delta
 	if absf(_x) >= half_width:
+		if enters_at_start and _dir < 0.0:
+			_inside = randf_range(inside_min, inside_max)
+			hide()
 		_x = clampf(_x, -half_width, half_width)
 		_dir = -_dir
 	position = _start + transform.basis.x.normalized() * _x

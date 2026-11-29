@@ -10,6 +10,10 @@ extends CharacterBody3D
 @onready var camera: Camera3D = $Head/Camera3D
 
 
+func _enter_tree() -> void:
+	add_to_group(&"player") # before any _ready, so other nodes can find the player
+
+
 func _ready() -> void:
 	# Browsers refuse pointer lock without a user gesture (console error); on web the first click captures.
 	if not OS.has_feature("web"):

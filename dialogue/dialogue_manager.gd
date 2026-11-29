@@ -21,6 +21,7 @@ var is_playing := false
 
 var _lines: Array = []
 var _index := 0
+var _rest := "" # text of the current line that didn't fit; shown as the next page on F
 var _shown := 0.0
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
 var _was_paused := false
@@ -56,6 +57,7 @@ func play(lines: Array) -> void:
 	get_tree().paused = true
 	_mouse_before = Input.mouse_mode
 	_panel.show()
+	await get_tree().process_frame # let the box lay out once, so the text area has its real size
 	_show_line()
 	await finished
 
@@ -65,11 +67,36 @@ func _show_line() -> void:
 	_name.text = line.get("name", "")
 	_portrait.texture = line.get("portrait")
 	_portrait.visible = _portrait.texture != null
-	_text.text = line.get("text", "")
+	_show_page(line.get("text", ""))
+	line_started.emit(_index)
+
+
+## Shows as much of `text` as fits the fixed box; the rest waits in _rest for the next F press.
+func _show_page(text: String) -> void:
+	var fit := _fit(text)
+	_rest = text.substr(fit.length()).strip_edges()
+	_text.text = fit
 	_text.visible_characters = 0
 	_shown = 0.0
 	_more.hide()
-	line_started.emit(_index)
+
+
+## Longest run of whole words from the start of `text` that fits the text area's size.
+func _fit(text: String) -> String:
+	var font := _text.get_theme_font("font")
+	var fs := _text.get_theme_font_size("font_size")
+	var w := _text.size.x
+	var h := _text.size.y
+	if w <= 0.0 or font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y <= h:
+		return text
+	var words := text.split(" ")
+	var out := ""
+	for word in words:
+		var next := word if out == "" else out + " " + word
+		if font.get_multiline_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y > h and out != "":
+			break
+		out = next
+	return out
 
 
 func _process(delta: float) -> void:
@@ -100,6 +127,9 @@ func _input(event: InputEvent) -> void:
 	if _text.visible_characters < _text.get_total_character_count():
 		_text.visible_characters = _text.get_total_character_count() # finish the line first
 		_more.show()
+		return
+	if _rest != "": # same line continues on the next page
+		_show_page(_rest)
 		return
 	_index += 1
 	if _index < _lines.size():
@@ -151,13 +181,13 @@ func _build_ui() -> void:
 	style.border_color = INK
 	style.set_border_width_all(4)
 	style.content_margin_left = 22
-	style.content_margin_right = 22
+	style.content_margin_right = 64 # keeps text clear of the "F ▸" indicator in the bottom-right corner
 	style.content_margin_top = 12
 	style.content_margin_bottom = 10
 	box.add_theme_stylebox_override("panel", style)
 	box.anchor_left = 0.18
 	box.anchor_right = 0.82
-	box.anchor_top = 0.80
+	box.anchor_top = 0.77 # room for two rows of text; longer lines page (_fit)
 	box.anchor_bottom = 0.96
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(box)

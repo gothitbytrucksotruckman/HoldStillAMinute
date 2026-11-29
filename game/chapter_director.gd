@@ -2,7 +2,7 @@ class_name ChapterDirector
 extends Node
 ## Tracks one chapter's clients (PRD section 3: three clients per chapter). When every listed client is
 ## satisfied: plays the chapter's end beat, unlocks the next chapter and saves. Put one in each chapter area.
-## The end beat is dialogue for now; T-310 turns Chapter 1's into the Vermillon scene.
+## The end beat is either plain dialogue or an end_scene (Chapter 1: levels/vermillon_scene.gd).
 
 signal progress_changed(done: int, total: int)
 signal chapter_completed(chapter: int)
@@ -11,6 +11,7 @@ signal chapter_completed(chapter: int)
 @export var clients: Array[StringName] = [] # client job ids, e.g. [&"bernard", &"babette", &"newlyweds"]
 @export_file("*.json") var dialogue_file := ""
 @export var end_key := "end" # dialogue key played when the chapter is complete
+@export var end_scene: Node # optional: a node with a play() coroutine that replaces the end dialogue
 
 
 func _ready() -> void:
@@ -36,10 +37,14 @@ func _on_client_satisfied(id: StringName) -> void:
 
 
 func _complete() -> void:
-	# Let the client's own happy lines finish first (they start right after client_satisfied).
+	# Let the client's own happy lines finish first. They start right after client_satisfied, in the same
+	# frame, so wait one frame or is_playing is still false here.
+	await get_tree().process_frame
 	while DialogueManager.is_playing:
 		await get_tree().process_frame
-	if dialogue_file != "" and DialogueData.has_key(dialogue_file, end_key):
+	if end_scene:
+		await end_scene.play()
+	elif dialogue_file != "" and DialogueData.has_key(dialogue_file, end_key):
 		await DialogueManager.play(DialogueData.lines(dialogue_file, end_key))
 	GameState.unlock_chapter(chapter + 1)
 	SaveSystem.save_game()

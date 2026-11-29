@@ -1,0 +1,50 @@
+{
+	"intro": [
+		{ "speaker": "jules", "text": "Excuse me, sir! Are you the man with the picture box?" },
+		{ "speaker": "amelie", "text": "We were married this morning! We want a portrait, a real one, to hang over the fireplace!" },
+		{ "speaker": "jules", "text": "Amélie, darling, you have to stand still for it." },
+		{ "speaker": "amelie", "text": "I AM standing still! I'm just... very happy! Oh, look, a pigeon!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Jules is a rock. Amélie is a hummingbird." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the square. Maybe there's something here that would make her stop and smile..." },
+		{ "speaker": "jules", "text": "She does love flowers. There were some growing by the square, I think." }
+	],
+	"given": [
+		{ "speaker": "amelie", "text": "For me? Oh... it's beautiful." },
+		{ "speaker": "jules", "text": "Look at that. Not a single wiggle." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Quick, before the hummingbird comes back. Hold still!" }
+	],
+	"happy": [
+		{ "speaker": "amelie", "text": "That's us! That's really us! Jules, we're FOREVER!" },
+		{ "speaker": "jules", "text": "Thank you, sir. We'll hang it over the fireplace. Above the clock." }
+	],
+	"unhappy": [
+		{ "speaker": "jules", "text": "It's... almost us. Could we try again?" }
+	],
+	"unhappy_amelie_missing": [
+		{ "speaker": "amelie", "text": "Where am I?! I'm just a smudge next to Jules!" },
+		{ "speaker": "jules", "text": "A very happy smudge, darling." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She has to stop wiggling first. Something to hold her attention, maybe." }
+	],
+	"unhappy_jules_missing": [
+		{ "speaker": "amelie", "text": "Jules! You moved! You NEVER move!" }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "jules", "text": "Is it night in the picture? We were married in the morning." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. A little longer." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "amelie", "text": "We look like two ghosts in the snow!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. The light flooded in." }
+	],
+	"funny": [
+		{ "speaker": "amelie", "text": "Why am I see-through?! Am I a ghost bride?!" },
+		{ "speaker": "jules", "text": "A beautiful ghost bride." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Half wiggle, half still. Almost there." }
+	],
+	"retry": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. I'll fetch more." },
+		{ "speaker": "amelie", "text": "We'll wait! We have the rest of our lives!" }
+	]
+}

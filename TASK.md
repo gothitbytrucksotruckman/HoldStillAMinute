@@ -17,10 +17,10 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 
 ### Chapter 1: Town Square
 - [ ] T-306 | Square level: grow bernard_square into the Chapter 1 square (Babette's shop front, a spot for Jules & Amélie, props that block/cover) | Rangga | todo
-- [ ] T-307 | Babette job: shop sign as the subject, customers going in and out (busy walkers), "no customers, not overexposed"; band + rules tuned like Bernard | Rangga | todo
-- [ ] T-308 | Held item: pick up (F) one item, show it in the corner, give it (F) to a client | Rangga | todo
-- [ ] T-309 | Jules & Amélie job: two subjects; Amélie fidgets (manual PhotoSubject) until given the calming item found in the square; then both hold still | Rangga | todo
-- [ ] T-310 | Sir Vermillon mocks Gaston in public; Margot vows the exhibition will happen (camera move + dialogue) | Rangga | todo
+- [x] T-307 | Babette job: shop sign as the subject, customers going in and out (busy walkers), "no customers, not overexposed"; band + rules tuned like Bernard | Rangga | done (placeholder sprite; shop placement provisional until T-306)
+- [x] T-308 | Held item: pick up (F) one item, show it in the corner, give it (F) to a client | Rangga | done
+- [x] T-309 | Jules & Amélie job: two subjects; Amélie fidgets (manual PhotoSubject) until given the calming item found in the square; then both hold still | Rangga | done (placeholder sprites; positions provisional until T-306)
+- [x] T-310 | Sir Vermillon mocks Gaston in public; Margot vows the exhibition will happen (camera move + dialogue) | Rangga | done (placeholder sprites; actors placed beside the player until T-306)
 
 ### Writing
 - [ ] T-311 | Dialogue: opening (Gaston, Margot), Babette, Jules & Amélie, Vermillon scene (data/dialogue JSON) | Rangga | todo

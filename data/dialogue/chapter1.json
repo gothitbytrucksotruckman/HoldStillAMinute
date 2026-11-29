@@ -1,7 +1,14 @@
 {
+	"vermillon": [
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston and his little wooden box. Everyone, come and look!" },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Your kings had to sit for six weeks. Mine sat for five seconds." },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "A toy for fools. I show my paintings the same night as your 'exhibition'. We shall see who the town comes to see." },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "Ta-ta!" }
+	],
 	"end": [
-		{ "speaker": "margot", "text": "Grandpa! Three photographs, three happy customers!" },
+		{ "speaker": "margot", "text": "Grandpa! Don't listen to that peacock. Three photographs, three happy customers!" },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Three plates that didn't turn to milk, at least." },
-		{ "speaker": "margot", "text": "Tomorrow, the market. The exhibition WILL happen." }
+		{ "speaker": "margot", "text": "Tomorrow, the market. The exhibition WILL happen. I promise." }
 	]
 }

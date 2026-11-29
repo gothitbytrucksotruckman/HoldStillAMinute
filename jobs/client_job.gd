@@ -16,6 +16,14 @@ extends Resource
 ## funny, retry.
 @export_file("*.json") var dialogue_file := ""
 
+## Subjects that count as "the client" for the FUNNY see-through reaction. Empty = just [id].
+## For a couple, e.g. [&"jules", &"amelie"].
+@export var client_subjects: Array[StringName] = []
+
+## Staging: an item this client accepts (e.g. &"flower" for the newlyweds). Empty = none.
+## Giving it plays the dialogue key "given" and emits Client.item_given (T-309 calms the client).
+@export var wants_item: StringName = &""
+
 ## Finale: the item or action that calms this client (PRD section 3, "Finale").
 @export var finale_trick := ""
 
@@ -30,8 +38,10 @@ const GHOST_MIN := 0.15
 ## how clearly the client shows (their lowest visibility), minus how far the exposure is from the
 ## middle of the band (seconds, scaled small so clarity matters most).
 func quality(scores: Dictionary, open_time: float) -> float:
-	var vals: Array = scores.get(id, [0.0])
-	var clarity: float = vals.min() if not vals.is_empty() else 0.0
+	var clarity := 1.0
+	for sid in (client_subjects if not client_subjects.is_empty() else [id]):
+		var vals: Array = scores.get(sid, [0.0])
+		clarity = minf(clarity, vals.min() if not vals.is_empty() else 0.0)
 	var mid := (band.min_time + band.max_time) / 2.0
 	return clarity - absf(open_time - mid) * 0.01
 
@@ -54,7 +64,8 @@ func judge(scores: Dictionary, open_time: float) -> Dictionary:
 		if rule.op == JobRule.Op.AT_LEAST:
 			var worst: float = vals.min() # every subject with this id must be clear (e.g. both twins)
 			if worst < rule.value:
-				if rule.subject_id == id and worst >= GHOST_MIN:
+				var is_client := rule.subject_id in client_subjects if not client_subjects.is_empty() else rule.subject_id == id
+				if is_client and worst >= GHOST_MIN:
 					ghost = true
 					reasons.append("%s_ghost" % rule.subject_id)
 				else:

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3]
+
+[ext_resource type="Script" path="res://camera/exposure_band.gd" id="1_rbq1q"]
+[ext_resource type="Script" path="res://jobs/job_rule.gd" id="2_b8xf3"]
+[ext_resource type="Script" path="res://jobs/client_job.gd" id="3_vw1wk"]
+
+[sub_resource type="Resource" id="Resource_hs3vl"]
+script = ExtResource("1_rbq1q")
+max_time = 5.0
+wash_span = 3.0
+
+[sub_resource type="Resource" id="Resource_7n1cp"]
+script = ExtResource("2_b8xf3")
+subject_id = &"jules"
+
+[sub_resource type="Resource" id="Resource_ugk2s"]
+script = ExtResource("2_b8xf3")
+subject_id = &"amelie"
+
+[resource]
+script = ExtResource("3_vw1wk")
+id = &"newlyweds"
+display_name = "Jules & Amélie"
+request_text = "Our wedding portrait! Both of us, nice and clear."
+rules = Array[ExtResource("2_b8xf3")]([SubResource("Resource_7n1cp"), SubResource("Resource_ugk2s")])
+band = SubResource("Resource_hs3vl")
+dialogue_file = "res://data/dialogue/newlyweds.json"
+client_subjects = Array[StringName]([&"jules", &"amelie"])
+wants_item = &"flower"
+finale_trick = "A flower for Amélie"

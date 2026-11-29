@@ -9,6 +9,8 @@ signal job_started(job: ClientJob)
 signal photo_judged(verdict: Dictionary)
 ## All plates used and no photo left to give: the "retry" lines played and the plates refilled.
 signal job_restarted
+## The player gave this client the item its job wants (staging, T-309 calms the client on this).
+signal item_given(item_id: StringName)
 
 @export var job: ClientJob
 @export var texture: Texture2D:
@@ -21,8 +23,10 @@ signal job_restarted
 
 var started := false
 var satisfied := false
+var given := false # received job.wants_item
 
 var _camera: Node # the player's PhotoCamera, known once the job starts
+var _hands: Node # the player's Hands (found via the "player" group)
 
 @onready var subject: PhotoSubject = $PhotoSubject
 @onready var interactable: Interactable = $Interactable
@@ -40,13 +44,23 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	interactable.prompt = "Hand over" if _can_hand_over() else "Talk"
+	if _hands == null:
+		var player := get_tree().get_first_node_in_group(&"player")
+		_hands = player.get_node_or_null("Hands") if player else null
+	if _can_give():
+		interactable.prompt = "Give %s" % _hands.display_name
+	elif _can_hand_over():
+		interactable.prompt = "Hand over"
+	else:
+		interactable.prompt = "Talk"
 
 
 func _on_interacted(by: Node) -> void:
 	if not started:
 		await DialogueManager.play(DialogueData.lines(job.dialogue_file, "intro"))
 		start_job(by.get_node("PhotoCamera"))
+	elif _can_give():
+		await give_item()
 	elif _can_hand_over():
 		await hand_over()
 	else:
@@ -112,6 +126,20 @@ func _store_in_album(v: Dictionary) -> void:
 			and job.quality(old.scores, old.open_time) >= job.quality(v.scores, v.open_time):
 		return
 	GameState.set_album_entry(job.id, v.photo, v.rating, v.open_time, v.scores)
+
+
+## Takes the wanted item from the player's hands (staging).
+func give_item() -> void:
+	var item: Dictionary = _hands.take()
+	given = true
+	item_given.emit(item.item_id)
+	if DialogueData.has_key(job.dialogue_file, "given"):
+		await DialogueManager.play(DialogueData.lines(job.dialogue_file, "given"))
+
+
+func _can_give() -> bool:
+	return started and not satisfied and not given and job.wants_item != &"" \
+		and _hands != null and _hands.has_item(job.wants_item)
 
 
 func _can_hand_over() -> bool:

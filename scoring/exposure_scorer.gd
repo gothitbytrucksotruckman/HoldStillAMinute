@@ -59,7 +59,8 @@ func _physics_process(delta: float) -> void:
 		rids.append(body.get_rid())
 	for s: PhotoSubject in get_tree().get_nodes_in_group(PhotoSubject.GROUP):
 		var target := s.global_position
-		var in_frame := camera.is_position_in_frustum(target)
+		# Hidden (e.g. a customer inside the shop) = not in the photo at all.
+		var in_frame := s.is_visible_in_tree() and camera.is_position_in_frustum(target)
 		var blocked := false
 		if in_frame:
 			var q := PhysicsRayQueryParameters3D.create(from, target)
