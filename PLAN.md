@@ -51,6 +51,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 ## Phase 3a — Opening + Chapter 1 (CURRENT)
 
+> Design change (2026-11-30): the cabin's Kenney shell is replaced by the CreativeTrio cottage (outside) with a Quaternius interior. The room is now 5.8 x 8.7 m with no windows inside, so Biscuit's "windowsill" is a dresser by the front door (see LOG.md).
+
 - **Target days:** 4–5
 - **Goal:** the opening teaches the rule by play; Day One is complete.
 - **Deliverables:** cabin opening with Biscuit (cabin interior, forest clearing, path to town; its own area, fade to the town); town (street, Statue Plaza, Market Square, garden); Babette; Jules & Amélie; Vermillon scene.

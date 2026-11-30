@@ -3,6 +3,7 @@
 ## 3D models
 Quaternius (CC0) - https://quaternius.com
 Kenney (CC0) - https://www.kenney.nl (Retro Fantasy Kit, Building Kit, Retro Textures)
+Cottage by CreativeTrio (CC0) - Poly Pizza, https://poly.pizza/m/YDGLLT0emC
 
 ## Wind Audio
 https://freesound.org/people/Borgory/sounds/751473/

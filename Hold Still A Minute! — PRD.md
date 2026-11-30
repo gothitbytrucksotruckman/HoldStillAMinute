@@ -65,7 +65,7 @@ Nov 27, 2026 · @Rangga Arsandy
 | **Ondine** | 3 | Elegant dancer who never stops twirling |
 | **The Tambourines** | 3 | Festival band: **Lucien** (dramatic vocalist), **Tito** (hyperactive drummer), **Noël** (shy guitarist), **Mimi & Momo** (tambourine). Named after the twins' tambourine, "the only instrument they couldn't break." |
 
-**Biscuit** also appears in the opening, on Gaston's cabin windowsill (she wanders over from town), so players meet her before Chapter 2.
+**Biscuit** also appears in the opening, on the dresser by Gaston's front door (she wanders over from town), so players meet her before Chapter 2.
 
 **Art count (corrected):** 16 named people: 3 main cast + Bernard, Babette, Jules, Amélie, Auntie Minou, Farmer Bastien, Mimi, Momo, Mayor Bouffant, Ondine, Lucien, Tito, Noël. If pairs share one portrait (Jules & Amélie, Mimi & Momo), that is **14 portraits**. Plus 2 pets (Biscuit, Duchess) and 3–4 reusable townsfolk sprites for crowds. Earlier brainstorm notes said 12; this count supersedes it.
 
@@ -80,7 +80,7 @@ Gaston lives in a small cabin in a forest clearing at the edge of the woods, jus
 1. **Wake-up (2D cutscene over the 3D bed, top-down):** Gaston wakes and sits up.
 2. He wonders what to do with his day, then finds a box with a hole in it (on the workbench).
 3. He opens it: a plate inside already holds an image. He is surprised. The plate shows his fireplace, sharp: the box sat open on the workbench all night, pointed at it, and nothing moved.
-4. **Playable first photo (tutorial):** he decides to test it. A prompt says "Try it." Biscuit walks along the windowsill past a potted cactus. The developed photo shows the cactus sharp and Biscuit as a ghost: the core rule, taught by play. Gaston: "It captured the cactus! But where did the cat go?!" The front door stands open; trying to leave before finding the box, Gaston stops ("Not really the time to head outside...").
+4. **Playable first photo (tutorial):** he decides to test it. A prompt says "Try it." Biscuit walks along the dresser by the door, past a potted cactus. The developed photo shows the cactus sharp and Biscuit as a ghost: the core rule, taught by play. Gaston: "It captured the cactus! But where did the cat go?!" The front door stands open; trying to leave before finding the box, Gaston stops ("Not really the time to head outside...").
 5. Margot (his grandkid) is suddenly there, looking at the photo over his shoulder (in-engine and dialogue only, no 2D cutscene). She decides Grandpa's magic box belongs in an exhibition and tells him to get it ready: the show is in three days.
 6. Gaston steps out into the clearing and follows a short forest path. At its end the screen fades and Chapter 1 begins at the edge of town (South Street).
 

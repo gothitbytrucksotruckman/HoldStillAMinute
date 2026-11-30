@@ -3,15 +3,14 @@
 [ext_resource type="Script" path="res://levels/opening_wake.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Bed_Single.fbx" id="2_bed"]
 [ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/NightStand_1.fbx" id="3_stand"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood.glb" id="4_wall"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood-window.glb" id="5_window"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wood-floor.glb" id="6_floor"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Normal Wall by Quaternius - Jrc0L53QYY/Normal.fbx" id="4_wall"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Wood Floor by Quaternius - Jw4zM0TcVo/Wood.fbx" id="5_floor"]
 
 [sub_resource type="Environment" id="1_env"]
 background_mode = 1
-background_color = Color(0.75, 0.85, 0.95, 1)
+background_color = Color(0.72, 0.82, 0.9, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 0.93, 0.82, 1)
+ambient_light_color = Color(1, 0.96, 0.88, 1)
 ambient_light_energy = 0.6
 
 [node name="OpeningWake" type="Node3D"]
@@ -21,52 +20,82 @@ script = ExtResource("1_script")
 environment = SubResource("1_env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 4, 0)
-light_color = Color(1, 0.9, 0.75, 1)
-light_energy = 1.1
+transform = Transform3D(0.8253356, -0.44229966, 0.3509874, 0, 0.62161, 0.7833269, -0.5646425, -0.6465076, 0.51303685, 0, 0, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+shadow_enabled = true
+
+[node name="CabinLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.6, -0.4)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.8
+omni_range = 9.0
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.8, -1.34)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -2.27, 0.99, -4.202)
 current = true
 fov = 60.0
 
 [node name="Room" type="Node3D" parent="."]
 
-[node name="WallL" parent="Room" instance=ExtResource("4_wall")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3, 0, -2.6)
+[node name="WallBack0" parent="Room" instance=ExtResource("4_wall")]
+position = Vector3(-1.45, 0, -3.55856)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="WallC" parent="Room" instance=ExtResource("4_wall")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -2.6)
+[node name="WallBack1" parent="Room" instance=ExtResource("4_wall")]
+position = Vector3(1.45, 0, -3.55856)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="WallR" parent="Room" instance=ExtResource("5_window")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, 0, -2.6)
+[node name="WallLeft0" parent="Room" instance=ExtResource("4_wall")]
+position = Vector3(-1.75856, 0, -3.25)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="WallTopL" parent="Room" instance=ExtResource("4_wall")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3, 3, -2.6)
+[node name="WallLeft1" parent="Room" instance=ExtResource("4_wall")]
+position = Vector3(-1.75856, 0, -0.35)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="WallTopC" parent="Room" instance=ExtResource("4_wall")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 3, -2.6)
+[node name="Floor00" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(-1.6, 0.02, -3.45)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="WallTopR" parent="Room" instance=ExtResource("4_wall")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 3, 3, -2.6)
+[node name="Ceiling00" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(-1.6, 3.0315, -3.45)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="FloorL" parent="Room" instance=ExtResource("6_floor")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.5, 0, -1)
+[node name="Floor01" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(-1.6, 0.02, -0.35)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="FloorR" parent="Room" instance=ExtResource("6_floor")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.5, 0, -1)
+[node name="Ceiling01" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(-1.6, 3.0315, -0.35)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="FloorL2" parent="Room" instance=ExtResource("6_floor")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.5, 0, 2)
+[node name="Floor10" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(1.6, 0.02, -3.45)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="FloorR2" parent="Room" instance=ExtResource("6_floor")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.5, 0, 2)
+[node name="Ceiling10" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(1.6, 3.0315, -3.45)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Floor11" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(1.6, 0.02, -0.35)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Ceiling11" parent="Room" instance=ExtResource("5_floor")]
+position = Vector3(1.6, 3.0315, -0.35)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
 [node name="Bed" parent="Room" instance=ExtResource("2_bed")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -2.27, 0, -3.52)
 
 [node name="NightStand" parent="Room" instance=ExtResource("3_stand")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -1.7, 0, -1.9)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.42, 0, -4.36)
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 

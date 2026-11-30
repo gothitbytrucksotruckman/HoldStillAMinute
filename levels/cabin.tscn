@@ -13,11 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://btqsocmutv3mw" path="res://art/plates/first_plate_fireplace.png" id="11_plate"]
 [ext_resource type="Texture2D" uid="uid://byswrr3atb2ml" path="res://levels/assets/textures/kenney_retro-textures-fantasy/PNG/floor_ground_dirt.png" id="12_dirt"]
 [ext_resource type="Script" uid="uid://b1itpt58noyol" path="res://levels/area_exit.gd" id="13_exit"]
-[ext_resource type="PackedScene" uid="uid://brrvp8wki10kp" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood.glb" id="r_0"]
-[ext_resource type="PackedScene" uid="uid://syv8or7m7yx4" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-pane-wood-window.glb" id="r_1"]
-[ext_resource type="PackedScene" uid="uid://cqej8lxe8aatm" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wall-flat-gate.glb" id="r_2"]
-[ext_resource type="PackedScene" uid="uid://bky1wh0t1gh4f" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/wood-floor.glb" id="r_3"]
-[ext_resource type="PackedScene" uid="uid://xfy7drxi1flp" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/roof-edge.glb" id="r_4"]
 [ext_resource type="PackedScene" uid="uid://c5ta7ylcbei8y" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Bed_Single.fbx" id="r_5"]
 [ext_resource type="PackedScene" uid="uid://dofw321wwwrlp" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/NightStand_1.fbx" id="r_6"]
 [ext_resource type="PackedScene" uid="uid://bhd0jc5jm414d" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Desk.fbx" id="r_7"]
@@ -54,6 +49,9 @@
 [ext_resource type="PackedScene" uid="uid://cmexuvmgolplr" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Grass_Short.fbx" id="r_38"]
 [ext_resource type="PackedScene" uid="uid://c7i150074dffd" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Flowers.fbx" id="r_39"]
 [ext_resource type="PackedScene" uid="uid://b3kyg4k8gbkue" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Plant_1.fbx" id="r_40"]
+[ext_resource type="ArrayMesh" path="res://levels/assets/Buildings/Cottage by CreativeTrio - YDGLLT0emC/cottage_open.res" id="c_cottage"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Normal Wall by Quaternius - Jrc0L53QYY/Normal.fbx" id="c_wall"]
+[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Wood Floor by Quaternius - Jw4zM0TcVo/Wood.fbx" id="c_floor"]
 
 [sub_resource type="StandardMaterial3D" id="grass_mat"]
 albedo_texture = ExtResource("3_grass")
@@ -73,22 +71,22 @@ ambient_light_color = Color(1, 0.96, 0.88, 1)
 ambient_light_energy = 0.6
 
 [sub_resource type="BoxShape3D" id="wall_0"]
-size = Vector3(12.4, 4, 0.2)
+size = Vector3(6.4, 4, 0.3)
 
 [sub_resource type="BoxShape3D" id="wall_1"]
-size = Vector3(0.2, 4, 8.4)
+size = Vector3(0.3, 4, 9.4)
 
 [sub_resource type="BoxShape3D" id="wall_2"]
-size = Vector3(0.2, 4, 8.4)
+size = Vector3(0.3, 4, 9.4)
 
 [sub_resource type="BoxShape3D" id="wall_3"]
-size = Vector3(5.4, 4, 0.2)
+size = Vector3(2.4, 4, 0.3)
 
 [sub_resource type="BoxShape3D" id="wall_4"]
-size = Vector3(5.4, 4, 0.2)
+size = Vector3(2.4, 4, 0.3)
 
 [sub_resource type="BoxShape3D" id="wall_5"]
-size = Vector3(1.6, 1.4, 0.2)
+size = Vector3(1.6, 1.4, 0.3)
 
 [sub_resource type="BoxShape3D" id="box_area"]
 size = Vector3(0.5, 0.5, 0.5)
@@ -127,133 +125,191 @@ shadow_enabled = true
 environment = SubResource("env")
 
 [node name="CabinLight" type="OmniLight3D" parent="." unique_id=2145536136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -0.4)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 0.8
 omni_range = 9.0
 
 [node name="Cabin" type="Node3D" parent="." unique_id=2121850389]
 
-[node name="Back0" parent="Cabin" unique_id=673313609 instance=ExtResource("r_0")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -4, 0, -4)
+[node name="Cottage" type="MeshInstance3D" parent="Cabin"]
+position = Vector3(0, -0.08, 0)
+scale = Vector3(24, 24, 24)
+mesh = ExtResource("c_cottage")
 
-[node name="Front0" parent="Cabin" unique_id=263984538 instance=ExtResource("r_1")]
-transform = Transform3D(-4, 0, -2.8959921e-05, 0, 4, 0, 2.8959921e-05, 0, -4, -4, 0, 4)
+[node name="WallBack0" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(-1.45, 0, -3.55856)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Back1" parent="Cabin" unique_id=1460362169 instance=ExtResource("r_0")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -4)
+[node name="WallBack1" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(1.45, 0, -3.55856)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Front1" parent="Cabin" unique_id=1174424066 instance=ExtResource("r_2")]
-transform = Transform3D(-4, 0, -2.8959921e-05, 0, 4, 0, 2.8959921e-05, 0, -4, 0, 0, 4)
+[node name="WallLeft0" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(-1.75856, 0, -3.25)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Back2" parent="Cabin" unique_id=732197796 instance=ExtResource("r_0")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 4, 0, -4)
+[node name="WallRight0" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(1.75856, 0, -3.25)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Front2" parent="Cabin" unique_id=285250189 instance=ExtResource("r_1")]
-transform = Transform3D(-4, 0, -2.8959921e-05, 0, 4, 0, 2.8959921e-05, 0, -4, 4, 0, 4)
+[node name="WallLeft1" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(-1.75856, 0, -0.35)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Left0" parent="Cabin" unique_id=1863981778 instance=ExtResource("r_0")]
-transform = Transform3D(-1.4479961e-05, 0, 4, 0, 4, 0, -4, 0, -1.4479961e-05, -6, 0, -2)
+[node name="WallRight1" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(1.75856, 0, -0.35)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Right0" parent="Cabin" unique_id=1343823072 instance=ExtResource("r_1")]
-transform = Transform3D(-1.4479961e-05, 0, -4, 0, 4, 0, 4, 0, -1.4479961e-05, 6, 0, -2)
+[node name="WallLeft2" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(-1.75856, 0, 2.55)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Left1" parent="Cabin" unique_id=1053519583 instance=ExtResource("r_0")]
-transform = Transform3D(-1.4479961e-05, 0, 4, 0, 4, 0, -4, 0, -1.4479961e-05, -6, 0, 2)
+[node name="WallRight2" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(1.75856, 0, 2.55)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.725, 0.58, 0.58)
 
-[node name="Right1" parent="Cabin" unique_id=57482701 instance=ExtResource("r_0")]
-transform = Transform3D(-1.4479961e-05, 0, -4, 0, 4, 0, 4, 0, -1.4479961e-05, 6, 0, 2)
+[node name="WallFrontL" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(-1.85, 0, 2.85856)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(0.525, 0.58, 0.58)
 
-[node name="Floor00" parent="Cabin" unique_id=1623770810 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, -4, -0.11, -2)
+[node name="WallFrontR" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(1.85, 0, 2.85856)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(0.525, 0.58, 0.58)
 
-[node name="Floor01" parent="Cabin" unique_id=72845995 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, -4, -0.11, 2)
+[node name="WallFrontTop" parent="Cabin" instance=ExtResource("c_wall")]
+position = Vector3(0, 2.35, 2.85856)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(0.4, 0.58, 0.58)
 
-[node name="Floor10" parent="Cabin" unique_id=610992359 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, -0.11, -2)
+[node name="Floor00" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 0.02, -3.45)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="Floor11" parent="Cabin" unique_id=1002975765 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, -0.11, 2)
+[node name="Ceiling00" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 3.0315, -3.45)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="Floor20" parent="Cabin" unique_id=981390304 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 4, -0.11, -2)
+[node name="Floor01" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 0.02, -0.35)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="Floor21" parent="Cabin" unique_id=379591936 instance=ExtResource("r_3")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 4, -0.11, 2)
+[node name="Ceiling01" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 3.0315, -0.35)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="RoofW" parent="Cabin" unique_id=455229225 instance=ExtResource("r_4")]
-transform = Transform3D(-2.8959921e-05, 0, -12, 0, 4, 0, 8, 0, -4.3439883e-05, 0, 4, 0)
+[node name="Floor02" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 0.02, 2.75)
+scale = Vector3(0.8, 0.3, 0.775)
 
-[node name="RoofE" parent="Cabin" unique_id=1132485594 instance=ExtResource("r_4")]
-transform = Transform3D(-2.910472e-05, 0, 12, 0, 4, 0, -8.04, 0, -4.3439883e-05, 0, 4.02, 0)
+[node name="Ceiling02" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(-1.6, 3.0315, 2.75)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Floor10" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 0.02, -3.45)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Ceiling10" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 3.0315, -3.45)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Floor11" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 0.02, -0.35)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Ceiling11" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 3.0315, -0.35)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Floor12" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 0.02, 2.75)
+scale = Vector3(0.8, 0.3, 0.775)
+
+[node name="Ceiling12" parent="Cabin" instance=ExtResource("c_floor")]
+position = Vector3(1.6, 3.0315, 2.75)
+rotation = Vector3(3.14159, 0, 0)
+scale = Vector3(0.8, 0.3, 0.775)
 
 [node name="CabinWalls" type="StaticBody3D" parent="." unique_id=126519997]
 
 [node name="Wall0" type="CollisionShape3D" parent="CabinWalls" unique_id=1018128320]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4.85)
 shape = SubResource("wall_0")
 
 [node name="Wall1" type="CollisionShape3D" parent="CabinWalls" unique_id=19400876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2, -0.35)
 shape = SubResource("wall_1")
 
 [node name="Wall2" type="CollisionShape3D" parent="CabinWalls" unique_id=1044821573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 2, -0.35)
 shape = SubResource("wall_2")
 
 [node name="Wall3" type="CollisionShape3D" parent="CabinWalls" unique_id=255003497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, 4.15)
 shape = SubResource("wall_3")
 
 [node name="Wall4" type="CollisionShape3D" parent="CabinWalls" unique_id=835700315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 4.15)
 shape = SubResource("wall_4")
 
 [node name="Wall5" type="CollisionShape3D" parent="CabinWalls" unique_id=1148064728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 4.15)
 shape = SubResource("wall_5")
 
 [node name="Furniture" type="Node3D" parent="." unique_id=825655509]
 script = ExtResource("2_colliders")
 
 [node name="Bed" parent="Furniture" unique_id=818626529 instance=ExtResource("r_5")]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -4.7, 0, -2.9)
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -2.27, 0, -3.52)
 
 [node name="NightStand" parent="Furniture" unique_id=1151458862 instance=ExtResource("r_6")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.55, 0, -3.65)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.42, 0, -4.36)
 
 [node name="Workbench" parent="Furniture" unique_id=2117529992 instance=ExtResource("r_7")]
-transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.5, 0, -3.55)
+transform = Transform3D(5.204749e-17, 0, 0.85, 0, 0.85, 0, -0.85, 0, 5.204749e-17, -2.42, 0, -0.8)
 
 [node name="Stool" parent="Furniture" unique_id=1074623361 instance=ExtResource("r_8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0, -1.4)
 
 [node name="Windowsill" parent="Furniture" unique_id=1763257173 instance=ExtResource("r_9")]
-transform = Transform3D(-0.6, 0, -4.343988e-06, 0, 0.6, 0, 4.343988e-06, 0, -0.6, -4, 0, 3.6)
+transform = Transform3D(-0.6, 0, -4.343988e-06, 0, 0.6, 0, 4.343988e-06, 0, -0.6, -1.9, 0, 3.56)
 
 [node name="Fireplace" parent="Furniture" unique_id=232965799 instance=ExtResource("r_10")]
-transform = Transform3D(-1.9909946e-06, 0, 0.55, 0, 0.55, 0, -0.55, 0, -1.9909946e-06, -5.7, 0, 1.6)
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, -0, 0, 0.55, 1.4, 0, -4.33)
 
 [node name="Bookcase" parent="Furniture" unique_id=1222073180 instance=ExtResource("r_11")]
-transform = Transform3D(-2.3529935e-06, 0, -0.65, 0, 0.65, 0, 0.65, 0, -2.3529935e-06, 5.75, 0, 1.4)
+transform = Transform3D(-2.352993e-06, 0, -0.65, 0, 0.65, 0, 0.65, 0, -2.352993e-06, 2.61, 0, -1.3)
 
 [node name="Table" parent="Furniture" unique_id=1126371606 instance=ExtResource("r_12")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 3, 0, -1.6)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 1.6, 0, 1.7)
 
 [node name="Chair" parent="Furniture" unique_id=1924596527 instance=ExtResource("r_13")]
-transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 3, 0, -0.75)
+transform = Transform3D(-1, 0, -7.23998e-06, 0, 1, 0, 7.23998e-06, 0, -1, 1.6, 0, 2.55)
 
 [node name="FrontDoor" parent="Furniture" unique_id=643432879 instance=ExtResource("r_14")]
-transform = Transform3D(-3.257991e-06, 0, 0.52, 0, 0.52, 0, -0.9, 0, -1.8823948e-06, 0.95691574, 0, 4.0017314)
+transform = Transform3D(-3.257991e-06, 0, 0.52, 0, 0.52, 0, -0.9, 0, -1.882395e-06, 0.88, 0, 4.55)
 
 [node name="Shelf" parent="Furniture" unique_id=275637922 instance=ExtResource("r_15")]
-transform = Transform3D(-0.6, 0, -4.343988e-06, 0, 0.6, 0, 4.343988e-06, 0, -0.6, 4, 0, 3.7)
+transform = Transform3D(-0.6, 0, -4.343988e-06, 0, 0.6, 0, 4.343988e-06, 0, -0.6, 2.1, 0, 3.73)
 
 [node name="Decor" type="Node3D" parent="." unique_id=1947916678]
 
 [node name="MagicBox" parent="Decor" unique_id=284975847 instance=ExtResource("r_16")]
-transform = Transform3D(1.1591109, 0, 0.3105836, 0, 1.2, 0, -0.3105836, 0, 1.1591109, 0.3, 0.78, -3.6)
+transform = Transform3D(-0.3105836, 0, 1.159111, 0, 1.2, 0, -1.159111, 0, -0.3105836, -2.47, 0.78, -0.6)
 
 [node name="Interactable" type="Area3D" parent="Decor/MagicBox" unique_id=1615822803]
 script = ExtResource("8_interactable")
@@ -264,7 +320,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 shape = SubResource("box_area")
 
 [node name="Cactus" parent="Decor" unique_id=124103431 instance=ExtResource("r_17")]
-transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -4.4, 0.81, 3.5)
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -2.3, 0.81, 3.46)
 
 [node name="PhotoSubject" type="Node3D" parent="Decor/Cactus" unique_id=1120809720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -272,10 +328,10 @@ script = ExtResource("5_subject")
 id = &"cactus"
 
 [node name="DeskLamp" parent="Decor" unique_id=429638102 instance=ExtResource("r_18")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.1, 0.78, -3.7)
+transform = Transform3D(4.898587e-17, 0, 0.8, 0, 0.8, 0, -0.8, 0, 4.898587e-17, -2.57, 0.78, -0.15)
 
 [node name="Carpet" parent="Decor" unique_id=1438857741 instance=ExtResource("r_19")]
-transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 0, 0.03, 0.8)
+transform = Transform3D(-3.61999e-06, 0, 1, 0, 1, 0, -1, 0, -3.61999e-06, 0, 0.03, 0.4)
 
 [node name="Ring" type="Node3D" parent="." unique_id=1237419093]
 script = ExtResource("2_colliders")
@@ -1004,7 +1060,7 @@ transform = Transform3D(-0.09072132, 0, 1.1835281, 0, 1.187, 0, -1.1835281, 0, -
 transform = Transform3D(-0.20215552, 0, -1.1199005, 0, 1.138, 0, 1.1199005, 0, -0.20215552, -3.567, 0, 11.036)
 
 [node name="Biscuit" type="Node3D" parent="." unique_id=798125160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.81, 3.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.81, 3.76)
 script = ExtResource("4_walker")
 half_width = 0.55
 speed = 0.3
@@ -1113,4 +1169,4 @@ margot = NodePath("../Margot")
 door_trigger = NodePath("../DoorTrigger")
 
 [node name="Player" parent="." unique_id=1697492151 instance=ExtResource("1_player")]
-transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -2.6, 0, -1.6)
+transform = Transform3D(-0.812952, 0, 0.5823307, 0, 1, 0, -0.5823307, 0, -0.812952, -1.1, 0, -2.5)
