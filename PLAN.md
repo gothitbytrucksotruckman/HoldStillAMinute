@@ -81,7 +81,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 - **Target days:** 8–9
 - **Goal:** the full game, start to every ending.
-- **Deliverables:** finale crowd shot; 3 endings; title screen intro; main menu; chapter select; settings; audio pass; tuning; bug fixing; cozy look pass (glow/bloom, brightness and warm colour adjustments, screen-space sun rays; live view only, photos unchanged; see LOG 2026-11-30).
+- **Deliverables:** finale crowd shot; 3 endings; title screen intro; main menu; chapter select; settings; audio pass; tuning; bug fixing; settings menu grows out of the Esc pause card added in Phase 3a (ui/pause_menu.gd); cozy look pass (glow/bloom, brightness and warm colour adjustments, screen-space sun rays; live view only, photos unchanged; see LOG 2026-11-30).
 - **Done when:**
   - [ ] Full playthrough with each ending reached at least once.
   - [ ] No blocking bugs.

@@ -24,7 +24,6 @@
 [ext_resource type="PackedScene" uid="uid://1qhmh0pb22fn" path="res://levels/assets/InteriornFurniture/FBX-20261128T120702Z-1-001/FBX/Chair.fbx" id="r_13"]
 [ext_resource type="PackedScene" uid="uid://las0f3mwuwbi" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Door_2.fbx" id="r_14"]
 [ext_resource type="PackedScene" uid="uid://s8hgko7qbggk" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Shelf_Small1.fbx" id="r_15"]
-[ext_resource type="PackedScene" uid="uid://cr7f27te3btc0" path="res://levels/assets/Buildings/kenney/kenney_retro-fantasy-kit/Models/GLB format/detail-crate.glb" id="r_16"]
 [ext_resource type="PackedScene" uid="uid://7rrs0m1eqhcx" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_3.fbx" id="r_17"]
 [ext_resource type="PackedScene" uid="uid://cr58xxw66iqq" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Light_Desk.fbx" id="r_18"]
 [ext_resource type="PackedScene" uid="uid://cnk12ru2i7pb2" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Carpet_1.fbx" id="r_19"]
@@ -50,6 +49,7 @@
 [ext_resource type="PackedScene" uid="uid://c7i150074dffd" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Flowers.fbx" id="r_39"]
 [ext_resource type="PackedScene" uid="uid://b3kyg4k8gbkue" path="res://levels/assets/TreesnNature/FBX-20261128T120725Z-1-001/FBX/Plant_1.fbx" id="r_40"]
 [ext_resource type="ArrayMesh" path="res://levels/assets/Buildings/Cottage by CreativeTrio - YDGLLT0emC/cottage_open.res" id="c_cottage"]
+[ext_resource type="ArrayMesh" path="res://levels/magic_box.res" id="c_box"]
 [ext_resource type="PackedScene" path="res://levels/assets/Buildings/Normal Wall by Quaternius - Jrc0L53QYY/Normal.fbx" id="c_wall"]
 [ext_resource type="PackedScene" path="res://levels/assets/Buildings/Wood Floor by Quaternius - Jw4zM0TcVo/Wood.fbx" id="c_floor"]
 
@@ -90,6 +90,7 @@ size = Vector3(1.6, 1.4, 0.3)
 
 [sub_resource type="BoxShape3D" id="box_area"]
 size = Vector3(0.5, 0.5, 0.5)
+
 
 [sub_resource type="StandardMaterial3D" id="dirt_mat"]
 albedo_texture = ExtResource("12_dirt")
@@ -308,8 +309,11 @@ transform = Transform3D(-0.6, 0, -4.343988e-06, 0, 0.6, 0, 4.343988e-06, 0, -0.6
 
 [node name="Decor" type="Node3D" parent="." unique_id=1947916678]
 
-[node name="MagicBox" parent="Decor" unique_id=284975847 instance=ExtResource("r_16")]
+[node name="MagicBox" type="Node3D" parent="Decor" unique_id=284975847]
 transform = Transform3D(-0.3105836, 0, 1.159111, 0, 1.2, 0, -1.159111, 0, -0.3105836, -2.47, 0.78, -0.6)
+
+[node name="detail-crate" type="MeshInstance3D" parent="Decor/MagicBox"]
+mesh = ExtResource("c_box")
 
 [node name="Interactable" type="Area3D" parent="Decor/MagicBox" unique_id=1615822803]
 script = ExtResource("8_interactable")

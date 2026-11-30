@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_playing:
+	if not is_playing or PauseMenu.visible: # clicks on the pause card must not advance the line behind it
 		return
 	var advance: bool = event.is_action_pressed("interact") \
 		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
@@ -136,6 +136,13 @@ func _input(event: InputEvent) -> void:
 		_show_line()
 	else:
 		_end()
+
+
+## Drops the current dialogue without finishing it (restart from the pause menu). Whoever awaited play()
+## belongs to the scene being thrown away, so `finished` is not emitted.
+func stop() -> void:
+	is_playing = false
+	_panel.hide()
 
 
 func _end() -> void:
