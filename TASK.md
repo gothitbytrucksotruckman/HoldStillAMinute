@@ -17,7 +17,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 - [x] T-316 | Forest path from the clearing to town: walk it, fade at the end (SceneFlow, the load is fine), arrive at the start of South Street | Rangga | done (edited in levels/cabin.tscn directly; levels/area_exit.gd)
 
 ### Chapter 1: Town Square
-- [ ] T-306 | Town level: grow bernard_square into the Chapter 1 town (South Street, Statue Plaza, Market Square with Babette's shop, walled garden for Jules & Amélie, props that block/cover) | Rangga | doing (town with route built and tested; tune after playtest)
+- [ ] T-306 | Town level: grow bernard_square into the Chapter 1 town (South Street, Statue Plaza, Market Square with Babette's shop, walled garden for Jules & Amélie, props that block/cover) | Rangga | doing (town with route built and tested; 2026-11-30: 3D cobbles + Quaternius garden wall, see LOG; tune after playtest)
 - [x] T-307 | Babette job: shop sign as the subject, customers going in and out (busy walkers), "no customers, not overexposed"; band + rules tuned like Bernard | Rangga | done (placeholder sprite; shop placement provisional until T-306)
 - [x] T-308 | Held item: pick up (F) one item, show it in the corner, give it (F) to a client | Rangga | done
 - [x] T-309 | Jules & Amélie job: two subjects; Amélie fidgets (manual PhotoSubject) until given the calming item found in the square; then both hold still | Rangga | done (placeholder sprites; positions provisional until T-306)
