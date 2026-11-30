@@ -31,7 +31,7 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 - [ ] T-313 | Babette, Jules & Amélie (world sprites + portraits), the calming item | Rangga | todo
 
 ### Close
-- [ ] T-314 | Web check: opening → Chapter 1 complete in the web build (self-check like T-215) | Rangga | todo
+- [ ] T-314 | Web check: opening → Chapter 1 complete in the web build (self-check like T-215) | Rangga | doing
 - [ ] T-315 | Playtest: a new player plays the opening + Chapter 1 without help; testers watch silently and log where they get stuck | Rangga | todo
 
 ## Blocked / questions

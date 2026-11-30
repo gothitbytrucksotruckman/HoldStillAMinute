@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ClientJob" format=3]
+[gd_resource type="Resource" script_class="ClientJob" format=3 uid="uid://bnbydf4q4yk16"]
 
-[ext_resource type="Script" path="res://camera/exposure_band.gd" id="1_3j1vo"]
-[ext_resource type="Script" path="res://jobs/job_rule.gd" id="2_hwwhj"]
-[ext_resource type="Script" path="res://jobs/client_job.gd" id="3_53r87"]
+[ext_resource type="Script" uid="uid://dxnbmpp5gufny" path="res://camera/exposure_band.gd" id="1_3j1vo"]
+[ext_resource type="Script" uid="uid://duwp12j3xcmf4" path="res://jobs/job_rule.gd" id="2_hwwhj"]
+[ext_resource type="Script" uid="uid://cjbp182vgp573" path="res://jobs/client_job.gd" id="3_53r87"]
 
 [sub_resource type="Resource" id="Resource_nqehc"]
 script = ExtResource("1_3j1vo")
