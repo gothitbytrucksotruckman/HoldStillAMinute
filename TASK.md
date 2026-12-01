@@ -32,7 +32,13 @@ Builds on Phase 2: client NPC + job data + judging + hand-over + retry + album +
 
 ### Close
 - [x] T-314 | Web check: opening → Chapter 1 complete in the web build (self-check like T-215) | Rangga | done (game/chapter1_check.gd, `?check=chapter1`: PASS on desktop and web)
-- [ ] T-315 | Playtest: a new player plays the opening + Chapter 1 without help; testers watch silently and log where they get stuck | Rangga | todo
+- [x] T-315 | Playtest: a new player plays the opening + Chapter 1 without help; testers watch silently and log where they get stuck | Rangga | done (2026-12-01: not passed yet; findings → T-317 to T-319, re-test T-320; see LOG)
+
+### From the T-315 playtest
+- [ ] T-317 | No plate limit: unlimited photos; the newest photo is the one in the box (no Keep/Discard, shutter never blocked); remove plate icons, out-of-plates and job-restart flow; jobs and the opening tutorial follow | Rangga | done (see LOG 2026-12-01)
+- [ ] T-318 | Tutorial cards: after the box is picked up, a pop-up with 2-3 pages (in-engine screenshots + one line each: raise, hold to expose, E to peek); on the first peek, a card explaining the meter; meter made to read as information, not a button | Rangga | done (see LOG 2026-12-02)
+- [ ] T-319 | Quest list (top left): opening goals ("Find out what the box does", "Head to town"); Chapter 1 "Find three clients to test out the magic box (0/3)" + one line per met client, ticked when happy; replaces the top-centre hints | Rangga | done (see LOG 2026-12-02)
+- [ ] T-320 | Re-test: a NEW player plays the opening + Chapter 1 without help (the phase's Done-when check) | Rangga | todo
 
 ## Blocked / questions
 

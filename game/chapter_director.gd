@@ -12,11 +12,20 @@ signal chapter_completed(chapter: int)
 @export_file("*.json") var dialogue_file := ""
 @export var end_key := "end" # dialogue key played when the chapter is complete
 @export var end_scene: Node # optional: a node with a play() coroutine that replaces the end dialogue
+## Quest list (T-319): the chapter's goal, shown with a done/total counter; done_title once completed.
+@export var quest_title := ""
+@export var done_title := ""
 
 
 func _ready() -> void:
 	GameState.unlock_chapter(chapter) # being here means it's reached, even if loaded directly (tests, editor F6)
 	GameState.client_satisfied.connect(_on_client_satisfied)
+	if quest_title != "":
+		QuestLog.set_goal(done_title if is_completed() and done_title != "" else _quest_title())
+
+
+func _quest_title() -> String:
+	return "%s (%d/%d)" % [quest_title, done_count(), clients.size()]
 
 
 func done_count() -> int:
@@ -32,6 +41,8 @@ func _on_client_satisfied(id: StringName) -> void:
 	if id not in clients:
 		return
 	progress_changed.emit(done_count(), clients.size())
+	if quest_title != "" and not is_completed():
+		QuestLog.set_title(_quest_title())
 	if done_count() == clients.size() and not is_completed():
 		await _complete()
 
@@ -48,4 +59,6 @@ func _complete() -> void:
 		await DialogueManager.play(DialogueData.lines(dialogue_file, end_key))
 	GameState.unlock_chapter(chapter + 1)
 	SaveSystem.save_game()
+	if done_title != "":
+		QuestLog.set_title(done_title)
 	chapter_completed.emit(chapter)

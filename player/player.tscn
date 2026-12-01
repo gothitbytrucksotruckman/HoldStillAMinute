@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://camera/photo_camera.tscn" id="2_photocam"]
 [ext_resource type="Script" path="res://player/interactor.gd" id="3_interactor"]
 [ext_resource type="Script" path="res://player/interact_hint.gd" id="4_hint"]
-[ext_resource type="Script" path="res://player/note_card.gd" id="5_note"]
 [ext_resource type="Script" path="res://player/hands.gd" id="6_hands"]
 
 [sub_resource type="CapsuleShape3D" id="1_shape"]
@@ -47,12 +46,3 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_hint")
 
-[node name="NoteCard" type="Control" parent="Interactor/HUD"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("5_note")

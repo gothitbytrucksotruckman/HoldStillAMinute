@@ -1,7 +1,7 @@
 extends Control
 ## "Inside the box" overlay. Raising the camera puts the view inside the pinhole box: everything is
 ## pitch black except a soft-edged circle in the middle of the screen. The circle closes in from beyond
-## the screen edges as raise_t goes 0 -> 1. Plate icons sit in the top-right corner on the black.
+## the screen edges as raise_t goes 0 -> 1. No plate icons (no plate limit, T-317).
 
 const INK := Color("#2F2F2F")
 const PAPER := Color("#E7E7E7")
@@ -11,14 +11,6 @@ const SOFT_EDGE := 0.18 # share of the radius that fades from clear to black
 var raise_t := 0.0: # 0 = lowered, 1 = raised
 	set(v):
 		raise_t = v
-		queue_redraw()
-var plates := 3:
-	set(v):
-		plates = v
-		queue_redraw()
-var max_plates := 3:
-	set(v):
-		max_plates = v
 		queue_redraw()
 
 var exposing := false: # shows the ticking dial
@@ -30,13 +22,8 @@ var open_time := 0.0:
 		open_time = v
 		queue_redraw()
 
-var empty_flash := 0.0: # 1 -> 0 after trying to expose with no plates left
-	set(v):
-		empty_flash = v
-		queue_redraw()
 
 const TICKS_PER_SECOND := 4 # the dial hand jumps in steps, like a clock ticking
-const WARN := Color("#A34A3B") # brick red, art/STYLE.md palette
 
 var _hole: GradientTexture2D
 
@@ -72,15 +59,7 @@ func _draw() -> void:
 	draw_rect(Rect2(0, sq.position.y, sq.position.x, d), black)
 	draw_rect(Rect2(sq.end.x, sq.position.y, s.x - sq.end.x, d), black)
 
-	# Plates left (bright) / used (faded), top right on the black
 	var m := 40.0 * k
-	var pw := 26.0 * k
-	var ph := 34.0 * k
-	for i in max_plates:
-		var r := Rect2(s.x - m - (max_plates - i) * (pw + 12.0 * k), m, pw, ph)
-		var fill := Color(PAPER, fade.a if i < plates else fade.a * 0.25)
-		draw_rect(r, fill.lerp(Color(WARN, fade.a), empty_flash))
-		draw_rect(r, Color(INK, fade.a), false, 2.0 * k)
 
 	# Ticking dial (bottom right) while the shutter is open: one turn per second, in discrete ticks.
 	# It shows that time is passing, not a target: the exposure meter comes with the peek (T-112).

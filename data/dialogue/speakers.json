@@ -4,7 +4,8 @@
 		"portraits": {
 			"idle": "res://art/portraits/gaston/idle.png",
 			"hands_out": "res://art/portraits/gaston/hands-out.png",
-			"hands_crossed": "res://art/portraits/gaston/hands-crossed.png"
+			"hands_crossed": "res://art/portraits/gaston/hands-crossed.png",
+			"thinking": "res://art/portraits/gaston/thinking.png"
 		}
 	},
 	"vermillon": {

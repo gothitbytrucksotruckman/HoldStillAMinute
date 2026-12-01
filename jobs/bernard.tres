@@ -24,6 +24,7 @@ script = ExtResource("3_53r87")
 id = &"bernard"
 display_name = "Bernard the Bronze"
 request_text = "Capture my art! Only me, no pigeons, no gawkers."
+quest_text = "a photo of him with no passersby in it"
 rules = Array[ExtResource("2_hwwhj")]([SubResource("Resource_ppjiq"), SubResource("Resource_lsl4x")])
 band = SubResource("Resource_nqehc")
 dialogue_file = "res://data/dialogue/bernard.json"

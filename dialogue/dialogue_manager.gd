@@ -149,7 +149,10 @@ func _end() -> void:
 	is_playing = false
 	_panel.hide()
 	get_tree().paused = _was_paused
-	Input.mouse_mode = _mouse_before
+	# Re-capture if it was captured, but never free the mouse: dialogue doesn't free it itself, and a stale
+	# "visible" (dialogue started before the player captured it) would read as Esc to the pause card.
+	if _mouse_before == Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = _mouse_before
 	finished.emit()
 
 

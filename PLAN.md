@@ -51,6 +51,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 ## Phase 3a — Opening + Chapter 1 (CURRENT)
 
+> Design change (2026-12-01, from the T-315 playtest): no plate limit (unlimited photos; the newest is the one in the box, no Keep/Discard); tutorial pop-up cards after the box is picked up, plus a card explaining the peek meter; a quest list in the top-left corner. New tasks T-317 to T-320 (TASK.md); the "Done when" check is re-run with a new player (T-320). T-317 to T-319 done 2026-12-02.
+
 > Design change (2026-11-30): the cabin's Kenney shell is replaced by the CreativeTrio cottage (outside) with a Quaternius interior. The room is now 5.8 x 8.7 m with no windows inside, so Biscuit's "windowsill" is a dresser by the front door (see LOG.md).
 
 - **Target days:** 4–5

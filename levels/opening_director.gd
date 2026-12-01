@@ -17,9 +17,16 @@ const CARD := Color(0.95, 0.9, 0.81)
 @export var door_trigger: Area3D # just inside the open front door: no leaving before the box is found
 @export var turn_time := 0.8
 
+## T-318 tutorial cards: in-engine screenshots (art/tutorial) + one line each, shown right after the box.
+const INTRO_PAGES := [
+	["res://art/tutorial/raise.png", "Right-click to raise the box. Now you're looking through its little hole."],
+	["res://art/tutorial/photo.png", "Hold left-click to let the light in, and let go after about 3 seconds. Whatever stays still comes out sharp; whatever moves fades away. (The cactus stayed. Biscuit wandered off.)"],
+	["res://art/tutorial/peek.png", "Press E to peek at your photo. Take as many as you like: the newest one stays in the box."],
+]
+const METER_TEXT := "That bar isn't a button: it shows how long you held. Too short comes out too dark, too long comes out washed out. Every client likes a different amount, so aim for \"good\"."
+
 var _player: Node3D
 var _camera: Node # the player's PhotoCamera
-var _hint := "" # one tutorial line, top centre
 var _show_plate := false
 var _done := false
 var _has_box := false
@@ -37,19 +44,22 @@ func _ready() -> void:
 		box.hide()
 		box_interactable.enabled = false
 		_has_box = true
-		_set_hint("Head out the door and follow the path to town.")
+		_goal_town()
 		return
+	QuestLog.clear() # nothing to do until Gaston is up
 	_give_box(false)
 	box_interactable.interacted.connect(_on_box, CONNECT_ONE_SHOT)
 	while SceneFlow.busy: # let the fade from the wake-up finish first
 		await get_tree().process_frame
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "wake"))
-	_set_hint("Look around. (WASD to walk, mouse to look)")
+	if not _has_box:
+		QuestLog.set_goal("Find out what the box does", [
+			{"id": "bench", "text": "Look around: something's on the workbench (WASD to walk, F to look)"}])
 
 
 func _on_box(_by: Node) -> void:
 	box_interactable.enabled = false
-	_set_hint("")
+	QuestLog.tick(&"bench")
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "box_found"))
 	_show_plate = true
 	_hud.queue_redraw()
@@ -59,15 +69,28 @@ func _on_box(_by: Node) -> void:
 	box.hide()
 	_give_box(true)
 	_camera.band = job.band
-	_camera.max_plates = job.plates
-	_camera.reset_plates()
 	GameState.set_client(job.id, job) # the note card (Tab) shows the "Try it" request
 	_camera.raised_changed.connect(_on_raised)
-	_camera.exposure_finished.connect(func(_t: float): _set_hint(""))
-	# Deferred: these fire while the peek screen is still closing (it unpauses after).
-	_camera.photo_kept.connect(_on_kept, CONNECT_DEFERRED)
-	_camera.photo_discarded.connect(_refill_if_empty, CONNECT_DEFERRED)
-	_set_hint("Try it! Right-click to raise the box.")
+	_camera.exposure_finished.connect(func(_t: float): QuestLog.tick(&"shoot"))
+	# Gaston reacts when the player first looks at a new photo (E). Deferred: it fires as the peek screen closes.
+	_camera.photo_seen.connect(_on_seen, CONNECT_DEFERRED)
+	_camera.peek_opened.connect(_explain_meter, CONNECT_ONE_SHOT)
+	QuestLog.set_line(&"raise", "Raise the box (right-click)")
+	QuestLog.set_line(&"shoot", "Point at the cactus and hold left-click for about 3 seconds")
+	QuestLog.set_line(&"peek", "Peek at the photo (E)")
+	await TutorialCard.show_pages(_intro_pages())
+
+
+func _intro_pages() -> Array:
+	var pages := []
+	for p in INTRO_PAGES:
+		pages.append({"image": load(p[0]) if ResourceLoader.exists(p[0]) else null, "text": p[1]})
+	return pages
+
+
+## The first peek: what the exposure meter means (playtesters tried to click it).
+func _explain_meter() -> void:
+	await TutorialCard.show_pages([{"text": METER_TEXT}], true)
 
 
 ## Heading out before finding the box: Gaston stops, says so, and turns back into the room.
@@ -82,23 +105,22 @@ func _on_door(body: Node) -> void:
 
 
 func _on_raised(raised: bool) -> void:
-	if _done or _camera.has_pending:
-		return
-	_set_hint("Point at the cactus. Hold left-click and count to a few." if raised else "Right-click to raise the box.")
+	if raised and not _done:
+		QuestLog.tick(&"raise")
 
 
-func _on_kept(_photo: ImageTexture, _rating: int, open_time: float) -> void:
+func _on_seen(scores: Dictionary, open_time: float) -> void:
 	if _done:
 		return
-	var verdict := job.judge(_camera.kept_scores, open_time)
-	_camera.take_kept_photo() # the plate is used up either way
+	var verdict := job.judge(scores, open_time)
+	_camera.take_kept_photo() # the cactus photo stays with Gaston, not in the box for the town's clients
+	QuestLog.tick(&"peek")
 	if verdict.reaction != ClientJob.Reaction.HAPPY:
 		await DialogueManager.play(DialogueData.lines(dialogue_file, "first_photo_miss"))
-		_refill_if_empty()
-		_set_hint("Right-click to raise the box." if not _camera.raised else "Point at the cactus. Hold left-click and count to a few.")
+		QuestLog.set_line(&"shoot", "Try again: keep the cactus in view and hold left-click for about 3 seconds")
+		QuestLog.tick(&"peek", false)
 		return
 	_done = true
-	_set_hint("")
 	# Lower the box first: dialogue pauses the tree, which would freeze the lowering halfway.
 	_camera.set_raised(false)
 	await get_tree().create_timer(_camera.raise_time + 0.05).timeout
@@ -107,13 +129,7 @@ func _on_kept(_photo: ImageTexture, _rating: int, open_time: float) -> void:
 	GameState.set_client(&"")
 	await _margot_scene()
 	SaveSystem.save_game()
-	_set_hint("Head out the door and follow the path to town.")
-
-
-## Out of plates with nothing to keep: a fresh set (no failing the tutorial).
-func _refill_if_empty() -> void:
-	if not _done and _camera.plates == 0 and not _camera.has_pending:
-		_camera.reset_plates()
+	_goal_town()
 
 
 ## Margot is just there, behind him by the door, looking at the photo (no cutscene).
@@ -146,9 +162,8 @@ func _give_box(has_it: bool) -> void:
 	_camera.get_node("HUD").visible = has_it
 
 
-func _set_hint(text: String) -> void:
-	_hint = text
-	_hud.queue_redraw()
+func _goal_town() -> void:
+	QuestLog.set_goal("Head to town", [{"id": "path", "text": "Go out the front door and follow the forest path"}])
 
 
 func _build_hud() -> void:
@@ -166,7 +181,6 @@ func _build_hud() -> void:
 func _draw_hud() -> void:
 	var s := _hud.size
 	var k := s.y / 1080.0
-	var font := _hud.get_theme_default_font()
 	if _show_plate and plate_photo:
 		# The plate, held up above the dialogue box, right of the speaker's portrait
 		var w := s.x * 0.42
@@ -175,13 +189,3 @@ func _draw_hud() -> void:
 		_hud.draw_rect(card, CARD)
 		_hud.draw_texture_rect(plate_photo, photo, false)
 		_hud.draw_rect(card, INK, false, 4.0 * k)
-	if _hint != "" and not DialogueManager.is_playing:
-		var fs := int(30.0 * k)
-		var tw := font.get_string_size(_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var pos := Vector2((s.x - tw) / 2.0, 70.0 * k)
-		_hud.draw_string_outline(font, pos, _hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(6.0 * k), INK)
-		_hud.draw_string(font, pos, _hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PAPER)
-
-
-func _process(_delta: float) -> void:
-	_hud.queue_redraw() # the hint hides while dialogue plays

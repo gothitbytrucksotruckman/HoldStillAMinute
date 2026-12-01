@@ -1,7 +1,7 @@
 {
 	"wake": [
 		{ "speaker": "gaston", "mood": "idle", "text": "Mmf. Morning already." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Now then. What does an old man do with a whole day? Fix the chair? Feed the birds? Fix the chair again?" }
+		{ "speaker": "gaston", "mood": "thinking", "text": "Now then. What does an old man do with a whole day? Fix the chair? Feed the birds? Fix the chair again?" }
 	],
 	"box_found": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hm? What's this on my workbench... A box. With a little hole in the front." },
@@ -20,7 +20,7 @@
 	],
 	"first_photo_miss": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Not much of a cactus in that one." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Again, box. Point at the cactus, hold the shutter, and count to a few." }
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Again, box. Point at the cactus, hold the shutter for about three seconds, then let go." }
 	],
 	"door_not_yet": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Not really the time to head outside. I feel like I have something to do first..." }

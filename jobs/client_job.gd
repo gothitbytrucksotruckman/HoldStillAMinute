@@ -6,14 +6,15 @@ extends Resource
 @export var id: StringName # e.g. &"bernard"; also the GameState / album key
 @export var display_name := "" # e.g. "Bernard the Bronze"
 @export_multiline var request_text := "" # one line for the note card, e.g. "Capture my art!"
+## Short line for the quest list (T-319), after the client's name, e.g. "a photo of him with no passersby".
+@export var quest_text := ""
 @export var sketch: Texture2D # small drawing on the note card (optional)
 
 @export var rules: Array[JobRule] = []
 @export var band: ExposureBand # ideal open time for this job
-@export_range(1, 9) var plates := 3
 
 ## Dialogue lines live in a JSON file (format in T-205). Expected keys: intro, hint, happy, unhappy,
-## funny, retry.
+## funny. ("retry" lines are unused since T-317 removed the plate limit.)
 @export_file("*.json") var dialogue_file := ""
 
 ## Subjects that count as "the client" for the FUNNY see-through reaction. Empty = just [id].

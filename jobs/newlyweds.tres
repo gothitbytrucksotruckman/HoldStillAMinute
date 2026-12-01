@@ -22,6 +22,7 @@ script = ExtResource("3_vw1wk")
 id = &"newlyweds"
 display_name = "Jules & Amélie"
 request_text = "Our wedding portrait! Both of us, nice and clear."
+quest_text = "a wedding portrait of both of them, nice and clear"
 rules = Array[ExtResource("2_b8xf3")]([SubResource("Resource_7n1cp"), SubResource("Resource_ugk2s")])
 band = SubResource("Resource_hs3vl")
 dialogue_file = "res://data/dialogue/newlyweds.json"

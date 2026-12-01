@@ -1,9 +1,8 @@
 extends Control
-## Peek (E): the developed photo large, an exposure meter (too dark / good / washed out), Keep / Discard.
-## Pauses the game while open (this node keeps running: process_mode = WHEN_PAUSED) and frees the mouse
-## for the buttons. Client satisfaction is NOT shown here; it is revealed on hand-over (PRD section 5).
+## Peek (E): the photo in the box, large, with an exposure meter (too dark / good / washed out).
+## No buttons (T-317: the newest photo is always the one in the box). Pauses the game while open (this node
+## keeps running: process_mode = WHEN_PAUSED); E or Esc closes it. Client satisfaction is NOT shown here; it is revealed on hand-over (PRD section 5).
 
-signal decided(keep: bool)
 signal closed
 
 const INK := Color("#2F2F2F")
@@ -20,28 +19,19 @@ var _scores := {}
 var _photo: Texture2D
 var _band: ExposureBand
 var _open_time := 0.0
-var _can_decide := false
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
-
-@onready var _keep: Button = $Buttons/Keep
-@onready var _discard: Button = $Buttons/Discard
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	hide()
-	_keep.pressed.connect(_decide.bind(true))
-	_discard.pressed.connect(_decide.bind(false))
 
 
-## can_decide = false shows an already-kept photo without the buttons.
-func open(photo: Texture2D, band: ExposureBand, open_time: float, can_decide: bool, scores := {}) -> void:
+func open(photo: Texture2D, band: ExposureBand, open_time: float, scores := {}) -> void:
 	_photo = photo
 	_scores = scores
 	_band = band
 	_open_time = open_time
-	_can_decide = can_decide
-	$Buttons.visible = can_decide
 	_mouse_before = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
@@ -65,9 +55,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
-func _decide(keep: bool) -> void:
-	decided.emit(keep)
-	close()
 
 
 func _draw() -> void:
@@ -95,7 +82,12 @@ func _draw() -> void:
 	draw_rect(Rect2(x_max, bar.position.y, bar.end.x - x_max, bar.size.y), WASH_ZONE)
 	draw_rect(bar, INK, false, 3.0 * k)
 	var mx := bar.position.x + bar.size.x * clampf(_open_time / full, 0.0, 1.0)
-	draw_line(Vector2(mx, bar.position.y - 12.0 * k), Vector2(mx, bar.end.y + 12.0 * k), PAPER, 6.0 * k)
+	# A pointer above the bar (a gauge reading, not a slider handle: playtesters tried to drag/click it)
+	var tip := Vector2(mx, bar.position.y - 2.0 * k)
+	var tri := PackedVector2Array([tip, tip + Vector2(-11.0, -16.0) * k, tip + Vector2(11.0, -16.0) * k])
+	draw_colored_polygon(tri, PAPER)
+	draw_polyline(tri + PackedVector2Array([tip]), INK, 2.0 * k)
+	draw_line(Vector2(mx, bar.position.y), Vector2(mx, bar.end.y), INK, 3.0 * k)
 
 	var font := get_theme_default_font()
 	var fs := int(26.0 * k)
@@ -107,7 +99,12 @@ func _draw() -> void:
 		var tw := font.get_string_size(labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, Vector2(xs[i] - tw / 2.0, bar.end.y + 50.0 * k), labels[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 	var t := "%.1f s" % _open_time
-	draw_string(font, Vector2(mx - 30.0 * k, bar.position.y - 20.0 * k), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PAPER)
+	var ttw := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	draw_string(font, Vector2(mx - ttw / 2.0, bar.position.y - 26.0 * k), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PAPER)
+	var cap := "exposure: how long you held the shutter"
+	var cfs := int(20.0 * k)
+	var cw := font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x
+	draw_string(font, Vector2(bar.get_center().x - cw / 2.0, bar.end.y + 90.0 * k), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, Color(PAPER, 0.6))
 
 	if debug_readout:
 		_draw_debug(font, int(20.0 * k), k)

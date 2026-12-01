@@ -47,7 +47,7 @@ func _run() -> void:
 	_say("cabin reached; box before pick-up: camera on=%s" % (_cam.process_mode != Node.PROCESS_MODE_DISABLED))
 	await _wait_dialogue()
 	await _through()
-	_say("wake lines done; hint '%s'" % dir._hint)
+	_say("wake lines done; quest '%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return l.text)])
 
 	# Leaving before the box: stopped at the door
 	var door: Node3D = scene.get_node("DoorTrigger")
@@ -65,7 +65,8 @@ func _run() -> void:
 	var box: Node3D = scene.get_node("Decor/MagicBox")
 	await _aim(box.global_position + Vector3(0, -box.global_position.y, 1.4), box.global_position)
 	await _through(true) # box_found + plate_found
-	_check("box picked up", not box.visible and _cam.process_mode != Node.PROCESS_MODE_DISABLED, "plates=%d" % _cam.plates)
+	await _cards() # T-318 tutorial pages
+	_check("box picked up", not box.visible and _cam.process_mode != Node.PROCESS_MODE_DISABLED, "")
 
 	# First photo: a miss (too dark), then a hit
 	var cactus: Node3D = scene.get_node("Decor/Cactus")
@@ -74,19 +75,19 @@ func _run() -> void:
 	await _aim(spot, target)
 	await _photo(0.6)
 	await _through()
-	_check("miss keeps the tutorial going", not GameState.is_satisfied(&"first_photo"), "plates=%d" % _cam.plates)
+	_check("miss keeps the tutorial going", not GameState.is_satisfied(&"first_photo") and _cam.kept_photo == null, "box emptied after the look")
 	await _aim(spot, target)
 	await _photo(4.0)
 	_say("first photo scores %s" % _rounded(_cam.last_scores))
 	# first_photo, then Margot: the box lowering and the turn to her sit between the blocks, so keep going
 	# until the director's last hint is up
 	for i in 10:
-		if dir._hint != "":
+		if QuestLog.title == "Head to town":
 			break
 		await _wait_dialogue()
 		await _through()
 	await _frames(10)
-	_check("opening done", GameState.is_satisfied(&"first_photo") and not get_tree().paused, "hint '%s'" % dir._hint)
+	_check("opening done", GameState.is_satisfied(&"first_photo") and not get_tree().paused, "quest '%s'" % QuestLog.title)
 
 	# --- Forest path → town: walk into the TownExit from just before it
 	var exit: Node3D = scene.get_node("TownExit")
@@ -99,6 +100,7 @@ func _run() -> void:
 		return
 	scene = get_tree().current_scene
 	_bind(scene)
+	_check("town quest", QuestLog.title.begins_with("Find three clients") and QuestLog.title.ends_with("(0/3)"), QuestLog.title)
 	_check("town reached", GameState.current_chapter == 1 and GameState.current_area == &"square",
 		"player at %s, unlocked %s" % [_player.global_position.snappedf(0.1), GameState.unlocked_chapters])
 
@@ -143,6 +145,7 @@ func _run() -> void:
 			await _frames(1)
 			n += 1
 	await _frames(10)
+	_say("quest at the end: '%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return ("[x] " if l.done else "[ ] ") + l.text)])
 	_check("Chapter 1 complete", cd.is_completed() and GameState.unlocked_chapters.has(2) and not get_tree().paused,
 		"unlocked %s, saved=%s" % [GameState.unlocked_chapters, SaveSystem.has_save()])
 	_finish()
@@ -176,7 +179,7 @@ func _bind(scene: Node) -> void:
 func _client(c: Node3D, stand: Vector3, look: Vector3) -> void:
 	await _aim(stand, look)
 	await _through(true)
-	_say("%s: started=%s band %.1f-%.1f s, plates %d" % [c.name, c.started, _cam.band.min_time, _cam.band.max_time, _cam.plates])
+	_say("%s: started=%s band %.1f-%.1f s" % [c.name, c.started, _cam.band.min_time, _cam.band.max_time])
 
 
 func _shoot_and_hand(c: Node3D, spot: Vector3, look: Vector3, stand: Vector3, seconds: float) -> Dictionary:
@@ -191,7 +194,7 @@ func _shoot_and_hand(c: Node3D, spot: Vector3, look: Vector3, stand: Vector3, se
 	return got[0] if not got.is_empty() else {"reaction": -1, "reasons": ["no hand-over"], "scores": {}}
 
 
-## Raise, expose for `seconds` of open time, develop, lower, peek, Keep.
+## Raise, expose for `seconds` of open time, develop (the photo goes in the box), lower, peek, close the peek.
 func _photo(seconds: float) -> void:
 	_cam.set_raised(true)
 	await _frames(25)
@@ -204,7 +207,8 @@ func _photo(seconds: float) -> void:
 	await _frames(25)
 	_cam.peek()
 	await _frames(3)
-	_cam.get_node("HUD/Peek/Buttons/Keep").pressed.emit()
+	await _cards() # the first peek explains the meter
+	_cam.get_node("HUD/Peek").close()
 	await _frames(4)
 
 
@@ -246,6 +250,17 @@ func _through(press_first := false) -> void:
 			await _frames(1)
 			n += 1
 
+
+## Clicks through any tutorial card (T-318) the way a player would: its button, page by page.
+func _cards() -> void:
+	await _frames(5)
+	var pages := 0
+	while TutorialCard.visible and pages < 10:
+		TutorialCard.next()
+		pages += 1
+		await _frames(3)
+	if pages > 0:
+		_say("tutorial card: %d page(s)" % pages)
 
 func _press() -> void:
 	var e := InputEventAction.new()

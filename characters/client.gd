@@ -1,14 +1,13 @@
 extends Node3D
 ## A client: billboard sprite, PhotoSubject (id = job.id) and an Interactable.
-## First F: intro dialogue, then the job starts (camera gets the job's band and fresh plates).
-## With a kept photo: F hands it over → judged → happy / unhappy / funny dialogue; the photo is used up.
+## First F: intro dialogue, then the job starts (camera gets the job's exposure band).
+## With a photo in the box: F hands it over → judged → happy / unhappy / funny dialogue; the photo is used up.
+## No plate limit (T-317): an unhappy client just waits for a better photo; nothing restarts.
 ## Otherwise F: hint dialogue (or the happy lines again once satisfied).
 
 signal job_started(job: ClientJob)
 ## verdict = ClientJob.judge() result plus the photo: {reaction, reasons, photo, rating, open_time, scores}
 signal photo_judged(verdict: Dictionary)
-## All plates used and no photo left to give: the "retry" lines played and the plates refilled.
-signal job_restarted
 ## The player gave this client the item its job wants (staging, T-309 calms the client on this).
 signal item_given(item_id: StringName)
 
@@ -41,6 +40,8 @@ func _ready() -> void:
 	# Loaded from a save: a client already satisfied stays done (no intro, no new job).
 	satisfied = GameState.is_satisfied(job.id)
 	started = satisfied
+	if satisfied:
+		_quest_line.call_deferred() # after the chapter director has set the goal
 
 
 func _process(_delta: float) -> void:
@@ -67,18 +68,13 @@ func _on_interacted(by: Node) -> void:
 		await DialogueManager.play(DialogueData.lines(job.dialogue_file, "happy" if satisfied else "hint"))
 
 
-## Points the player's camera at this job: its exposure band and a fresh set of plates.
+## Points the player's camera at this job: its exposure band.
 func start_job(camera: Node) -> void:
 	started = true
-	if _camera != camera:
-		_camera = camera
-		# Discarding the last plate can end the attempt too. Deferred: the signal fires while the peek screen
-		# is still closing (it unpauses after), so the retry dialogue must start after that.
-		camera.photo_discarded.connect(_check_failed, CONNECT_DEFERRED)
+	_camera = camera
 	GameState.set_client(job.id, job)
+	_quest_line()
 	camera.band = job.band
-	camera.max_plates = job.plates
-	camera.reset_plates()
 	job_started.emit(job)
 
 
@@ -93,6 +89,7 @@ func hand_over() -> Dictionary:
 			key = "happy"
 			satisfied = true
 			GameState.mark_satisfied(job.id)
+			QuestLog.tick(job.id)
 			_store_in_album(verdict)
 		ClientJob.Reaction.FUNNY:
 			key = "funny"
@@ -102,20 +99,9 @@ func hand_over() -> Dictionary:
 		keys.push_front("unhappy_%s" % verdict.reasons[0])
 	photo_judged.emit(verdict)
 	await DialogueManager.play(DialogueData.first_lines(job.dialogue_file, keys))
-	await _check_failed()
 	return verdict
 
 
-## Fail and retry (PRD section 4, Plates): running out restarts this client's job only, no game over.
-## Failed = not satisfied, no plates left, and no photo waiting to be judged or handed over.
-func _check_failed() -> void:
-	if not started or satisfied or _camera == null:
-		return
-	if _camera.plates > 0 or _camera.has_pending or _camera.kept_photo != null:
-		return
-	await DialogueManager.play(DialogueData.lines(job.dialogue_file, "retry"))
-	_camera.reset_plates()
-	job_restarted.emit()
 
 
 ## Album (PRD section 4, step 6): the best accepted photo per client. Only replaces an existing entry
@@ -126,6 +112,11 @@ func _store_in_album(v: Dictionary) -> void:
 			and job.quality(old.scores, old.open_time) >= job.quality(v.scores, v.open_time):
 		return
 	GameState.set_album_entry(job.id, v.photo, v.rating, v.open_time, v.scores)
+
+
+## This client's line in the quest list (T-319): name + what they want, ticked once they're happy.
+func _quest_line() -> void:
+	QuestLog.set_line(job.id, "%s: %s" % [job.display_name, job.quest_text if job.quest_text != "" else job.request_text], satisfied)
 
 
 ## Takes the wanted item from the player's hands (staging).

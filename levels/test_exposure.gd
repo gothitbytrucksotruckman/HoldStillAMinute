@@ -2,7 +2,7 @@ extends Node3D
 ## Test-only driver for Phase 1 (desktop and web). On start it runs the real photo flow once:
 ## raise the box (2 s), expose for 3 s while the walker walks, develop, then open the peek screen and
 ## print one "PHASE 1 CHECK" line to the console (FPS, rating, per-subject visibility).
-## Close the peek (Keep/Discard) to play normally: right click raises, hold left click to expose, E peeks.
+## Close the peek (E or Esc) to play normally: right click raises, hold left click to expose, E peeks.
 ## Top left: live photo view and the last developed photo (test overlays).
 ## Bernard (placeholder crowd sprite) stands left of the table: look at him and press F to talk.
 
@@ -37,9 +37,9 @@ func _process(delta: float) -> void:
 			if _acc.open_time >= AUTO_LENGTH:
 				_cam._close_shutter()
 				_stage = 3
-	_label.text = "FPS %d | frame %.1f ms | shutter %s | t=%.2fs | plates %d" % [
+	_label.text = "FPS %d | frame %.1f ms | shutter %s | t=%.2fs" % [
 		Engine.get_frames_per_second(), delta * 1000.0,
-		"OPEN" if _acc.is_open else "closed", _acc.open_time, _cam.plates]
+		"OPEN" if _acc.is_open else "closed", _acc.open_time]
 
 
 func _on_developed(photo: ImageTexture, rating: ExposureBand.Rating, open_time: float) -> void:

@@ -1140,5 +1140,7 @@ texture = ExtResource("5_crowd")
 [node name="ChapterDirector" type="Node" parent="." unique_id=762338632 node_paths=PackedStringArray("end_scene")]
 script = ExtResource("12_director")
 clients = Array[StringName]([&"bernard", &"babette", &"newlyweds"])
+quest_title = "Find three clients to test out the magic box"
+done_title = "Day One done! The exhibition is in two days."
 dialogue_file = "res://data/dialogue/chapter1.json"
 end_scene = NodePath("../VermillonScene")

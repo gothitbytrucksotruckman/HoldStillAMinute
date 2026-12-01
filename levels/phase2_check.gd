@@ -47,14 +47,14 @@ func _run() -> void:
 	_player.look_at(_bernard.global_position)
 	await _frames(5)
 	await _press_f_until_quiet()
-	_say("intro done: started=%s plates=%d band=%.0f-%.0f" % [_bernard.started, _cam.plates, _cam.band.min_time, _cam.band.max_time])
+	_say("intro done: started=%s band=%.0f-%.0f" % [_bernard.started, _cam.band.min_time, _cam.band.max_time])
 
-	# FAIL: three 1 s photos (too dark), keep and hand each over
+	# FAIL: three 1 s photos (too dark), hand each over (no plate limit since T-317: nothing restarts)
 	for n in 3:
 		await _take_photo(1.0)
 		var v: Dictionary = await _hand_over()
-		_say("fail %d: %s %s, plates=%d" % [n + 1, ClientJob.Reaction.keys()[v.reaction], v.reasons, _cam.plates])
-	_say("after fails: retry -> plates=%d, satisfied=%s" % [_cam.plates, _bernard.satisfied])
+		_say("fail %d: %s %s" % [n + 1, ClientJob.Reaction.keys()[v.reaction], v.reasons])
+	_say("after fails: satisfied=%s, job still on=%s" % [_bernard.satisfied, _bernard.started])
 
 	# WIN: a 5 s photo
 	await _take_photo(5.0)
@@ -86,7 +86,7 @@ func _take_photo(seconds: float) -> void:
 	await get_tree().create_timer(0.4).timeout
 	_cam.peek()
 	await _frames(2)
-	_cam.get_node("HUD/Peek/Buttons/Keep").pressed.emit()
+	_cam.get_node("HUD/Peek").close()
 	await _frames(2)
 
 
@@ -102,7 +102,7 @@ func _hand_over() -> Dictionary:
 	return got[0] if not got.is_empty() else {"reaction": -1, "reasons": ["no hand-over"]}
 
 
-## Presses F, then keeps pressing while dialogue plays (reaction + possible retry lines).
+## Presses F, then keeps pressing while dialogue plays (the reaction lines).
 func _press_f_until_quiet() -> void:
 	_press_f()
 	await _frames(3)

@@ -126,7 +126,7 @@ Story beat: Sir Vermillon sabotages a job (for example, lets Duchess out). Word 
 
 ### Finale: exhibition night
 
-Every client attends. Each one fidgets and needs the trick that worked on them before. When everyone is calm, Gaston shouts **"Hold still a minute!"** and the crowd photo is the last image of the game. The finale uses its own retry, not the plate system.
+Every client attends. Each one fidgets and needs the trick that worked on them before. When everyone is calm, Gaston shouts **"Hold still a minute!"** and the crowd photo is the last image of the game. The finale has its own retry.
 
 ### Endings
 
@@ -148,8 +148,8 @@ A photo is the **average of everything the camera saw while the shutter was open
 
 1. **Raise the camera** (right click). The view switches to the viewfinder, with Gaston's hands holding the box.
 2. **Expose:** hold left click to open the shutter; release to close it. **No fixed time limit**: exposure length = how long the player holds.
-3. **Develop:** the plate fades in slowly (the reveal moment).
-4. **Peek (E):** view the photo with an exposure meter (too dark / good / washed out) and choose **Keep** or **Discard**.
+3. **Develop:** the photo stays "in the box". Every new photo replaces the one in the box (no Keep/Discard, no limit; changed after the T-315 playtest).
+4. **Peek (E):** view the photo in the box any time, with an exposure meter (too dark / good / washed out).
 5. **Hand over (F)** while looking at the client. The client reacts (happy, unhappy, or funny complaint like "Why am I see-through?!").
 6. The best accepted photo for each client goes into the **Album**.
 
@@ -157,13 +157,10 @@ A photo is the **average of everything the camera saw while the shutter was open
 
 Holding too short leaves the photo dark; holding too long washes it out. Each client job defines its own ideal range (short for Lucien's long note, long for erasing a crowd). This replaces a hard time cap and stops "just hold forever."
 
-### Plates
+### Photos (no plate limit)
 
-- **3 plates per client job.** Each exposure uses one plate; discarding does not refund it.
-- Running out restarts **that client's job only**. No game over.
-- The Tambourines: plates apply to the live show only.
-- The finale: no plates; a failed crowd shot leads to the "Bad, but funny" ending, then a retry.
-- Fewer plates used can improve the client's reaction (optional tuning).
+- **Unlimited photos** (decided after the T-315 playtest: new players loved experimenting, and the 3-plate limit confused and tired them). The newest photo is the one in the box; there is no Keep/Discard and nothing runs out, so there is no job restart. An unhappy client simply waits for a better photo.
+- The finale: a failed crowd shot leads to the "Bad, but funny" ending, then a retry.
 
 ### Staging
 
@@ -222,14 +219,19 @@ All 2D UI uses the same clean line-art style, line weight and palette as the cha
 ### In-game HUD (minimal)
 
 - Small interaction prompt when looking at something usable ("F: Talk", "F: Place fish").
-- When the camera is raised: viewfinder frame, Gaston's line-art hands holding the box, plates remaining (for example, 3 small plate icons), a subtle ticking indicator while exposing.
-- Current client's request shown as a small note card (sketch plus one line) that can be toggled.
+- **Quest list, top left** (after the T-315 playtest): the current goal in plain words, e.g. "Find three clients to test out the magic box (0/3)", then one line per client once met (what they want), ticked when they're happy. The opening uses it too ("Find out what the box does", "Head to town"). It replaces the old top-centre hint text.
+- When the camera is raised: the view "inside the box" (black with a round hole), a subtle ticking indicator while exposing. No plate icons.
+- (Removed 2026-12-02: the Tab note card with the current client's request; the quest list covers it.)
 
 ### Peek screen (E)
 
 - The developed black-and-white photo, large.
-- Exposure meter: too dark / good / washed out.
-- Buttons: **Keep** / **Discard**.
+- Exposure meter: too dark / good / washed out. It must read as information, not a control (playtesters tried to click it); the first peek shows a small card explaining it.
+- No buttons: the photo in the box is always the newest one.
+
+### Tutorial cards
+
+After the T-315 playtest: right after Gaston picks up the box, a pop-up card with 2-3 pages (an in-engine screenshot plus one line each): right-click raises the box; hold left-click while what you want stays still; E to peek. The first time the peek screen opens, a small card explains the meter. Each card closes with a button; the game is paused while it's up.
 - The client's satisfaction is **not** shown here; it is revealed on hand-over.
 
 ### Dialogue
@@ -332,7 +334,7 @@ A dialogue plugin can be used if it saves time (check that it supports the pinne
 ### Player
 
 - First-person controller: WASD, mouse look, F to interact via a raycast from the camera.
-- `PhotoCamera` component: raise/lower state, exposure input, plates, peek, hand-over.
+- `PhotoCamera` component: raise/lower state, exposure input, the photo in the box, peek, hand-over.
 
 ### Exposure renderer (the core risk; build first)
 
@@ -374,7 +376,6 @@ Each client is a data Resource, so designers can tune without code:
 | `request_text` / sketch | "Biscuit, nice and clear!" |
 | `rules` | Biscuit visibility ≥ 0.8; market crowd ≤ 0.2 |
 | `exposure_range` | 2.0–6.0 s of open time |
-| `plates` | 3 |
 | `dialogue` | Intro, hints, happy, unhappy, funny reactions |
 | `finale_trick` | Which item or action calms them in the finale |
 

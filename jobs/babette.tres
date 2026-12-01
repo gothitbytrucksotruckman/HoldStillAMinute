@@ -25,6 +25,7 @@ script = ExtResource("3_631l3")
 id = &"babette"
 display_name = "Babette"
 request_text = "My shop sign, with NO customers! A crowd makes it look cheap."
+quest_text = "her shop sign, with no customers in the photo"
 rules = Array[ExtResource("2_6fyfa")]([SubResource("Resource_xuuyx"), SubResource("Resource_0t5lb")])
 band = SubResource("Resource_lves0")
 dialogue_file = "res://data/dialogue/babette.json"
