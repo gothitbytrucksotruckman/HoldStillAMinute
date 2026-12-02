@@ -3,6 +3,9 @@ extends Node
 ## every finished photo goes straight "into the box", replacing the one before. E looks at it (peek) any
 ## time; F hands it to a client. Until the newest photo has been looked at, a prompt says "E Peek".
 ## Owns the renderer: PhotoView (what the box sees) feeds Accumulator (the photo being exposed).
+## Double exposure (T-355, from Chapter 3 on): letting go of the shutter doesn't develop yet; the plate
+## waits. Left-click again adds more light to the same plate; E develops it (and opens the peek), and so
+## does lowering the box. Open time and scoring add up over all the open periods.
 
 signal raised_changed(raised: bool)
 signal exposure_started
@@ -31,6 +34,14 @@ var kept_rating := ExposureBand.Rating.GOOD
 var kept_open_time := 0.0
 var kept_scores := {}
 var unseen := false # the photo in the box hasn't been looked at yet
+var waiting := false # double exposure: a plate exposed but not developed yet
+
+const DOUBLE_EXPOSURE_CHAPTER := 3
+const DOUBLE_EXPOSURE_TEXT := "The box can now hold more than one exposure.
+Let go of the shutter and the plate waits: left-click again to add more to the same picture.
+Press E to develop it. Lowering the box develops it too."
+const PEEK_LABEL := "Peek at the photo"
+const WAIT_LABEL := "Develop  (left-click adds more)"
 
 @onready var photo_view: SubViewport = $PhotoView
 @onready var accumulator: SubViewport = $Accumulator
@@ -75,8 +86,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_close_shutter()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("peek") and not exposing:
-		peek()
 		get_viewport().set_input_as_handled()
+		if waiting:
+			await finish_plate()
+		peek()
 
 
 ## Opens the peek screen on the photo in the box (nothing happens if the box is empty).
@@ -119,6 +132,8 @@ func set_raised(value: bool) -> void:
 		return
 	if not value and exposing:
 		_close_shutter() # lowering the box ends the exposure
+	if not value and waiting:
+		finish_plate() # ...and develops a waiting plate
 	raised = value
 	if _tween:
 		_tween.kill()
@@ -142,10 +157,14 @@ func _open_shutter() -> void:
 	if exposing or _developing:
 		return
 	exposing = true
-	accumulator.open_shutter()
-	scorer.begin()
+	if waiting: # double exposure: keep adding to the same plate
+		accumulator.resume()
+		scorer.resume()
+	else:
+		accumulator.open_shutter()
+		scorer.begin()
 	_viewfinder.exposing = true
-	_viewfinder.open_time = 0.0
+	_viewfinder.open_time = accumulator.open_time
 	exposure_started.emit()
 
 
@@ -156,11 +175,34 @@ func _close_shutter() -> void:
 	last_scores = scorer.results()
 	_viewfinder.exposing = false
 	exposure_finished.emit(accumulator.open_time)
+	if GameState.current_chapter >= DOUBLE_EXPOSURE_CHAPTER:
+		waiting = true
+		_prompt.label = WAIT_LABEL
+		_prompt.pending = true
+		_explain_double_exposure()
+		return
 	develop(accumulator.open_time)
 
 
+## Develops a waiting double-exposure plate (E, or lowering the box).
+func finish_plate() -> void:
+	if not waiting:
+		return
+	waiting = false
+	_prompt.label = PEEK_LABEL
+	await develop(accumulator.open_time)
+
+
+## The first time a plate waits: a tutorial card.
+func _explain_double_exposure() -> void:
+	if GameState.double_exposure_explained:
+		return
+	GameState.double_exposure_explained = true
+	await TutorialCard.show_pages([{"text": DOUBLE_EXPOSURE_TEXT}])
+
+
 ## Renders the photo once through the photo shader with the band's exposure for this open time, then puts
-## it in the box. (Double exposure later: call this only when the player confirms "Develop".)
+## it in the box. With double exposure, called only once the player develops the plate (finish_plate).
 func develop(open_time: float) -> void:
 	var mat := _plate.material as ShaderMaterial
 	mat.set_shader_parameter("brightness", band.brightness(open_time))

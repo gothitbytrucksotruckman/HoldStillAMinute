@@ -67,6 +67,19 @@
 [ext_resource type="PackedScene" uid="uid://b6eoswu2onxtl" path="res://levels/assets/nature/trees_bushes_rocks/BirchTree_1.fbx" id="t_47"]
 [ext_resource type="PackedScene" uid="uid://c3gd2tdvnafj6" path="res://levels/assets/nature/trees_bushes_rocks/BirchTree_3.fbx" id="t_48"]
 [ext_resource type="PackedScene" uid="uid://cbrlgeser5qpr" path="res://levels/assets/nature/trees_bushes_rocks/Willow_2.fbx" id="t_49"]
+[ext_resource type="PackedScene" path="res://levels/props/wooden_stage.tscn" id="fe_stage"]
+[ext_resource type="Script" path="res://levels/festival_only.gd" id="fe_script"]
+[ext_resource type="PackedScene" uid="uid://oe3xxbca1r3b" path="res://levels/assets/buildings/market_stand_1/MarketStand_1.fbx" id="fe_stand1"]
+[ext_resource type="PackedScene" uid="uid://c3b4sru5lunte" path="res://levels/assets/buildings/market_stand_2/MarketStand_2.fbx" id="fe_stand2"]
+[ext_resource type="Resource" path="res://jobs/mayor.tres" id="my_job"]
+[ext_resource type="PackedScene" path="res://characters/ondine.tscn" id="on_scene"]
+[ext_resource type="Resource" path="res://jobs/ondine.tres" id="on_job"]
+[ext_resource type="Script" path="res://levels/band.gd" id="bd_script"]
+[ext_resource type="Resource" path="res://jobs/band.tres" id="bd_job"]
+[ext_resource type="PackedScene" path="res://characters/band_member.tscn" id="bd_member"]
+[ext_resource type="PackedScene" path="res://game/place_spot.tscn" id="bd_spot"]
+[ext_resource type="PackedScene" uid="uid://by22v36o8sq7l" path="res://levels/assets/interior/furniture_extra/Stool.fbx" id="bd_stool"]
+[ext_resource type="PackedScene" uid="uid://cihc5klunkam" path="res://levels/assets/food/food_pack/Cupcake.fbx" id="bd_cupcake"]
 
 [sub_resource type="StandardMaterial3D" id="sq_ground_mat"]
 albedo_color = Color(0.36, 0.34, 0.31, 1)
@@ -1156,3 +1169,310 @@ dialogue_file = "res://data/dialogue/chapter3.json"
 quest_title = "Find three last clients at the festival"
 intro_key = "arrive"
 only_via_scene_flow = true
+
+[node name="Festival" type="Node3D" parent="." node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("fe_script")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+lamps = [NodePath("../Props/Lamp_5"), NodePath("../Props/Lamp_6"), NodePath("../Props/Lamp_7"), NodePath("../Props/Lamp_8"), NodePath("../Props/Lamp_9"), NodePath("Solid/StageLamp_1"), NodePath("Solid/StageLamp_2")]
+day_one_only = [NodePath("../Props/Bench_33"), NodePath("../Props/Bench_34"), NodePath("../Props/Bench_35"), NodePath("../Props/Bench_36"), NodePath("../Trees/Tree_68")]
+
+[node name="Stage" parent="Festival" instance=ExtResource("fe_stage")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.6, 0, 35)
+
+[node name="Solid" type="Node3D" parent="Festival"]
+script = ExtResource("sq_colliders")
+
+[node name="FoodStall_1" parent="Festival/Solid" instance=ExtResource("fe_stand1")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 12.8, 0.0, 31.0)
+
+[node name="FoodStall_2" parent="Festival/Solid" instance=ExtResource("fe_stand2")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 12.8, 0.0, 38.0)
+
+[node name="StallCrate_1" parent="Festival/Solid" instance=ExtResource("t_27")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 11.3, 0.0, 31.0)
+
+[node name="StallCrate_2" parent="Festival/Solid" instance=ExtResource("t_27")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 11.3, 0.0, 38.0)
+
+[node name="StageLamp_1" parent="Festival/Solid" instance=ExtResource("t_23")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3.6, 0.0, 31.2)
+
+[node name="StageLamp_2" parent="Festival/Solid" instance=ExtResource("t_23")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3.6, 0.0, 38.8)
+
+[node name="StageBarrels" parent="Festival/Solid" instance=ExtResource("t_34")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -4.3, 0.0, 39.9)
+
+[node name="StageCrate" parent="Festival/Solid" instance=ExtResource("t_38")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -8.2, 0.0, 39.9)
+
+[node name="Dressing" type="Node3D" parent="Festival"]
+
+[node name="Food_0" parent="Festival/Dressing" instance=ExtResource("t_28")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 11.15, 0.75, 30.8)
+
+[node name="Food_1" parent="Festival/Dressing" instance=ExtResource("t_30")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 11.45, 0.75, 31.25)
+
+[node name="Food_2" parent="Festival/Dressing" instance=ExtResource("t_25")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 11.3, 0.75, 37.8)
+
+[node name="Food_3" parent="Festival/Dressing" instance=ExtResource("t_26")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 11.4, 0.75, 38.25)
+
+[node name="Pumpkin_0" parent="Festival/Dressing" instance=ExtResource("t_29")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -3.9, 0.0, 33.0)
+
+[node name="Pumpkin_1" parent="Festival/Dressing" instance=ExtResource("t_29")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -3.9, 0.0, 37.0)
+
+[node name="Pumpkin_2" parent="Festival/Dressing" instance=ExtResource("t_29")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -4.0, 0.0, 40.6)
+
+[node name="Mayor" parent="Festival" instance=ExtResource("2_client")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 1.34, 35)
+job = ExtResource("my_job")
+texture = ExtResource("5_crowd")
+pixel_size = 0.000882
+sprite_center_y = 0.949
+
+[node name="Sprite3D" parent="Festival/Mayor" index="0"]
+modulate = Color(1, 0.86, 0.55, 1)
+
+[node name="Ondine" parent="Festival" instance=ExtResource("on_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 31.5)
+job = ExtResource("on_job")
+texture = ExtResource("5_crowd")
+
+[node name="Sprite3D" parent="Festival/Ondine" index="0"]
+modulate = Color(1, 0.72, 0.82, 1)
+
+[node name="Spots" type="Node3D" parent="Festival"]
+
+[node name="Babette" type="Marker3D" parent="Festival/Spots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 33.4)
+
+[node name="Band" type="Node3D" parent="Festival" node_paths=PackedStringArray("lucien", "tito_spot", "stool_spot", "job_client", "mayor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, 40.2)
+script = ExtResource("bd_script")
+lucien = NodePath("Lucien")
+tito_spot = NodePath("TitoSnackSpot")
+stool_spot = NodePath("StoolSpot")
+job_client = NodePath("BandJob")
+mayor = NodePath("../Mayor")
+
+[node name="BandJob" parent="Festival/Band" instance=ExtResource("2_client")]
+job = ExtResource("bd_job")
+
+[node name="Lucien" parent="Festival/Band" instance=ExtResource("bd_member")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -0.2)
+role = 0
+key = "lucien"
+subject_id = &"lucien"
+texture = ExtResource("5_crowd")
+tint = Color(0.85, 0.8, 1, 1)
+
+[node name="Tito" parent="Festival/Band" instance=ExtResource("bd_member")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, 0.7)
+role = 1
+key = "tito"
+subject_id = &"tito"
+texture = ExtResource("5_crowd")
+tint = Color(1, 0.8, 0.65, 1)
+
+[node name="Noel" parent="Festival/Band" instance=ExtResource("bd_member")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0.2)
+role = 2
+key = "noel"
+subject_id = &"noel"
+texture = ExtResource("5_crowd")
+tint = Color(0.75, 0.9, 0.8, 1)
+
+[node name="Mimi" parent="Festival/Band" instance=ExtResource("bd_member")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.4)
+role = 3
+key = "twins"
+subject_id = &"mimi"
+texture = ExtResource("5_crowd")
+pixel_size = 0.00051
+sprite_center_y = 0.55
+tint = Color(1, 0.9, 0.7, 1)
+
+[node name="Momo" parent="Festival/Band" instance=ExtResource("bd_member")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0.4)
+role = 3
+key = "twins"
+subject_id = &"momo"
+texture = ExtResource("5_crowd")
+pixel_size = 0.00051
+sprite_center_y = 0.55
+tint = Color(1, 0.9, 0.7, 1)
+
+[node name="TitoSnackSpot" parent="Festival/Band" instance=ExtResource("bd_spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.2)
+accepts = Array[StringName]([&"croissant"])
+
+[node name="StoolSpot" parent="Festival/Band" instance=ExtResource("bd_spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -1.2)
+accepts = Array[StringName]([&"stool"])
+
+[node name="StoolItem" parent="Festival" instance=ExtResource("17_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 41.6)
+item_id = &"stool"
+display_name = "Stool"
+
+[node name="Stool" parent="Festival/StoolItem" instance=ExtResource("bd_stool")]
+
+[node name="CroissantItem" parent="Festival" instance=ExtResource("17_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0.75, 31.75)
+item_id = &"croissant"
+display_name = "Croissant"
+restock = true
+
+[node name="Croissant" parent="Festival/CroissantItem" instance=ExtResource("t_26")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="CupcakeItem" parent="Festival" instance=ExtResource("17_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0.75, 37.45)
+item_id = &"cupcake"
+display_name = "Cupcake"
+restock = true
+
+[node name="Cupcake" parent="Festival/CupcakeItem" instance=ExtResource("bd_cupcake")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Crowd" type="Node3D" parent="Festival"]
+
+[node name="Crosser1" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.0, 0, 35.0)
+script = ExtResource("6_walker")
+half_width = 4.0
+speed = 1.0
+start_offset = 0.3
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Crosser1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Crosser2" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6, 0, 35.0)
+script = ExtResource("6_walker")
+half_width = 3.5
+speed = 1.3
+start_offset = 0.8
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Crosser2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Crosser3" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.0, 0, 35.5)
+script = ExtResource("6_walker")
+half_width = 4.5
+speed = 0.8
+start_offset = 0.55
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Crosser3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Miller1" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 29.5)
+script = ExtResource("6_walker")
+half_width = 5.0
+speed = 1.1
+start_offset = 0.4
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Miller1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Miller2" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0, 40.5)
+script = ExtResource("6_walker")
+half_width = 6.0
+speed = 0.9
+start_offset = 0.7
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Miller2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Miller3" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.6, 0, 34.5)
+script = ExtResource("6_walker")
+half_width = 4.0
+speed = 0.7
+start_offset = 0.2
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Miller3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"
+
+[node name="Miller4" type="Node3D" parent="Festival/Crowd"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 37.5)
+script = ExtResource("6_walker")
+half_width = 4.0
+speed = 1.2
+start_offset = 0.9
+
+[node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
+pixel_size = 0.000789
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("5_crowd")
+
+[node name="PhotoSubject" type="Node3D" parent="Festival/Crowd/Miller4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("7_subject")
+id = &"festival_crowd"

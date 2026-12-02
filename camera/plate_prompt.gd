@@ -1,5 +1,6 @@
 extends Control
 ## While the newest photo hasn't been looked at yet: a steady "[E] Peek at the photo" prompt (bottom center).
+## While a double-exposure plate waits (T-355) the label says so instead.
 
 const INK := Color("#2F2F2F")
 const PAPER := Color("#E7E7E7")
@@ -7,6 +8,10 @@ const PAPER := Color("#E7E7E7")
 var pending := false:
 	set(v):
 		pending = v
+		queue_redraw()
+var label := "Peek at the photo":
+	set(v):
+		label = v
 		queue_redraw()
 
 
@@ -25,7 +30,6 @@ func _draw() -> void:
 	var fs := int(30.0 * k)
 
 	# "[E] Peek at the photo": a paper key cap, then the label
-	var label := "Peek at the photo"
 	var lw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var cap := Vector2(46.0, 46.0) * k
 	var gap := 14.0 * k

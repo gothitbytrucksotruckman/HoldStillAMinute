@@ -12,6 +12,8 @@ var current_client: StringName = &""
 var current_job: ClientJob # the active job (not saved: restored from current_client by the level)
 var satisfied := {} # client id -> true; a dictionary used as a set
 var unlocked_chapters: Array[int] = [0]
+# shortcut: not saved, so the double-exposure card (T-355) shows again after a restart; save it if testers mind.
+var double_exposure_explained := false
 
 ## Best accepted photo per client (T-211 decides "best"):
 ## client id -> {photo: ImageTexture, rating: int (ExposureBand.Rating), open_time: float,
@@ -101,6 +103,7 @@ func from_dict(d: Dictionary) -> void:
 
 func reset() -> void:
 	from_dict({})
+	double_exposure_explained = false
 
 
 func _keys_to_strings(d: Dictionary) -> Dictionary:

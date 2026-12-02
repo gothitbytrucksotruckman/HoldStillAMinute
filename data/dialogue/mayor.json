@@ -1,0 +1,41 @@
+{
+	"intro": [
+		{ "speaker": "mayor", "text": "Ahem. AHEM. Citizens! Friends! Voters!" },
+		{ "speaker": "gaston", "mood": "idle", "text": "Mayor Bouffant? Margot said you wanted a portrait." },
+		{ "speaker": "mayor", "text": "Ah, the box man. Yes! Me, at the height of my speech, the festival glowing behind me." },
+		{ "speaker": "mayor", "text": "Only me. Nobody in front. Not one head, not one hat. I will not be upstaged by a hat." },
+		{ "speaker": "mayor", "text": "I shall hold my speech pose. I have practised it. For years." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "He'll hold still up there. The crowd won't. And it's getting dark..." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "People keep walking between me and the stage. If they keep moving, a long exposure should wash them out." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "It's dusk, too. The box will want more time than it did in daylight." }
+	],
+	"happy": [
+		{ "speaker": "mayor", "text": "Splendid! Me, the stage, the lights. Not a single hat. This goes in the town hall." },
+		{ "speaker": "mayor", "text": "Bigger than the bronze fellow's, of course." }
+	],
+	"unhappy": [
+		{ "speaker": "mayor", "text": "No, no. This won't do. A mayor deserves better. Again!" }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "mayor", "text": "Is that me, or a chimney at midnight?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick for this light. The evening needs a longer exposure." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "mayor", "text": "I'm all... white. Like a ghost at noon. Do I look ill to you?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Even at dusk the plate can drown." }
+	],
+	"unhappy_festival_crowd_visible": [
+		{ "speaker": "mayor", "text": "Who is THAT standing in front of me? Upstaged! In my own speech!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stopped right in the shot. They have to keep walking for the plate to lose them." }
+	],
+	"unhappy_mayor_missing": [
+		{ "speaker": "mayor", "text": "A fine stage. A fine crowd. And where, precisely, is the Mayor?" }
+	],
+	"funny": [
+		{ "speaker": "mayor", "text": "Why am I see-through?! People will say I have no substance!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you wave at someone, mid-speech?" },
+		{ "speaker": "mayor", "text": "...A voter. One must wave at voters." }
+	]
+}

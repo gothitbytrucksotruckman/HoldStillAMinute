@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3]
+
+[ext_resource type="Script" uid="uid://dxnbmpp5gufny" path="res://camera/exposure_band.gd" id="1_band"]
+[ext_resource type="Script" uid="uid://duwp12j3xcmf4" path="res://jobs/job_rule.gd" id="2_rule"]
+[ext_resource type="Script" uid="uid://cjbp182vgp573" path="res://jobs/client_job.gd" id="3_job"]
+
+[sub_resource type="Resource" id="Band_band"]
+script = ExtResource("1_band")
+min_time = 2.0
+max_time = 4.5
+wash_span = 2.5
+
+[sub_resource type="Resource" id="Rule_lucien"]
+script = ExtResource("2_rule")
+subject_id = &"lucien"
+
+[sub_resource type="Resource" id="Rule_tito"]
+script = ExtResource("2_rule")
+subject_id = &"tito"
+
+[sub_resource type="Resource" id="Rule_noel"]
+script = ExtResource("2_rule")
+subject_id = &"noel"
+
+[sub_resource type="Resource" id="Rule_mimi"]
+script = ExtResource("2_rule")
+subject_id = &"mimi"
+
+[sub_resource type="Resource" id="Rule_momo"]
+script = ExtResource("2_rule")
+subject_id = &"momo"
+
+[resource]
+script = ExtResource("3_job")
+id = &"band"
+display_name = "The Tambourines"
+request_text = "One photo of the whole band, live on stage!"
+quest_text = "one photo of the whole band, live, on Lucien's long note"
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_lucien"), SubResource("Rule_tito"), SubResource("Rule_noel"), SubResource("Rule_mimi"), SubResource("Rule_momo")])
+band = SubResource("Band_band")
+dialogue_file = "res://data/dialogue/band.json"
+client_subjects = Array[StringName]([&"lucien", &"tito", &"noel", &"mimi", &"momo"])
+finale_trick = "Wait for the cymbal"

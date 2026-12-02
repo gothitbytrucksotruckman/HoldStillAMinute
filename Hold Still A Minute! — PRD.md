@@ -174,7 +174,12 @@ Players change the scene so a subject holds still: place bait (fish for Biscuit)
 
 ### Double exposure (Chapter 3)
 
-Within one plate, the player can open and close the shutter more than once before developing. Each open period adds to the same image. A dedicated input confirms the plate is finished (for example, a "Develop" prompt after the first release, available only once double exposure is unlocked).
+Unlocked from Chapter 3 (Day Three) on; Chapters 1–2 are unchanged (every release develops a photo at once). Decided with Asher, 2026-12-02 (T-355), to fit unlimited photos:
+
+- Letting go of the shutter does not develop the photo: the plate **waits** in the box. A prompt reads "[E] Develop (left-click adds more)".
+- Left-click again (box still raised) adds another open period to the **same** plate. The image keeps averaging over all open periods; total open time and each subject's still time add up, so the exposure band and the rules judge the plate as a whole.
+- **E develops** the plate and opens the peek on it. **Lowering the box also develops** it, so a plate is never lost and handing over (F, box lowered) always has the newest photo.
+- The first time a plate waits, a tutorial card explains this (once per session).
 
 ### Scoring (separate from the image)
 
@@ -358,7 +363,7 @@ Here Fₙ is the current frame and Aₙ the accumulated image. Possible methods 
 3. **Exposure brightness:** scale the final image by a factor based on total open time versus the job's ideal range, so short holds are dark and long holds wash out.
 4. **Old-photo shader:** grayscale, grain, vignette, slight warm tint.
 5. **Save:** on develop, copy the final image to a texture/image stored with the photo.
-6. **Double exposure:** keep accumulating across several open periods on the same plate until "Develop" is confirmed.
+6. **Double exposure:** keep accumulating across several open periods on the same plate until it is developed (E, or lowering the box).
 
 **Spike first:** one test scene, one moving sprite, one still prop. Hold, release, peek. If the averaging method is too slow in the browser, lower the resolution or accumulate every second frame.
 

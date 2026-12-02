@@ -18,7 +18,7 @@ func _ready() -> void:
 	render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 
-## Starts a new plate. (Double exposure later: call resume() instead to keep adding.)
+## Starts a new plate. resume() instead keeps adding to the same one (double exposure, T-355).
 func open_shutter() -> void:
 	frame_count = 0
 	open_time = 0.0

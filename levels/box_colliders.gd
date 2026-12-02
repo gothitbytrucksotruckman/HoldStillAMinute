@@ -9,27 +9,31 @@ extends Node3D
 
 func _ready() -> void:
 	for child in get_children():
-		var box := _world_aabb(child)
+		var box := _local_aabb(child)
 		if box.size == Vector3.ZERO:
 			continue
 		if trunk_only:
-			box = AABB(Vector3(child.global_position.x - 0.3, 0.0, child.global_position.z - 0.3), Vector3(0.6, 2.5, 0.6))
+			box = AABB(to_local(Vector3(child.global_position.x - 0.3, 0.0, child.global_position.z - 0.3)), Vector3(0.6, 2.5, 0.6)) # holder not rotated
 		var body := StaticBody3D.new()
 		var shape := CollisionShape3D.new()
 		shape.shape = BoxShape3D.new()
 		shape.shape.size = box.size
 		body.add_child(shape)
 		add_child(body)
-		body.global_position = box.get_center()
+		body.position = box.get_center()
+		child.set_meta(&"collider", body) # so a prop removed later (levels/festival_only.gd) can take its box along
 
 
-func _world_aabb(n: Node) -> AABB:
+## Box round n's meshes in this node's own frame, so a rotated holder (the festival stage) gets boxes that
+## fit its children instead of sideways ones.
+func _local_aabb(n: Node) -> AABB:
 	var out := AABB()
+	var inv := global_transform.affine_inverse()
 	var meshes := n.find_children("*", "VisualInstance3D", true, false)
 	if n is VisualInstance3D:
 		meshes.append(n) # a bare mesh child (farm Barn, Silo House) has no descendants to find
 	for c in meshes:
 		var vi: VisualInstance3D = c
-		var b: AABB = vi.global_transform * vi.get_aabb()
+		var b: AABB = inv * vi.global_transform * vi.get_aabb()
 		out = b if out.size == Vector3.ZERO else out.merge(b)
 	return out

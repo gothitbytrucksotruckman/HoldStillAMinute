@@ -46,6 +46,26 @@
 		"name": "Momo",
 		"portraits": {}
 	},
+	"lucien": {
+		"name": "Lucien",
+		"portraits": {}
+	},
+	"tito": {
+		"name": "Tito",
+		"portraits": {}
+	},
+	"noel": {
+		"name": "Noël",
+		"portraits": {}
+	},
+	"ondine": {
+		"name": "Ondine",
+		"portraits": {}
+	},
+	"mayor": {
+		"name": "Mayor Bouffant",
+		"portraits": {}
+	},
 	"bernard": {
 		"name": "Bernard the Bronze",
 		"portraits": {
