@@ -29,7 +29,7 @@ Why: in T-012 the crowd test (2138 px tall, ~10 px line = 0.5% of height) lost i
 | Line weight | **8 px at 2×** (4 px on screen) |
 | Portraits | Display 256 × 256 → draw 512 × 512 |
 | First-person hands | Draw at 2× their on-screen size; same 8 px line |
-| UI icons, buttons, note card | Same 8 px line at 2× |
+| UI icons, buttons, cards | Same 8 px line at 2× |
 
 ## Palette
 

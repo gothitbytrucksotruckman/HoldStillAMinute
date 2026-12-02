@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3 uid="uid://d3e15io2f6yat"]
+
+[ext_resource type="Script" uid="uid://dxnbmpp5gufny" path="res://camera/exposure_band.gd" id="1_band"]
+[ext_resource type="Script" uid="uid://duwp12j3xcmf4" path="res://jobs/job_rule.gd" id="2_rule"]
+[ext_resource type="Script" uid="uid://cjbp182vgp573" path="res://jobs/client_job.gd" id="3_job"]
+
+[sub_resource type="Resource" id="band"]
+script = ExtResource("1_band")
+min_time = 3.5
+wash_span = 2.5
+
+[sub_resource type="Resource" id="rule_duchess"]
+script = ExtResource("2_rule")
+subject_id = &"duchess"
+
+[resource]
+script = ExtResource("3_job")
+id = &"bastien"
+display_name = "Farmer Bastien"
+request_text = "A prize photo of Duchess. If your box can manage it."
+quest_text = "a prize photo of Duchess, standing nice and clear"
+rules = Array[ExtResource("2_rule")]([SubResource("rule_duchess")])
+band = SubResource("band")
+dialogue_file = "res://data/dialogue/bastien.json"
+client_subjects = Array[StringName]([&"duchess"])
+finale_trick = "Duchess's prize ribbon"

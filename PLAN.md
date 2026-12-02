@@ -9,8 +9,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 | 0. Setup | done (2026-11-28) |
 | 1. Core camera | done (2026-11-28) |
 | 2. Client loop | done (2026-11-29) |
-| 3a. Opening + Chapter 1 | **CURRENT** |
-| 3b. Chapter 2 | todo |
+| 3a. Opening + Chapter 1 | done (2026-12-02; art T-312/T-313 carried into 3b) |
+| 3b. Chapter 2 | **CURRENT** |
 | 3c. Chapter 3 | todo |
 | 4. Finale and wrap-up | todo |
 | 5. Release | todo |
@@ -49,7 +49,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Done when:**
   - [x] Bernard the Bronze is playable start to finish, including failing and retrying.
 
-## Phase 3a — Opening + Chapter 1 (CURRENT)
+## Phase 3a — Opening + Chapter 1 (done)
 
 > Design change (2026-12-01, from the T-315 playtest): no plate limit (unlimited photos; the newest is the one in the box, no Keep/Discard); tutorial pop-up cards after the box is picked up, plus a card explaining the peek meter; a quest list in the top-left corner. New tasks T-317 to T-320 (TASK.md); the "Done when" check is re-run with a new player (T-320). T-317 to T-319 done 2026-12-02.
 
@@ -59,9 +59,9 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Goal:** the opening teaches the rule by play; Day One is complete.
 - **Deliverables:** cabin opening with Biscuit (cabin interior, forest clearing, path to town; its own area, fade to the town); town (street, Statue Plaza, Market Square, garden); Babette; Jules & Amélie; Vermillon scene.
 - **Done when:**
-  - [ ] A new player finishes Chapter 1 without help.
+  - [x] A new player finishes Chapter 1 without help. (T-320 passed, 2026-12-02)
 
-## Phase 3b — Chapter 2
+## Phase 3b — Chapter 2 (CURRENT)
 
 - **Target days:** 5–6
 - **Goal:** staging puzzles work.

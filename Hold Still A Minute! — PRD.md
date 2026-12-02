@@ -99,8 +99,10 @@ Story beat: Sir Vermillon mocks Gaston publicly; Margot vows the exhibition will
 | Client | Request | Puzzle |
 | --- | --- | --- |
 | Auntie Minou | Portrait of Biscuit | Find fish at the market, place it, shoot while Biscuit eats |
-| Farmer Bastien | Prize photo of Duchess | Close the gate, then distract Duchess (bell or carrot) |
-| Mimi & Momo | One family photo | Get the twins to sit (a story, candy, or a game of "freeze") |
+| Farmer Bastien | Prize photo of Duchess | Close the gate, then place a carrot so Duchess stands still and eats |
+| Mimi & Momo | One family photo | Give the twins a cupcake so they sit down and eat |
+
+Day Two starts with a fade to a "Day Two" card right after Chapter 1's end beat. The market and the farm are two separate areas joined by a path (fade between them). (Decided 2026-12-02.)
 
 Story beat: Sir Vermillon sabotages a job (for example, lets Duchess out). Word of the camera spreads anyway.
 
@@ -146,7 +148,7 @@ A photo is the **average of everything the camera saw while the shutter was open
 
 ### Taking a photo
 
-1. **Raise the camera** (right click). The view switches to the viewfinder, with Gaston's hands holding the box.
+1. **Raise the camera** (right click). The view goes "inside the box": black with a round, soft-edged hole in the centre (no viewfinder frame or hands; changed in Phase 1).
 2. **Expose:** hold left click to open the shutter; release to close it. **No fixed time limit**: exposure length = how long the player holds.
 3. **Develop:** the photo stays "in the box". Every new photo replaces the one in the box (no Keep/Discard, no limit; changed after the T-315 playtest).
 4. **Peek (E):** view the photo in the box any time, with an exposure meter (too dark / good / washed out).
@@ -228,11 +230,11 @@ All 2D UI uses the same clean line-art style, line weight and palette as the cha
 - The developed black-and-white photo, large.
 - Exposure meter: too dark / good / washed out. It must read as information, not a control (playtesters tried to click it); the first peek shows a small card explaining it.
 - No buttons: the photo in the box is always the newest one.
+- The client's satisfaction is **not** shown here; it is revealed on hand-over.
 
 ### Tutorial cards
 
 After the T-315 playtest: right after Gaston picks up the box, a pop-up card with 2-3 pages (an in-engine screenshot plus one line each): right-click raises the box; hold left-click while what you want stays still; E to peek. The first time the peek screen opens, a small card explains the meter. Each card closes with a button; the game is paused while it's up.
-- The client's satisfaction is **not** shown here; it is revealed on hand-over.
 
 ### Dialogue
 
@@ -372,9 +374,9 @@ Each client is a data Resource, so designers can tune without code:
 
 | Field | Example |
 | --- | --- |
-| `id` | `minou_biscuit` |
+| `id` | `minou` (jobs/minou.tres) |
 | `request_text` / sketch | "Biscuit, nice and clear!" |
-| `rules` | Biscuit visibility ≥ 0.8; market crowd ≤ 0.2 |
+| `rules` | Biscuit visibility ≥ 0.8; market crowd ≤ 0.3 |
 | `exposure_range` | 2.0–6.0 s of open time |
 | `dialogue` | Intro, hints, happy, unhappy, funny reactions |
 | `finale_trick` | Which item or action calms them in the finale |

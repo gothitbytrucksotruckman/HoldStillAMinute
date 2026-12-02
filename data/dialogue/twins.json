@@ -1,0 +1,48 @@
+{
+	"intro": [
+		{ "speaker": "mimi", "text": "Is that the MAGIC BOX? Momo, it's the magic box!" },
+		{ "speaker": "momo", "text": "Make a picture of us! A family one! Maman wants one for the mantelpiece!" },
+		{ "speaker": "mimi", "text": "Both of us! Together! Go!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "You'd have to stand still for a few seconds." },
+		{ "speaker": "momo", "text": "We can do that! Watch!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "...They're already gone." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "thinking", "text": "Nothing stops these two. Except, perhaps, something sweet." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "The pastry stall at the top of the market, by the green, had cupcakes. Children sit down to eat cake. Mostly." }
+	],
+	"given": [
+		{ "speaker": "mimi", "text": "CUPCAKE!" },
+		{ "speaker": "momo", "text": "Sit, sit, sit, we have to sit for cake!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Now. Quick, while they're eating." }
+	],
+	"happy": [
+		{ "speaker": "mimi", "text": "That's US! Momo, that's us!" },
+		{ "speaker": "momo", "text": "I look like a grown-up! A small grown-up!" },
+		{ "speaker": "mimi", "text": "Maman will cry. Maman cries at everything. Thank you, Monsieur Gaston!" }
+	],
+	"unhappy": [
+		{ "speaker": "momo", "text": "Where are we? Is that us? I can't tell!" }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "mimi", "text": "It's all dark! Did we do it at night?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "momo", "text": "We're all white! Like flour! Like CAKE!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. A little shorter." }
+	],
+	"unhappy_mimi_missing": [
+		{ "speaker": "mimi", "text": "Where's ME? I want to be in it!" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Both of them have to sit still at the same time. Something sweet might do it." }
+	],
+	"unhappy_momo_missing": [
+		{ "speaker": "momo", "text": "Where's ME? Mimi is hogging the picture!" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Both of them have to sit still at the same time. Something sweet might do it." }
+	],
+	"funny": [
+		{ "speaker": "mimi", "text": "We're GHOSTS! Momo, we're GHOSTS!" },
+		{ "speaker": "momo", "text": "Wooooo! Do another one! Do another one!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "They need to sit still. Something sweet, perhaps." }
+	]
+}

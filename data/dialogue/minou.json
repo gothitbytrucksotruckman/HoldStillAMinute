@@ -1,0 +1,39 @@
+{
+	"intro": [
+		{ "speaker": "minou", "text": "Gaston! Gaston, darling! Have you seen my Biscuit? Of course you have, everyone has, she's magnificent." },
+		{ "speaker": "minou", "text": "Margot says your box makes pictures. I want one of Biscuit. Biscuit alone. Biscuit, nice and clear!" },
+		{ "speaker": "minou", "text": "None of these market people in it, mind. They'd only spoil her." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Biscuit never sits still. In the box she'll be a little cloud again..." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit only stops for one thing: food. The fish stall has a fish on its crate." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "If I put it down on the street near Auntie Minou, Biscuit should sit and eat. Then a long shot, so the crowd smears away." }
+	],
+	"happy": [
+		{ "speaker": "minou", "text": "Oh! OH! Look at her whiskers! Every single one!" },
+		{ "speaker": "minou", "text": "Biscuit, darling, you're going to be in an EXHIBITION." }
+	],
+	"unhappy": [
+		{ "speaker": "minou", "text": "Hmm. That isn't Biscuit's best side. She has only best sides. Try again." }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "minou", "text": "Why is it night? Biscuit doesn't go out at night. Well. She does. But not in pictures." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "minou", "text": "She's all washed out! Biscuit is not a cloud, Gaston. She is a CAT." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Not quite so long." }
+	],
+	"unhappy_market_crowd_visible": [
+		{ "speaker": "minou", "text": "Who is that person? Why are they standing in Biscuit's picture?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still in the crowd. A little longer and they'd have faded." }
+	],
+	"unhappy_biscuit_missing": [
+		{ "speaker": "minou", "text": "Lovely cobbles. Where is my cat?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit wandered off. She needs a reason to stay put." }
+	],
+	"funny": [
+		{ "speaker": "minou", "text": "Biscuit is a GHOST! Gaston, what did you do to her?!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She moved. She needs a reason to sit still. Something to eat, maybe." }
+	]
+}

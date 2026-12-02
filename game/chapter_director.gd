@@ -15,13 +15,33 @@ signal chapter_completed(chapter: int)
 ## Quest list (T-319): the chapter's goal, shown with a done/total counter; done_title once completed.
 @export var quest_title := ""
 @export var done_title := ""
+## Dialogue key played on arrival, before the quest shows (Chapter 1: Gaston's "test photos" line).
+@export var intro_key := ""
+## Where the story goes once the chapter is complete (Chapter 1: "market", with a "Day Two" card).
+@export var next_area: StringName = &""
+@export var next_card := ""
 
 
 func _ready() -> void:
 	GameState.unlock_chapter(chapter) # being here means it's reached, even if loaded directly (tests, editor F6)
 	GameState.client_satisfied.connect(_on_client_satisfied)
-	if quest_title != "":
-		QuestLog.set_goal(done_title if is_completed() and done_title != "" else _quest_title())
+	# Arriving from another chapter's area = the chapter starts here. GameState.current_area still names the
+	# area we came from (SceneFlow updates it after this _ready), so market <-> farm doesn't replay the line.
+	var came_from: int = SceneFlow.AREAS.get(GameState.current_area, {}).get("chapter", -1)
+	var fresh := came_from != chapter and not is_completed()
+	if fresh and intro_key != "" and DialogueData.has_key(dialogue_file, intro_key):
+		QuestLog.clear() # the opening's "Head to town" is done
+		while SceneFlow.busy: # let the fade in finish first
+			await get_tree().process_frame
+		await DialogueManager.play(DialogueData.lines(dialogue_file, intro_key))
+	if quest_title == "":
+		return
+	if is_completed() and done_title != "":
+		QuestLog.set_goal(done_title)
+	elif QuestLog.title.begins_with(quest_title):
+		QuestLog.set_title(_quest_title()) # same chapter, another of its areas: keep the met clients' lines
+	else:
+		QuestLog.set_goal(_quest_title())
 
 
 func _quest_title() -> String:
@@ -62,3 +82,6 @@ func _complete() -> void:
 	if done_title != "":
 		QuestLog.set_title(done_title)
 	chapter_completed.emit(chapter)
+	if next_area != &"":
+		await get_tree().create_timer(1.5).timeout # let "Day One done!" show for a moment
+		SceneFlow.go_to(next_area, next_card)

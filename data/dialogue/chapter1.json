@@ -1,4 +1,7 @@
 {
+	"arrive": [
+		{ "speaker": "gaston", "mood": "idle", "text": "I need to take some test photos of the locals." }
+	],
 	"vermillon": [
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston and his little wooden box. Everyone, come and look!" },
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },

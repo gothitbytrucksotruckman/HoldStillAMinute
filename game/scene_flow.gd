@@ -10,13 +10,17 @@ signal area_changed(area: StringName)
 const AREAS := {
 	&"cabin": {"path": "res://levels/cabin.tscn", "chapter": 0},
 	&"square": {"path": "res://levels/bernard_square.tscn", "chapter": 1},
+	&"market": {"path": "res://levels/market.tscn", "chapter": 2},
+	&"farm": {"path": "res://levels/farm.tscn", "chapter": 2},
 }
 
 @export var fade_time := 0.5
+@export var card_time := 2.0 # how long a card ("Day Two") stays on the black screen
 
 var busy := false
 
 var _black: ColorRect
+var _card: Label
 
 
 func _ready() -> void:
@@ -28,11 +32,20 @@ func _ready() -> void:
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_black.modulate.a = 0.0
 	add_child(_black)
+	# A child of the black, so it fades in and out with it.
+	_card = Label.new()
+	_card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_card.add_theme_color_override("font_color", Color("#E7E7E7")) # Paper (art/STYLE.md)
+	_card.add_theme_font_size_override("font_size", 64)
+	_black.add_child(_card)
 
 
 ## Fades out, swaps the scene, updates GameState (and saves on a new chapter), fades in.
 ## Returns false (and stays put) for an unknown area or a scene that fails to load.
-func go_to(area: StringName) -> bool:
+## card: text shown on the black screen between the two areas (e.g. "Day Two").
+func go_to(area: StringName, card := "") -> bool:
 	if busy:
 		return false
 	if not AREAS.has(area):
@@ -40,7 +53,10 @@ func go_to(area: StringName) -> bool:
 		return false
 	busy = true
 	_black.mouse_filter = Control.MOUSE_FILTER_STOP # no clicks during the fade
+	_card.text = card
 	await _fade(1.0)
+	if card != "":
+		await get_tree().create_timer(card_time, true).timeout
 	var info: Dictionary = AREAS[area]
 	var err := get_tree().change_scene_to_file(info.path)
 	if err != OK:
@@ -50,6 +66,7 @@ func go_to(area: StringName) -> bool:
 		return false
 	await get_tree().scene_changed
 	get_tree().paused = false # never carry a pause (dialogue/peek) into the next area
+	_place_player(GameState.current_area)
 	var chapter: int = info.chapter
 	GameState.current_area = area
 	if chapter > GameState.current_chapter: # only forward: revisiting an earlier area doesn't rewind
@@ -62,6 +79,16 @@ func go_to(area: StringName) -> bool:
 	return true
 
 
+## An area with several ways in has a Marker3D "Spawns/From_<area>" per way in (e.g. the farm's
+## "From_market"); arriving from that area puts the player there. Otherwise the scene's own spot stands.
+func _place_player(from_area: StringName) -> void:
+	var scene := get_tree().current_scene
+	var spawn := scene.get_node_or_null("Spawns/From_%s" % from_area) as Node3D
+	var player := scene.get_node_or_null("Player") as Node3D
+	if spawn and player:
+		player.global_transform = spawn.global_transform
+
+
 func _fade(to: float) -> void:
 	var t := create_tween()
 	t.tween_property(_black, "modulate:a", to, fade_time)
@@ -69,5 +96,6 @@ func _fade(to: float) -> void:
 
 
 func _finish() -> void:
+	_card.text = ""
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	busy = false

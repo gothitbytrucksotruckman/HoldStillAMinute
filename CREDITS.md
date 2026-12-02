@@ -4,6 +4,8 @@
 Quaternius (CC0) - https://quaternius.com
 Kenney (CC0) - https://www.kenney.nl (Retro Fantasy Kit, Building Kit, Retro Textures)
 Cottage by CreativeTrio (CC0) - Poly Pizza, https://poly.pizza/m/YDGLLT0emC
+Scarecrow by Poly by Google (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/) - Poly Pizza, https://poly.pizza/m/7qFs_DjjuVp
+Quaternius models via Poly Pizza (CC0): Barn, Crops, Market Stand (x2), Rock Path Round Wide, Silo House, Pumpkin, Bush with Flowers, Flower Bushes, Pebble Round (x2)
 
 ## Wind Audio
 https://freesound.org/people/Borgory/sounds/751473/

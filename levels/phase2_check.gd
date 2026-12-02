@@ -41,6 +41,12 @@ func _run() -> void:
 	SaveSystem.delete_save()
 	_bernard.satisfied = false
 	_bernard.started = false
+	# Gaston's arrival line (ChapterDirector intro) plays first: click through it
+	for i in 200:
+		if not DialogueManager.is_playing:
+			break
+		_press_f()
+		await _frames(3)
 	_say("start: dialogue file loaded=%s" % DialogueData.has_key(_bernard.job.dialogue_file, "intro"))
 	# Walk up and talk: intro, job starts
 	_player.position = _bernard.global_position + Vector3(0, 0, 2.4)

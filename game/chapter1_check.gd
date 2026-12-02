@@ -100,6 +100,10 @@ func _run() -> void:
 		return
 	scene = get_tree().current_scene
 	_bind(scene)
+	# Gaston's arrival line comes first; the quest shows after it
+	await _wait_dialogue()
+	_check("arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
+	await _through()
 	_check("town quest", QuestLog.title.begins_with("Find three clients") and QuestLog.title.ends_with("(0/3)"), QuestLog.title)
 	_check("town reached", GameState.current_chapter == 1 and GameState.current_area == &"square",
 		"player at %s, unlocked %s" % [_player.global_position.snappedf(0.1), GameState.unlocked_chapters])
@@ -148,6 +152,23 @@ func _run() -> void:
 	_say("quest at the end: '%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return ("[x] " if l.done else "[ ] ") + l.text)])
 	_check("Chapter 1 complete", cd.is_completed() and GameState.unlocked_chapters.has(2) and not get_tree().paused,
 		"unlocked %s, saved=%s" % [GameState.unlocked_chapters, SaveSystem.has_save()])
+
+	# --- Day Two (T-321): fade with the card, then the market
+	var card_seen := ""
+	for i in FRAME_LIMIT:
+		if SceneFlow._card.text != "":
+			card_seen = SceneFlow._card.text
+			break
+		await get_tree().process_frame
+	_check("Day Two card", card_seen == "Day Two", "card '%s'" % card_seen)
+	if not await _arrive("res://levels/market.tscn"):
+		_finish()
+		return
+	await _wait_dialogue()
+	_check("Day Two arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
+	await _through()
+	_check("Day Two quest", QuestLog.title.ends_with("(0/3)") and GameState.current_chapter == 2
+		and GameState.current_area == &"market", "'%s', chapter %d, area %s" % [QuestLog.title, GameState.current_chapter, GameState.current_area])
 	_finish()
 
 

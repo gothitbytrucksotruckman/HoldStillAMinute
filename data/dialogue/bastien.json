@@ -1,0 +1,38 @@
+{
+	"intro": [
+		{ "speaker": "bastien", "text": "Hm. You're the one with the magic box. Margot won't stop talking about it." },
+		{ "speaker": "bastien", "text": "Magic. Pah. A box is for carrots." },
+		{ "speaker": "bastien", "text": "But if it makes pictures, make one of Duchess. Best goat in the valley. She'll win the fair, and the fair wants a photograph." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She does seem... busy." },
+		{ "speaker": "bastien", "text": "Busy? She's a goat. Goats don't stand still for anybody." }
+	],
+	"hint": [
+		{ "speaker": "gaston", "mood": "thinking", "text": "First, the gate. With it open, Duchess will be off across the yard." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Then something to keep her busy. There are carrots in the vegetable field past the pen... I could lay one just inside the fence." }
+	],
+	"happy": [
+		{ "speaker": "bastien", "text": "...Hm." },
+		{ "speaker": "bastien", "text": "That's her. Every hair. Look at that beard." },
+		{ "speaker": "bastien", "text": "Don't tell Margot I said so, but that's a fine box." }
+	],
+	"unhappy": [
+		{ "speaker": "bastien", "text": "That's no prize photo. Again." }
+	],
+	"unhappy_too_dark": [
+		{ "speaker": "bastien", "text": "Is that a goat or a coal sack?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
+	],
+	"unhappy_washed_out": [
+		{ "speaker": "bastien", "text": "She looks like a sheep. A pale, sad sheep." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Not quite so long." }
+	],
+	"unhappy_duchess_missing": [
+		{ "speaker": "bastien", "text": "Very nice fence. Where's my goat?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "She wandered out of the picture. Shut her in, then give her a reason to stay put." }
+	],
+	"funny": [
+		{ "speaker": "bastien", "text": "She's see-through! You've made my goat a ghost!" },
+		{ "speaker": "bastien", "text": "...Pah. Magic boxes." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She kept moving. Something to eat would hold her still." }
+	]
+}

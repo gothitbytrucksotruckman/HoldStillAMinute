@@ -1,7 +1,7 @@
 extends Node
 ## What Gaston is carrying: one staging item at a time (PRD section 4, "Staging": place bait, give items).
 ## Shows a small "Holding: Flower" card bottom-left (hidden while the box is raised).
-## Items are given to clients with F (characters/client.gd) or placed by later tasks.
+## Items are given to clients with F (characters/client.gd) or put down on a PlaceSpot (game/place_spot.gd).
 
 signal changed(item_id: StringName)
 
@@ -11,6 +11,8 @@ const PAPER := Color(0.95, 0.9, 0.81)
 var item_id: StringName = &""
 var display_name := ""
 var icon: Texture2D
+## The picked-up PickupItem, out of the tree while carried, so a PlaceSpot can put it back in the world.
+var item_node: Node3D
 
 var _hud: Control
 var _photo_camera: Node
@@ -31,21 +33,34 @@ func has_item(id: StringName = &"") -> bool:
 	return item_id != &"" and (id == &"" or id == item_id)
 
 
-func hold(id: StringName, name: String, tex: Texture2D = null) -> void:
+func hold(id: StringName, name: String, tex: Texture2D = null, node: Node3D = null) -> void:
 	item_id = id
 	display_name = name
 	icon = tex
+	item_node = node
 	_hud.queue_redraw()
 	changed.emit(item_id)
 
 
-## Hands the item over and empties the hands. {} if empty.
-func take() -> Dictionary:
+## Hands the item over and empties the hands. {} if empty. keep_node: the caller gets the world node in
+## "node" and owns it (placing); otherwise it's freed (given to a client, used up).
+func take(keep_node := false) -> Dictionary:
 	if not has_item():
 		return {}
 	var out := {"item_id": item_id, "display_name": display_name, "icon": icon}
+	if keep_node:
+		out.node = item_node
+	elif item_node:
+		item_node.free()
+	item_node = null
 	hold(&"", "")
 	return out
+
+
+func _exit_tree() -> void:
+	if item_node and not item_node.is_inside_tree(): # carried out of the area: not in any scene to free it
+		item_node.free()
+		item_node = null
 
 
 func _process(_delta: float) -> void:

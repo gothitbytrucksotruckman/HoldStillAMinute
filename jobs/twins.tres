@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ClientJob" format=3 uid="uid://cjx0sf8lqv801"]
+
+[ext_resource type="Script" uid="uid://dxnbmpp5gufny" path="res://camera/exposure_band.gd" id="1_band"]
+[ext_resource type="Script" uid="uid://duwp12j3xcmf4" path="res://jobs/job_rule.gd" id="2_rule"]
+[ext_resource type="Script" uid="uid://cjbp182vgp573" path="res://jobs/client_job.gd" id="3_job"]
+
+[sub_resource type="Resource" id="band"]
+script = ExtResource("1_band")
+min_time = 3.0
+wash_span = 2.5
+
+[sub_resource type="Resource" id="rule_mimi"]
+script = ExtResource("2_rule")
+subject_id = &"mimi"
+
+[sub_resource type="Resource" id="rule_momo"]
+script = ExtResource("2_rule")
+subject_id = &"momo"
+
+[resource]
+script = ExtResource("3_job")
+id = &"twins"
+display_name = "Mimi & Momo"
+request_text = "A family photo! Both of us! Right now! Faster!"
+quest_text = "one family photo of both twins, nice and clear"
+rules = Array[ExtResource("2_rule")]([SubResource("rule_mimi"), SubResource("rule_momo")])
+band = SubResource("band")
+dialogue_file = "res://data/dialogue/twins.json"
+client_subjects = Array[StringName]([&"mimi", &"momo"])
+wants_item = &"cupcake"
+finale_trick = "A cupcake each"

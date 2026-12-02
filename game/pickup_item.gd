@@ -1,10 +1,11 @@
 extends Node3D
 ## A staging item lying in the world (a flower, a fish, a carrot...). F picks it up into the player's
-## Hands if they're empty; the item disappears from the world. Add the visible model as a child.
+## Hands if they're empty; the item leaves the world until placed on a PlaceSpot. Add the visible model as a child.
 
 @export var item_id: StringName = &"flower"
 @export var display_name := "Flower"
 @export var icon: Texture2D # optional picture on the "Holding" card
+@export var restock := false # a stall's goods: picking one up leaves another in its place
 
 var _hands: Node # set while a player is looking, for the prompt
 
@@ -27,5 +28,8 @@ func _on_interacted(by: Node) -> void:
 	var hands: Node = by.get_node_or_null("Hands")
 	if hands == null or hands.has_item():
 		return # one item at a time
-	hands.hold(item_id, display_name, icon)
-	queue_free()
+	if restock: # copy without signal connections: the copy's _ready connects its own
+		get_parent().add_child(duplicate(DUPLICATE_GROUPS | DUPLICATE_SCRIPTS | DUPLICATE_USE_INSTANTIATION))
+		restock = false # the one in hands (and wherever it's placed) doesn't multiply
+	get_parent().remove_child(self) # kept (not freed) so it can be placed again: game/place_spot.gd
+	hands.hold(item_id, display_name, icon, self)
