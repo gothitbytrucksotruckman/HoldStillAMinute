@@ -1147,3 +1147,12 @@ next_area = &"market"
 next_card = "Day Two"
 dialogue_file = "res://data/dialogue/chapter1.json"
 end_scene = NodePath("../VermillonScene")
+
+[node name="Chapter3Director" type="Node" parent="."]
+script = ExtResource("12_director")
+chapter = 3
+clients = Array[StringName]([&"mayor", &"ondine", &"band"])
+dialogue_file = "res://data/dialogue/chapter3.json"
+quest_title = "Find three last clients at the festival"
+intro_key = "arrive"
+only_via_scene_flow = true

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bbeoevui7h3sb" path="res://levels/assets/buildings/dock/Houses_FirstAge_3_Level1.fbx" id="1_dock"]
+[ext_resource type="ArrayMesh" uid="uid://dp7lfw4tkg26q" path="res://levels/assets/buildings/stairs/stairs.obj" id="2_stairs"]
+[ext_resource type="Script" uid="uid://cbyr8hmtf0dgi" path="res://levels/box_colliders.gd" id="3_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_light"]
+albedo_color = Color(0.6467, 0.5303, 0.3449, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.5333, 0.416, 0.2572, 1)
+
+[sub_resource type="BoxShape3D" id="Ramp"]
+size = Vector3(2.2626, 0.1, 0.79)
+
+[node name="WoodenStage" type="Node3D"]
+
+[node name="Tiles" type="Node3D" parent="."]
+script = ExtResource("3_box")
+
+[node name="Tile_0_0" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, -1.5100, 0, -2.2639)
+
+[node name="Tile_0_1" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 0.0685, 0, -2.2639)
+
+[node name="Tile_0_2" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 1.6470, 0, -2.2639)
+
+[node name="Tile_0_3" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 3.2255, 0, -2.2639)
+
+[node name="Tile_1_0" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, -1.5100, 0, -0.7442)
+
+[node name="Tile_1_1" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 0.0685, 0, -0.7442)
+
+[node name="Tile_1_2" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 1.6470, 0, -0.7442)
+
+[node name="Tile_1_3" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 3.2255, 0, -0.7442)
+
+[node name="Tile_2_0" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, -1.5100, 0, 0.7755)
+
+[node name="Tile_2_1" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 0.0685, 0, 0.7755)
+
+[node name="Tile_2_2" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 1.6470, 0, 0.7755)
+
+[node name="Tile_2_3" parent="Tiles" instance=ExtResource("1_dock")]
+transform = Transform3D(2.33331, 0, 0, 0, 2.33331, 0, 0, 0, 2.33331, 3.2255, 0, 0.7755)
+
+[node name="Stairs" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9804, 0, 1.1895)
+mesh = ExtResource("2_stairs")
+surface_material_override/0 = SubResource("Mat_light")
+surface_material_override/1 = SubResource("Mat_dark")
+surface_material_override/2 = SubResource("Mat_light")
+surface_material_override/3 = SubResource("Mat_dark")
+
+[node name="StairsRamp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5845)
+
+[node name="Shape" type="CollisionShape3D" parent="StairsRamp"]
+transform = Transform3D(0.80592, 0.59203, 0, -0.59203, 0.80592, 0, 0, 0, 1, 4.0391, 0.6295, 0)
+shape = SubResource("Ramp")

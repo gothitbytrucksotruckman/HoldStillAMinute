@@ -20,9 +20,19 @@ signal chapter_completed(chapter: int)
 ## Where the story goes once the chapter is complete (Chapter 1: "market", with a "Day Two" card).
 @export var next_area: StringName = &""
 @export var next_card := ""
+## A scene can hold one director per chapter it serves (the town: Day One and Day Three). A director
+## only runs when the scene is entered as an area of its chapter; loaded directly (tests, editor F6),
+## only the ones without only_via_scene_flow run.
+@export var only_via_scene_flow := false
 
 
 func _ready() -> void:
+	var arrived_chapter: int = SceneFlow.AREAS.get(SceneFlow.arriving, {}).get("chapter", -1)
+	var serves: Array = SceneFlow.AREAS.values().filter(func(a): return a.path == owner.scene_file_path).map(func(a): return a.chapter) if owner else []
+	if arrived_chapter in serves and arrived_chapter != chapter:
+		return # this scene was entered as another chapter's area
+	if arrived_chapter not in serves and only_via_scene_flow:
+		return
 	GameState.unlock_chapter(chapter) # being here means it's reached, even if loaded directly (tests, editor F6)
 	GameState.client_satisfied.connect(_on_client_satisfied)
 	# Arriving from another chapter's area = the chapter starts here. GameState.current_area still names the

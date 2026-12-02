@@ -2,17 +2,19 @@ extends Node3D
 ## Chapter 1 end beat (PRD: "Sir Vermillon mocks Gaston publicly; Margot vows the exhibition will happen").
 ## ChapterDirector calls play() once all three clients are happy. The game is paused for the whole scene;
 ## the camera turns to Vermillon, he leaves, then it turns to Margot.
+## Chapter 2's end (market and farm) uses it without a Vermillon child: only Margot comes running up.
 
 @export_file("*.json") var dialogue_file := "res://data/dialogue/chapter1.json"
 @export var turn_time := 0.8
 
-@onready var vermillon: Node3D = $Vermillon
+@onready var vermillon: Node3D = get_node_or_null("Vermillon")
 @onready var margot: Node3D = $Margot
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # its tweens must run while the tree is paused
-	vermillon.hide()
+	if vermillon:
+		vermillon.hide()
 	margot.hide()
 
 
@@ -21,12 +23,13 @@ func play() -> void:
 	get_tree().paused = true # freeze walking/looking during the camera moves
 	# The last client can be anywhere in town, so the actors appear around the player: the first spot in
 	# clear view (not behind or inside a wall), Vermillon on the right, Margot on the left.
-	vermillon.global_position = _free_spot(player, [-55, -30, -85, -120, 30, 85, 150, 180], [4.0, 3.0, 2.0])
 	margot.global_position = _free_spot(player, [50, 80, 25, 120, -20, -150], [2.2, 1.6])
-	vermillon.show()
-	await _look_at(player, vermillon.global_position + Vector3.UP * 1.1)
-	await DialogueManager.play(DialogueData.lines(dialogue_file, "vermillon"))
-	vermillon.hide() # he sweeps off
+	if vermillon:
+		vermillon.global_position = _free_spot(player, [-55, -30, -85, -120, 30, 85, 150, 180], [4.0, 3.0, 2.0])
+		vermillon.show()
+		await _look_at(player, vermillon.global_position + Vector3.UP * 1.1)
+		await DialogueManager.play(DialogueData.lines(dialogue_file, "vermillon"))
+		vermillon.hide() # he sweeps off
 	margot.show()
 	await _look_at(player, margot.global_position + Vector3.UP * 0.9)
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "end"))

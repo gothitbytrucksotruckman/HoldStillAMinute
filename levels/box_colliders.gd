@@ -25,7 +25,10 @@ func _ready() -> void:
 
 func _world_aabb(n: Node) -> AABB:
 	var out := AABB()
-	for c in n.find_children("*", "VisualInstance3D", true, false):
+	var meshes := n.find_children("*", "VisualInstance3D", true, false)
+	if n is VisualInstance3D:
+		meshes.append(n) # a bare mesh child (farm Barn, Silo House) has no descendants to find
+	for c in meshes:
 		var vi: VisualInstance3D = c
 		var b: AABB = vi.global_transform * vi.get_aabb()
 		out = b if out.size == Vector3.ZERO else out.merge(b)

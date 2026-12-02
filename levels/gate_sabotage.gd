@@ -25,9 +25,13 @@ func _ready() -> void:
 
 
 func _on_gate_toggled(is_open: bool) -> void:
-	if is_open or done or _playing or not client.started or client.satisfied:
+	if is_open or _playing:
 		return
-	play()
+	if not done and client.started and not client.satisfied:
+		play()
+	elif duchess.is_shut_out(): # T-341: shut with Duchess in the yard; tell the player she needs letting back in
+		await get_tree().create_timer(0.6).timeout # let the gate swing shut first
+		DialogueManager.play(DialogueData.lines(dialogue_file, "shut_out"))
 
 
 func play() -> void:

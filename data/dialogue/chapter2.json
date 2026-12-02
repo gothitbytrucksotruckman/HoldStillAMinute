@@ -9,6 +9,10 @@
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "A true artist lets his subject roam free. Allow me." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Sir Vermillon, no, don't open th-" }
 	],
+	"shut_out": [
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Oh, bother. Duchess is still out in the yard, and I've shut her out." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "I'll open the gate and let her back in. Once she's inside, I can close it." }
+	],
 	"sabotage_after": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "He let her out! That peacock let her out!" },
 		{ "speaker": "gaston", "mood": "thinking", "text": "She'll wander back when she's bored. Then I'll shut it again. Quickly, this time." }

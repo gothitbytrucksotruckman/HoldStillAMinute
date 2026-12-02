@@ -101,11 +101,11 @@ func _process_lure(delta: float) -> bool:
 			if _lure_t <= 0.0 or not _bait_here(_lure_spot):
 				eating_finished.emit(_lure_spot.item.item_id if _bait_here(_lure_spot) else &"")
 				lure_state = Lure.RETURNING
+				_lure_t = lure_cooldown # only after eating: other returns (Duchess back from the yard) aren't blind to bait
 		Lure.RETURNING:
 			var home: Vector3 = get_parent().to_global(_start + transform.basis.x.normalized() * _x)
 			if _step_to(home, delta):
 				lure_state = Lure.NONE
-				_lure_t = lure_cooldown
 				_paused = false
 				_timer = randf_range(walk_min, walk_max)
 	return true

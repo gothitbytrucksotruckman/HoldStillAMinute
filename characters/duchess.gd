@@ -2,8 +2,8 @@ extends "res://characters/walker.gd"
 ## Duchess the goat (T-325): a walker in a pen. While the pen gate is open she heads out through it
 ## (gate_in -> gate_out -> roam), wanders outside for roam_time, then comes back to the gate; if it's
 ## closed she waits there until it opens. Back inside she stays stay_in_time before trying again, which
-## is the player's moment to close the gate. Bait (lure, T-324) only works inside with the gate closed:
-## with the gate open, the way out beats the carrot.
+## is the player's moment to close the gate. Bait (lure, T-324) only works inside: a carrot she spots
+## during her stay_in_time wins over the open gate (T-341); after eating, with the gate open, she's off again.
 
 signal left_pen
 signal back_in_pen
@@ -27,11 +27,16 @@ func is_outside() -> bool:
 	return pen != Pen.INSIDE
 
 
+## Past the gateway on the yard side: shutting the gate now locks her out until it opens again.
+func is_shut_out() -> bool:
+	return pen == Pen.OUTSIDE or (pen == Pen.RETURNING and _leg == 0) or (pen == Pen.LEAVING and _leg >= 1)
+
+
 func _process(delta: float) -> void:
 	match pen:
 		Pen.INSIDE:
 			_pen_t -= delta
-			if gate.open and _pen_t <= 0.0 and lure_state != Lure.EATING:
+			if gate.open and _pen_t <= 0.0 and lure_state != Lure.EATING and lure_state != Lure.GOING:
 				pen = Pen.LEAVING
 				_leg = 0
 			else:

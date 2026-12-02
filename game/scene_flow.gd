@@ -12,12 +12,16 @@ const AREAS := {
 	&"square": {"path": "res://levels/bernard_square.tscn", "chapter": 1},
 	&"market": {"path": "res://levels/market.tscn", "chapter": 2},
 	&"farm": {"path": "res://levels/farm.tscn", "chapter": 2},
+	&"festival": {"path": "res://levels/bernard_square.tscn", "chapter": 3}, # Day Three starts in the town (RaymonT, 2026-12-02)
 }
 
 @export var fade_time := 0.5
 @export var card_time := 2.0 # how long a card ("Day Two") stays on the black screen
 
 var busy := false
+## The area being entered, set before its scene loads: one scene can serve two areas (the town is
+## "square" on Day One and "festival" on Day Three), and its ChapterDirectors read this in _ready.
+var arriving: StringName = &""
 
 var _black: ColorRect
 var _card: Label
@@ -58,6 +62,7 @@ func go_to(area: StringName, card := "") -> bool:
 	if card != "":
 		await get_tree().create_timer(card_time, true).timeout
 	var info: Dictionary = AREAS[area]
+	arriving = area
 	var err := get_tree().change_scene_to_file(info.path)
 	if err != OK:
 		push_error("SceneFlow: can't load %s (%s)" % [info.path, error_string(err)])

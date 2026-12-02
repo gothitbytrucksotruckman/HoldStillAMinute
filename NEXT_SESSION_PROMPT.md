@@ -4,111 +4,109 @@ Copy everything below the line into the first message of the new session.
 
 ---
 
-You're joining an ongoing project: **"Hold Still A Minute!"**, a Godot 4.7.2 game for a 10-day game jam (theme "Back to Basics"). The code is written with Claude; the team makes all art and audio. Rangga started the project; **RaymonT** took over as programmer and lead on 2026-12-02 and ran the last session. Whoever is continuing now (Rangga or RaymonT) is "me" below. This prompt explains where we are and what the last session did. The project files are the source of truth, so read them before doing anything.
+You're joining an ongoing project: **"Hold Still A Minute!"**, a Godot 4.7.2 game for a 10-day game jam (theme "Back to Basics"). The code is written with Claude; the team makes all art and audio.
+
+**Who's who:** Rangga started the project. RaymonT took over on 2026-12-02 and built most of Chapter 2. Rangga came back later that day and ran the last session (the Chapter 2 self-check, two scene bug fixes, and a big asset clean-up). **From now on, a friend of Rangga's is the one prompting you.** They may be new to the project, so explain things plainly and don't assume they know the history. **Ask their name first**: every new LOG.md line starts with it in brackets (e.g. `[Name]`). Older lines keep their tags (`[Rangga]`, `[RaymonT]`).
+
+The project files are the source of truth: read them before doing anything.
 
 ## 1. Read these first, in this order
 
-1. **`Hold Still A Minute! — PRD.md`**: the design. Key sections: 2 (story and characters), 3 (chapters, clients and endings; **Chapter 2: Market and Farm**), 4 (core mechanics; **"Staging"**), 5 (UI), 6 (art and audio rules), 7 (technical design; **client job data table**), 8 (phases, cut list, risks).
-2. **`PLAN.md`**: the phase roadmap. Phases 0, 1, 2 and 3a are done. **Phase 3b (Chapter 2) is CURRENT.** Its "Done when": all 3 staging puzzles are solvable, and testers understand them from dialogue hints.
+1. **`Hold Still A Minute! — PRD.md`**: the design. Key sections: 2 (story and characters), 3 (chapters, clients and endings; **Chapter 2: Market and Farm**, **Chapter 3: Festival Night**), 4 (core mechanics; "Staging"), 5 (UI), 6 (art and audio rules), 7 (technical design; client job data), 8 (phases, cut list, risks).
+2. **`PLAN.md`**: the phase roadmap. Phases 0, 1, 2 and 3a are done. **Phase 3b (Chapter 2) is CURRENT.** Its "Done when": all 3 staging puzzles are solvable, and testers understand them from the dialogue hints. Phase 5 has a note: the asset trim was done early.
 3. **`TASK.md`**: the Phase 3b tasks and their status, plus "Blocked / questions".
-4. **`LOG.md`**: newest entry first. Read **every entry dated 2026-12-02** (the whole last session, from "Docs brought in line" to "T-337 Market backdrop").
+4. **`LOG.md`**: newest entry first. Read **every entry dated 2026-12-02**. The newest three are the last session: "Asset trim", "Fix: Gaston sank through the market floor", "T-332 Chapter 2 self-check".
 5. **`art/STYLE.md`**: line-art and palette rules. **`CREDITS.md`**: asset credits.
 
 ## 2. Standing rules (always follow these)
 
 - **One task at a time.** Mark it "doing", build it, test it, mark it "done", write a LOG.md entry. Then **stop and report** before starting the next.
-- **Work only on CURRENT-phase tasks.** Never start a later phase early.
+- **Work only on CURRENT-phase tasks.** Never start a later phase early unless the person prompting asks; then log it as a Decision (see below).
 - **Don't guess Godot APIs or settings.** Check the Godot 4 docs, and say when you're unsure.
-- **Log every step in LOG.md**, newest first, in the existing format (Asked / Did / Decisions / Problems / fixes / Result / Next / Open). Each line starts with the name of whoever is working: `[RaymonT]` or `[Rangga]` (ask if unsure). Older lines keep their tags.
-- **Never AI-generate art or audio.** No visible geometry made from primitive shapes either. Build visuals from the sourced packs (Quaternius, Kenney, CreativeTrio, Poly Pizza models; in `levels/assets`) or from the team's drawings. In-engine renders of those are OK. Plain UI drawn in code (cards, boxes, ticks) is fine.
+- **Log every step in LOG.md**, newest first, in the existing format (Asked / Did / Decision(s) / Problems / fixes / Result / Next / Open). Each line starts with the name of whoever is prompting, in brackets.
+- **Never AI-generate art or audio.** No visible geometry made from primitive shapes either. Build visuals from the sourced packs (Quaternius, Kenney, CreativeTrio, Poly Pizza; in `levels/assets`) or from the team's drawings. In-engine renders of those are OK. Plain UI drawn in code (cards, boxes, ticks) is fine.
 - **Code may be AI-written.**
-- **Never commit. Don't stage files either** (no `git add` / `git rm`). We commit ourselves.
+- **Never commit. Don't stage files either** (no `git add` / `git rm`). The team commits.
 - **Ask explicit permission before any download.**
 - **Never kill all Godot processes.** The editor is usually open. Run test instances with timeouts or `--quit-after`; if a test window stays open, stop only that process by its PID.
 - **Scope, design or schedule changes:** write a "Decision" in LOG.md, update PLAN.md (and the PRD), and ask before continuing.
-- **Keep the docs in sync** (PRD, TASK.md, PLAN.md) when the design changes.
-- **Keep CREDITS.md updated** when an asset is added.
+- **Keep the docs in sync** (PRD, TASK.md, PLAN.md) when the design changes. **Keep CREDITS.md updated** when an asset is added (or removed).
 - **Say when a test resets the save**, and clear the test save afterwards.
 - **After a change visible in the game, export the web build and rebuild both zips** (section 6).
-- **Don't rerun scene generators** (gen_cabin.py, gen_town.py, and the last session's gen_market.py / gen_farm.py). Patch `.tscn` files with a small script, back the file up first, and **assert the node count**.
-- **After changing a scene, say to close and reopen it in the editor without saving** (an open editor tab can overwrite the change).
+- **Don't rerun scene generators** (gen_cabin.py, gen_town.py, gen_market.py, gen_farm.py). Patch `.tscn` files with a small script, back the file up first, and **assert the node count**.
+- **After changing a scene, say to close and reopen it in the editor without saving** (an open editor tab can overwrite the change). Moving or deleting asset files needs the editor **closed**: ask the person to close it.
 
 ## 3. Where we are
 
 ### Phase 3b status (see TASK.md)
-- **Done:** T-321 (Day Two start), T-322 (market), T-334 (farm), T-323 (placing items), T-324 (lure), T-325 (pen gate + Duchess), T-326 (Auntie Minou), T-327 (Farmer Bastien), T-328 (Mimi & Momo), T-329 (Vermillon's sabotage), T-330 (Chapter 2 dialogue + end beat), T-336 (path streaks: nothing to fix), T-337 (market backdrop). T-335 (lighting) was **dropped** on RaymonT's word: keep the normal lighting.
-- **Next:**
-  1. **T-332: Chapter 2 self-check**, desktop and web, like `game/chapter1_check.gd` (arrival → Minou → farm, Bastien with the sabotage → twins → end beat). Run each job several times: Minou's job passed once by luck before its crowd limit was fixed. Also **measure browser FPS** on the farm and the market (both draw far more than the town; see section 7).
-  2. **T-333: playtest** (the phase's "Done when"): new players play Chapter 2, testers watch silently; pass = they solve all 3 puzzles from the dialogue hints. A person runs it; prepare a checklist and turn the notes into fixes.
-  3. **Art (team):** T-331 (Minou, Bastien, Duchess, Mimi & Momo, Biscuit/Duchess eating poses), T-312 / T-313 (carried from 3a). Placeholders are fine until drawn, but players can't tell clients from the crowd yet.
+- **Done:** T-321 to T-330, T-334, T-336, T-337, and **T-332 (Chapter 2 self-check)**. T-335 (lighting) was dropped: keep the normal lighting.
+- **T-332 result:** the Chapter 2 check passes on desktop (several runs) and on the web, every job happy on the first try, **60 FPS in the browser** on the market and the farm. It found and fixed two real bugs in `levels/market.tscn` (both from an editor save at 12:54): the market's **farm exit couldn't be reached** (two hedge bushes in front of it; the exit trigger moved forward to z −60.6) and **Gaston walked 1.3 m under the floor** (the Ground node, which holds the floor collider, had been dragged to y −1.31; back at the origin).
+- **Open:**
+  1. **T-333: playtest** (the phase's "Done when"). **Rangga runs it with new players** and didn't want a checklist from us. Wait for the playtest notes, then turn them into fixes (one task at a time). Things the last session flagged for it: Duchess only counts in a photo taken right at the pen gate (from further back the 1 m gate hides her from the scoring ray; Bastien's hint doesn't say so), and the market's farm exit now sits just in front of the bushes.
+  2. **Art (team):** T-331 (Minou, Bastien, Duchess, Mimi & Momo, Biscuit/Duchess eating poses), T-312 / T-313 (carried from 3a). Placeholders until drawn; players can't tell clients from the crowd yet.
+  3. When T-333 passes: close Phase 3b (record the "Done when" results in LOG.md, move CURRENT to **Phase 3c, Chapter 3**, create its tasks in TASK.md). Only when told to.
 
 ### Chapter 2 as it plays now
-1. **Chapter 1's end** (Vermillon scene) → 1.5 s → black fade with a **"Day Two"** card → the **market** (`levels/market.tscn`, SceneFlow area `&"market"`, chapter 2).
-2. **Arrival line** (`chapter2.json` "arrive"): Margot's note names the three clients and where they are. Quest: **"Find three more clients for the exhibition (n/3)"**.
-3. **Auntie Minou** (by the fish stall): a clear Biscuit, no market crowd. Take the **fish** from the stall crate, place it on the street near her (**FishSpot**), Biscuit walks over and eats 12 s, shoot 4-7 s. Rules: biscuit ≥ 0.8, market_crowd ≤ 0.3.
-4. **Mimi & Momo** (on the green past the market): they run circles. Take a **cupcake** from the pastry crate at the top of the market (it restocks), give it to them, both sit and eat 20 s, shoot 3-6 s. Rules: mimi ≥ 0.8, momo ≥ 0.8. If missed, they get up and take another cupcake.
-5. **Farm** (`levels/farm.tscn`, `&"farm"`, through the path from the green; exits both ways keep the quest list): **Farmer Bastien** wants a prize photo of **Duchess**. The pen gate **starts open** and Duchess wanders out and back. Take a **carrot** from the end of the carrot rows (field's south fence), close the gate (F) when she's inside. **The first close during his job triggers Vermillon's sabotage** (he opens it, she runs out; once per session). Close it again when she's back, place the carrot over the gate (**CarrotSpot**, stand close to the gate), she eats 12 s, shoot 3.5-6 s. Rule: duchess ≥ 0.8. With the gate open she ignores the carrot.
-6. When the third client is happy, wherever the player is: **end beat** (`chapter2.json` "end", Margot's news: the Mayor wants his portrait at tomorrow night's festival), Chapter 3 unlocks, save, quest "Day Two done! The exhibition is tomorrow." No Chapter 3 yet, so nothing follows.
+1. **Chapter 1's end** (Vermillon scene) → black fade with a **"Day Two"** card → the **market** (`levels/market.tscn`).
+2. **Arrival line**: Margot's note names the three clients and where they are. Quest: **"Find three more clients for the exhibition (n/3)"**.
+3. **Auntie Minou** (by the fish stall): take the **fish** from the stall crate, place it on the street near her, Biscuit walks over and eats 12 s, shoot 4-7 s. Rules: biscuit ≥ 0.8, market_crowd ≤ 0.3 (the crowd reaches ~0.17-0.25 in a 5 s shot).
+4. **Mimi & Momo** (on the green past the market): take a **cupcake** from the pastry crate at the top of the market (it restocks), give it to them (catch Mimi), both sit and eat 20 s, shoot 3-6 s.
+5. **Farm** (`levels/farm.tscn`, path from the green): **Farmer Bastien** wants a prize photo of **Duchess**. The pen gate starts open; Duchess wanders out and back. Take a **carrot** from the end of the carrot rows, close the gate (F) when she's inside. **The first close during his job triggers Vermillon's sabotage** (he opens it; once per play session). Close it again when she's back, place the carrot over the gate (stand right at the gate), she eats 12 s, shoot 3.5-6 s **from right at the fence**.
+6. When the third client is happy, wherever the player is: **end beat** (Margot: the Mayor wants his portrait at tomorrow night's festival), Chapter 3 unlocks, save, quest "Day Two done! The exhibition is tomorrow." No Chapter 3 yet, so nothing follows.
 
 ## 4. Architecture quick map
 
-- **Autoloads** (project.godot, in order): `GameState`, `DialogueManager`, `SaveSystem`, `SceneFlow`, `PauseMenu`, `QuestLog`, `TutorialCard`, `Chapter1Check` (test-only).
-- **SceneFlow** (`game/scene_flow.gd`): `AREAS` maps area id → {path, chapter} (cabin, square, market, farm). `go_to(area, card := "")` fades out, shows an optional card (e.g. "Day Two") on the black, changes scene, then places the player at `Spawns/From_<previous area>` if that marker exists. `GameState.current_area` still names the previous area during the new scene's `_ready`.
-- **ChapterDirector** (`game/chapter_director.gd`, one per area): `clients`, `quest_title`, `done_title`, `intro_key` (arrival dialogue, only when coming from another chapter's area), `end_key`, `next_area` / `next_card` (where to go after the end beat). Market and farm each have one with the same three clients, so progress counts across both.
-- **Clients:** `characters/client.gd` + `jobs/*.tres` (`ClientJob`: rules, `ExposureBand`, `dialogue_file`, `quest_text`, `client_subjects` (who counts as "the client" for the see-through FUNNY reaction), `wants_item`). Pairs/groups extend client.gd: `characters/newlyweds.gd`, `characters/twins.gd`.
-- **Staging pieces (Phase 3b):**
-  - `player/hands.gd`: one carried item; `hold(id, name, icon, node)`, `take(keep_node := false)` (gives the item away and frees its node, or hands the node over for placing).
-  - `game/pickup_item.tscn/.gd`: an item in the world, F picks it up (kept, not freed). `restock = true` leaves a copy behind (cupcake).
-  - `game/place_spot.tscn/.gd` (`PlaceSpot`, group "place_spots"): F with an accepted item (`accepts`) puts it there; signals `placed` / `removed`. Only clickable while it can take the item.
-  - `characters/walker.gd`: passersby; **lure**: set `lure_items` and the walker goes to a matching placed item, eats `eat_time` s (still), goes back to its path; `lure_cooldown` before it comes again; signals `eating_started` / `eating_finished`.
-  - `characters/duchess.gd` (extends walker): pen logic with `gate`, `gate_in`, `gate_out`, `roam` markers.
-  - `levels/pen_gate.gd` (extends box_colliders.gd): F opens/closes, signal `toggled`.
-  - `levels/gate_sabotage.gd`: the Vermillon beat.
-- **Dialogue data:** `data/dialogue/*.json` (`minou`, `bastien`, `twins`, `chapter2` added), speakers and portrait moods in `speakers.json`.
-- **QuestLog, TutorialCard, PauseMenu, DialogueManager, camera:** unchanged from Phase 3a (see the Phase 3a LOG entries); `DialogueManager.play()` pauses the tree.
+- **Autoloads** (project.godot, in order): `GameState`, `DialogueManager`, `SaveSystem`, `SceneFlow`, `PauseMenu`, `QuestLog`, `TutorialCard`, `Chapter1Check` (test-only; runs both the Chapter 1 and the Chapter 2 check).
+- **SceneFlow** (`game/scene_flow.gd`): `AREAS` maps area id → {path, chapter} (cabin, square, market, farm). `go_to(area, card := "")` fades, shows an optional card, changes scene, places the player at `Spawns/From_<previous area>` if that marker exists.
+- **ChapterDirector** (`game/chapter_director.gd`, one per area): clients, quest/done titles, `intro_key` (arrival line, only when coming from another chapter's area), `end_key`, `next_area` / `next_card`. Market and farm share the same three clients.
+- **Clients:** `characters/client.gd` + `jobs/*.tres` (`ClientJob`: rules, exposure band, dialogue file, quest text, `client_subjects`, `wants_item`). Groups extend client.gd: `characters/newlyweds.gd`, `characters/twins.gd`.
+- **Staging pieces:** `player/hands.gd` (one carried item), `game/pickup_item.tscn/.gd` (F picks up; `restock`), `game/place_spot.tscn/.gd` (F puts an accepted item down; its F target is a 0.6 m sphere 0.2 m up), `characters/walker.gd` (passersby + **lure**: walks to a placed bait and eats), `characters/duchess.gd` (pen logic), `levels/pen_gate.gd` (F opens/closes), `levels/gate_sabotage.gd` (the Vermillon beat).
+- **Colliders:** `levels/box_colliders.gd` gives every child of a node like "Hedge" or "Buildings" one box collider round its meshes. Floors are a `WorldBoundaryShape3D` under the scene's Ground node.
+- **Dialogue data:** `data/dialogue/*.json`, speakers and portrait moods in `speakers.json`. `DialogueManager.play()` pauses the tree.
+- **Assets** (`levels/assets`, reorganised 2026-12-02; only what the game uses, 271 files): `buildings/` (town_houses, small_houses, barn, silo_house, cottage, scarecrow, market_stand_1/2, kenney_retro_fantasy), `interior/` (furniture, furniture_extra, wall, normal_wall, wood_floor), `nature/` (trees_bushes_rocks, crops, bush_with_flowers, flower_bushes, pebble_round_2/4), `food/` (food_pack, pumpkin), `street/` (streetlight, path_straight), `textures/kenney_fantasy`. Everything else was deleted (still in git history up to commit a2d15e4). **A model you need that isn't there anymore** can be brought back from git; ask first, and add it to CREDITS.md.
 
 ## 5. Lessons learned (these will save you time)
 
-- **Check that an editor save really reached the file.** Once the farm "was saved" but the file on disk was unchanged (still the script-written version, no `unique_id` lines). Compare node counts / timestamps before building on it.
+- **Editor saves can carry accidental moves.** The market's Ground (floor collider) was once dragged 1.3 m down and two bushes moved across an exit, unnoticed. After someone saves a scene in the editor, scan it for odd transforms (long decimals, top-level nodes off y 0) and run the checks.
+- **Check that an editor save really reached the file** (compare node counts / timestamps).
 - **`Transform3D(...)` in .tscn** stores basis rows then origin. Quaternius buildings face +z; both Market Stand models open toward their local −x.
-- **Overrides on an instanced model's child were dropped by the web export.** Give our own node its own mesh/material (`material_override` on our own MeshInstance3D is fine; the scarecrow's .mtl has a black diffuse, so it has its own material).
+- **Overrides on an instanced model's child were dropped by the web export.** Give our own node its own mesh/material.
 - **MultiMesh built headless saves no instance data.** Generate it with a window.
-- **The look ray (F) hits collision bodies and areas.** A fence/gate is 1.0 m tall; to place something over it, the ray from Gaston's eye (1.6 m) must clear the top, and reach is 3 m. Measure with a ray in a test script instead of guessing.
-- **Random walkers make photo tests flaky.** Run a job test several times before trusting a pass; walkers along the street stay in view, so long exposures don't erase them as much as you'd expect (crowd limits of 0.25-0.3 work, 0.2 doesn't).
-- **White streaks seen from above in the editor are the placeholder figures** (Y-billboard sprites squash flat from high angles). At eye level they're fine.
-- **Shadows roughly double draw calls** (tried and dropped in T-335). The web build is sensitive to draw calls.
-- **The nature pack `levels/assets/TreesnNature/FBX-20261128T120447Z-1-001` renders pure white** (textures missing): don't use it. All the packs' flowers are the same teal; tall grass reads as sticks.
-- **Pausing:** DialogueManager pauses the tree, so tweens on paused nodes freeze; use `process_mode = ALWAYS` for scripted beats (see `gate_sabotage.gd`).
-- **Test scripts:** `extends SceneTree` scripts reach autoloads with `root.get_node("Name")`. Godot buffers `print` and loses it when `timeout` kills the process: write output to a file or use `--quit-after`, and give every loop a limit. Typed exports need typed values (`Array([...], TYPE_STRING_NAME, &"", null)`).
-- **`game/chapter1_check.gd` doesn't quit by itself** after `CH1 DONE`: run it under `timeout`, then make sure only the editor's Godot process is left.
-- **The app's browser pane throttles when hidden or covered**, so web FPS checks need it visible.
+- **The look ray (F) and the scoring ray hit collision bodies.** The pen fence/gate is 1.0 m tall; Gaston's eye is at 1.6 m, reach 3 m. Measure with a ray in a test script instead of guessing.
+- **Random walkers make photo tests flaky.** The Chapter 2 check counts "happy on the first try" separately to catch luck.
+- **Binary `.res` files store paths as length-prefixed strings with offsets after them**: don't patch them as bytes. To move one, load it in Godot and re-save it.
+- **Windows ignores case in folder names** (`Buildings` = `buildings`); git doesn't. Take care when renaming by case only.
+- **Shadows roughly double draw calls.** The web build is sensitive to draw calls (market street ~1,300, farm entry ~1,850, still 60 FPS).
+- **Pausing:** DialogueManager pauses the tree, so tweens on paused nodes freeze; use `process_mode = ALWAYS` for scripted beats.
+- **Test scripts:** `extends SceneTree` scripts reach autoloads with `root.get_node("Name")`. A `--import` run prints "Identifier not found: GameState" errors for scripts (autoloads aren't loaded there); that's harmless.
+- **The app's browser pane throttles when hidden, covered or in a background tab**: web checks then crawl or show 1 FPS. Keep the pane visible with the test tab in front.
 
-## 6. How we test and export (no committing, no killing Godot)
+## 6. How we test and export (on Rangga's PC; no committing, no killing Godot)
 
 - **Godot binary:** `C:\Users\RanggaArsandy\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`
-- **Throwaway SceneTree scripts:** `--path . -s <script.gd>`, windowed for photos/screenshots, `--headless` otherwise, under `timeout`. The last session's test scripts (t323-t330, in its scratchpad) are gone with it; recreate from the LOG descriptions. The windowed job tests drive the real camera: raise, `_open_shutter()`, wait `accumulator.open_time`, `_close_shutter()`, peek, hand over.
-- **Chapter 1 self-check:** `--path . --quit-after 300000 -- --check=chapter1` → `CH1 DONE: PASS` (~59 s). It now continues into the market and checks the Day Two card, arrival line and quest.
-- **Phase 2 self-check:** `--path . levels/bernard_square.tscn --quit-after 4000 -- --check=phase2` (clicks through the arrival line first). It leaves a save: delete it.
-- **Flood-fill walk check:** player capsule r 0.3, h 1.7 on a 0.5 m grid; free the Player first (it blocks the fill). Town ≈ 1,440 m², market ≈ 1,021 m², farm ≈ 1,695 m².
-- **Save:** desktop save in `%APPDATA%\Godot\app_userdata\holdstillaminute\save\`. No save was left at the end of the last session.
-- **Web export:** `--headless --path . --export-release "Web" build/web/index.html`. Then rebuild **both** zips with Python `zipfile`: `build/web.zip` (layout `web/...`) and `build.zip` (layout `build/...`, **excluding `build/web.zip`**). Last export: 2026-12-02 12:42, `index.pck` ≈ 104 MB. Local web server: `.claude/launch.json` "web-build" (port 8060); hard refresh (Ctrl+F5).
+- **Chapter 1 check:** `--path . -- --check=chapter1` → `CH1 DONE: PASS` (~58 s). Quits by itself now.
+- **Chapter 2 check:** `--path . -- --check=chapter2` → `CH2 DONE: PASS` (~99 s). Starts from the Day Two fade and plays the whole chapter (Minou, farm, Bastien with the sabotage, twins, end beat), checks Gaston stands on the floor, and prints FPS + draw calls at four views. Web: `index.html?check=chapter2`, read the browser console.
+- **Phase 2 check:** `--path . levels/bernard_square.tscn --quit-after 4000 -- --check=phase2` (3 deliberate UNHAPPY, then HAPPY). It leaves a save: delete it.
+- **Throwaway SceneTree scripts:** `--path . -s <script.gd>`, windowed for photos, `--headless` otherwise, under `timeout`. Keep them in the session scratchpad.
+- **Save:** `%APPDATA%\Godot\app_userdata\holdstillaminute\save\`. No save was left at the end of the last session.
+- **Web export:** `--headless --path . --export-release "Web" build/web/index.html`. Then rebuild **both** zips with Python `zipfile`: `build/web.zip` (layout `web/...`) and `build.zip` (layout `build/...`, **excluding `build/web.zip`**). Last export: 2026-12-02 18:46, `index.pck` 62 MB, zips 54 MB. Local web server: `.claude/launch.json` "web-build" (port 8060); hard refresh (Ctrl+F5).
 
 ## 7. Known open items and loose ends
 
-- **Browser FPS unmeasured** for the farm (~935-1,800 draw calls depending on view) and the market (~1,340 on the street with the backdrop; the town is ~755 and ran at 60 FPS). If slow: cut the market's back-row houses (node "Backdrop"), merge the farm's grass tufts / flowers / crop plants into MultiMeshes.
-- **Placeholders:** Minou, Bastien, Mimi & Momo, Vermillon and Margot use the white crowd figure; Duchess is a paler, larger Biscuit sprite. Clients are hard to tell from the crowd (the arrival line says where they are).
+- **Git:** at the end of the last session none of its work was committed (check `git status`). The asset trim shows as ~3,700 deleted `Buildings/…` etc. files plus new untracked folders; both halves must go in the same commit.
+- **Duchess photo distance** (see T-333 above). **Who moved the market's exit bushes** (Bush_48/49) is unknown; they were left where they are.
+- **Placeholders:** Minou, Bastien, Mimi & Momo, Vermillon and Margot use the white crowd figure; Duchess is a paler, larger Biscuit sprite.
 - **Vermillon's sabotage "done" flag isn't saved:** after Continue during Bastien's job it can play once more.
 - **Lured animals walk straight lines** and don't collide; the gate leaf can swing into the player.
 - **Chapter 2's end beat is dialogue only** (Margot isn't shown); there's no Chapter 3 yet.
-- **Not played by hand yet:** the whole of Chapter 2 has only been run by test scripts.
-- **CREDITS.md** is up to date for the Phase 3b assets (Barn, Silo House, Market Stands, Crops, Pumpkin, Bush with Flowers, Flower Bushes, Pebble Round, Rock Path Round Wide, Scarecrow (CC BY 3.0)). The downloaded zips sit next to their unzipped folders in `levels/assets/`.
-- **From Phase 3a, still open:** music not wired in (Phase 4), Musopen licences to check, title/menu/settings are Phase 4, `index.pck` trim is Phase 5.
+- **FPS was only measured in a small browser pane** on this PC; a full-screen browser or slower machine is untested.
+- **From Phase 3a, still open:** music not wired in (Phase 4), Musopen licences to check, title/menu/settings are Phase 4.
 
 ## 8. What to do first
 
-Read the files in section 1. Then give a short summary covering:
+Ask the person prompting for their name (for the LOG tag). Read the files in section 1. Then give a short, plain summary covering:
 - what you understand the current state to be
-- which Phase 3b tasks are still open, and what T-332 needs
+- which Phase 3b tasks are still open, and what happens next (T-333 playtest notes from Rangga)
 - anything in the docs that contradicts this prompt (the files win)
 
 Then **wait to be told which task to start.** Don't start any work until then.

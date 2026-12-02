@@ -316,8 +316,23 @@ func _run2() -> void:
 	_check("Chapter 2 complete", cd.is_completed() and GameState.unlocked_chapters.has(3) and SaveSystem.has_save()
 		and not get_tree().paused, "unlocked %s, saved=%s" % [GameState.unlocked_chapters, SaveSystem.has_save()])
 	_check("done title", QuestLog.title == cd.done_title, QuestLog.title)
-	await get_tree().create_timer(3.0).timeout
-	_check("stays in the market (no Chapter 3 yet)", get_tree().current_scene == scene and not SceneFlow.busy, "")
+
+	# --- Day Three: fade with the card, then the town as the festival area (Chapter 3)
+	var card_seen := ""
+	for i in FRAME_LIMIT:
+		if SceneFlow._card.text != "":
+			card_seen = SceneFlow._card.text
+			break
+		await get_tree().process_frame
+	_check("Day Three card", card_seen == "Day Three", "card '%s'" % card_seen)
+	if not await _arrive("res://levels/bernard_square.tscn"):
+		_finish()
+		return
+	await _wait_dialogue()
+	_check("Day Three arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
+	await _through()
+	_check("Day Three quest", QuestLog.title == "Find three last clients at the festival (0/3)" and GameState.current_chapter == 3
+		and GameState.current_area == &"festival", "'%s', chapter %d, area %s" % [QuestLog.title, GameState.current_chapter, GameState.current_area])
 	_finish()
 
 

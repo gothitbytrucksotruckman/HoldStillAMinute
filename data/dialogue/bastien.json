@@ -7,7 +7,7 @@
 		{ "speaker": "bastien", "text": "Busy? She's a goat. Goats don't stand still for anybody." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "thinking", "text": "First, the gate. With it open, Duchess will be off across the yard." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "First, the gate. With it open, Duchess will be off across the yard. I'll wait till she's back in the pen, then shut it." },
 		{ "speaker": "gaston", "mood": "thinking", "text": "Then something to keep her busy. There are carrots in the vegetable field past the pen... I could lay one just inside the fence." }
 	],
 	"happy": [

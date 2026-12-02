@@ -10,8 +10,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 | 1. Core camera | done (2026-11-28) |
 | 2. Client loop | done (2026-11-29) |
 | 3a. Opening + Chapter 1 | done (2026-12-02; art T-312/T-313 carried into 3b) |
-| 3b. Chapter 2 | **CURRENT** |
-| 3c. Chapter 3 | todo |
+| 3b. Chapter 2 | done (2026-12-02, RaymonT's call; art T-331 carried into 3c) |
+| 3c. Chapter 3 | **CURRENT** |
 | 4. Finale and wrap-up | todo |
 | 5. Release | todo |
 
@@ -61,16 +61,22 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Done when:**
   - [x] A new player finishes Chapter 1 without help. (T-320 passed, 2026-12-02)
 
-## Phase 3b — Chapter 2 (CURRENT)
+## Phase 3b — Chapter 2 (done)
+
+> Closed 2026-12-02 on RaymonT's call (see LOG): all three puzzles solvable (self-check, any client order); RaymonT's playtest found three bugs (T-339–T-341), fixed; no re-test by new players after the fixes. Chapter 2 now ends with Margot and a "Day Three" card into the town (T-342).
 
 - **Target days:** 5–6
 - **Goal:** staging puzzles work.
-- **Deliverables:** market and farm; staging items (fish, gate, bell/carrot, candy); Minou; Bastien; Mimi & Momo; sabotage beat.
+- **Deliverables:** market and farm; staging items (fish, gate, carrot, cupcake; decided 2026-12-02); Minou; Bastien; Mimi & Momo; sabotage beat.
 - **Done when:**
-  - [ ] All 3 staging puzzles are solvable.
-  - [ ] Testers understand them from dialogue hints.
+  - [x] All 3 staging puzzles are solvable.
+  - [x] Testers understand them from dialogue hints. (RaymonT's playtest; bugs fixed; not re-tested by new players)
 
-## Phase 3c — Chapter 3
+## Phase 3c — Chapter 3 (CURRENT)
+
+> Design change (2026-12-02, RaymonT): Day Three starts in the town. The festival is held there (SceneFlow area "festival" = levels/bernard_square.tscn as chapter 3), not in a new area.
+
+> Started early (2026-12-02, Asher's call): the band's wooden stage is built now as a stand-alone scene (levels/props/wooden_stage.tscn, T-338 in Phase 3b's TASK.md), not placed in any area yet (T-351 places it).
 
 - **Target days:** 6–7
 - **Goal:** crowds, blocking and double exposure; the review puzzle.

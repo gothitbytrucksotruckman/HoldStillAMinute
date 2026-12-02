@@ -1,0 +1,7 @@
+{
+	"arrive": [
+		{ "speaker": "gaston", "mood": "idle", "text": "Day three. The festival is tonight, and the exhibition is tomorrow." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "The Mayor wants his portrait with the whole town behind him. Everyone moving about, at night..." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Well, box. One more day. Let's find out who else wants a picture." }
+	]
+}

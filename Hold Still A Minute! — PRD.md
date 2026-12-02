@@ -106,7 +106,11 @@ Day Two starts with a fade to a "Day Two" card right after Chapter 1's end beat.
 
 Story beat: Sir Vermillon sabotages a job (for example, lets Duchess out). Word of the camera spreads anyway.
 
+Chapter 2 ends with Margot's news (wherever the last client was), then a fade to a "Day Three" card into the town. (Decided 2026-12-02.)
+
 ### Chapter 3: Festival Night (Day Three). Mechanic: crowds, blocking, double exposure
+
+The festival is held in the town (the Chapter 1 area, at festival time); Day Three starts there. (Decided 2026-12-02.)
 
 | Client | Request | Puzzle |
 | --- | --- | --- |
@@ -398,7 +402,7 @@ The game is built **phase by phase**. A phase is closed only when its done check
 | **1. Core camera** | 1–3 | First-person movement, raise camera, hold-to-expose, real-time accumulation, old-photo shader, exposure band, peek (E), scoring numbers, one test scene | Still prop comes out sharp, moving sprite comes out as a ghost, exposure meter reacts correctly, it runs smoothly in the web build |
 | **2. Client loop** | 3–4 | Dialogue system with portraits, client job data, 3 plates, hand-over (F), reactions, album entry, auto-save | Bernard the Bronze is playable start to finish, including failing and retrying |
 | **3a. Opening + Chapter 1** | 4–5 | Cabin opening with Biscuit (cabin, clearing, forest path), town square, Babette, Jules & Amélie, Vermillon scene | A new player finishes Chapter 1 without help |
-| **3b. Chapter 2** | 5–6 | Market and farm, staging items (fish, gate, bell/carrot, candy), Minou, Bastien, Mimi & Momo, sabotage beat | All 3 staging puzzles solvable; testers understand them from dialogue hints |
+| **3b. Chapter 2** | 5–6 | Market and farm, staging items (fish, gate, carrot, cupcake), Minou, Bastien, Mimi & Momo, sabotage beat | All 3 staging puzzles solvable; testers understand them from dialogue hints |
 | **3c. Chapter 3** | 6–7 | Festival, Mayor, Ondine (double exposure), The Tambourines (briefing + live show with cymbal cue) | All 3 jobs solvable. **Feature freeze at end of day 7** |
 | **4. Finale and wrap-up** | 8–9 | Finale crowd shot, 3 endings, title screen intro, main menu, chapter select, settings, audio pass, tuning, bug fixing | Full playthrough with each ending reached at least once; no blocking bugs |
 | **5. Release** | 10 | Final web + Windows builds, itch.io page, screenshots/GIFs, credits | Submitted before the deadline, with time to spare |
