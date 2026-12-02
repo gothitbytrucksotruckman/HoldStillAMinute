@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/opening_wake.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Bed_Single.fbx" id="2_bed"]
-[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/NightStand_1.fbx" id="3_stand"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Normal Wall by Quaternius - Jrc0L53QYY/Normal.fbx" id="4_wall"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/Wood Floor by Quaternius - Jw4zM0TcVo/Wood.fbx" id="5_floor"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/furniture/Bed_Single.fbx" id="2_bed"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/furniture/NightStand_1.fbx" id="3_stand"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/normal_wall/Normal.fbx" id="4_wall"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/wood_floor/Wood.fbx" id="5_floor"]
 
 [sub_resource type="Environment" id="1_env"]
 background_mode = 1

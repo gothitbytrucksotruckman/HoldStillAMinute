@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://characters/crowd.png" id="1_crowd"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120828Z-1-001/FBX/House1.fbx" id="2_house"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/small_houses/House1.fbx" id="2_house"]
 
 [sub_resource type="CapsuleMesh" id="1_person"]
 radius = 0.3

@@ -1,8 +1,10 @@
 extends Node
-## Test-only (T-314): plays the game from the main scene through the opening and all of Chapter 1 with the
-## real systems, and prints "CH1 ..." lines. An autoload, because the run crosses three scenes.
-## Does nothing unless asked:
-##   desktop: godot --path . -- --check=chapter1
+## Test-only (T-314, T-332): plays the game with the real systems and prints "CH1 ..." / "CH2 ..." lines.
+## An autoload, because the run crosses scenes. Does nothing unless asked:
+##   chapter1: the opening and all of Chapter 1, on into the Day Two arrival
+##   chapter2: from the Day Two fade through Minou, Bastien (with the sabotage), the twins and the end beat,
+##             plus FPS samples on the market and the farm
+##   desktop: godot --path . -- --check=chapter1   (quits by itself when done)
 ##   web:     index.html?check=chapter1
 ## Deletes the save at the start and at the end.
 
@@ -12,22 +14,28 @@ var _t0 := 0
 var _player: Node3D
 var _cam: Node
 var _fails := 0
+var _tag := "CH1"
 
 
 func _ready() -> void:
-	if _mode() != "chapter1":
+	var mode := _mode()
+	if mode not in ["chapter1", "chapter2"]:
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS # keeps driving while dialogue pauses the tree
 	SaveSystem.delete_save()
 	GameState.reset()
 	_t0 = Time.get_ticks_msec()
-	_run()
+	if mode == "chapter2":
+		_tag = "CH2"
+		_run2()
+	else:
+		_run()
 
 
 func _mode() -> String:
 	if OS.has_feature("web"):
 		var q: String = str(JavaScriptBridge.eval("window.location.search", true))
-		return "chapter1" if q.contains("check=chapter1") else ""
+		return q.get_slice("check=", 1).get_slice("&", 0) if q.contains("check=") else ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--check="):
 			return a.trim_prefix("--check=")
@@ -172,10 +180,235 @@ func _run() -> void:
 	_finish()
 
 
+## T-332: Chapter 2, as a player plays it after Chapter 1's end beat.
+func _run2() -> void:
+	await _frames(2) # the main scene (the opening) is up; leave it the way Chapter 1's end beat does
+	GameState.current_chapter = 1
+	GameState.unlock_chapter(1)
+	GameState.current_area = &"square" # coming from Chapter 1: the arrival line plays
+	SceneFlow.go_to(&"market", "Day Two")
+	if not await _arrive("res://levels/market.tscn"):
+		_finish()
+		return
+	var scene := get_tree().current_scene
+	_bind(scene)
+	var cd: Node = scene.get_node("ChapterDirector")
+	await _wait_dialogue()
+	_check("arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
+	await _through()
+	_check("quest (0/3)", QuestLog.title.begins_with("Find three more clients") and QuestLog.title.ends_with("(0/3)")
+		and GameState.current_chapter == 2, "'%s', chapter %d" % [QuestLog.title, GameState.current_chapter])
+	await _fps_at("market street", Vector3(0, 0, 27), Vector3(0, 1.6, 0))
+	await _fps_at("market green", Vector3(0, 0, -30), Vector3(0, 1.6, -45))
+
+	# --- Auntie Minou: fish from the stall, placed by her; Biscuit eats; 5 s (band 4-7)
+	var minou: Node3D = scene.get_node("Minou")
+	var biscuit: Node3D = scene.get_node("Biscuit")
+	var m_talk := minou.global_position + Vector3(-1.6, 0, 0)
+	await _client(minou, m_talk, minou.global_position + Vector3.UP * 0.85)
+	var fish: Node3D = scene.get_node("FishItem")
+	_check("fish taken", await _take(fish, [Vector3(1.5, 0, 3.6), Vector3(2.9, 0, 5.0)], &"fish"), "")
+	_check("fish placed", await _place(scene.get_node("FishSpot"), [Vector3(0.0, 0, 6.6), Vector3(1.6, 0, 5.0)]), "")
+	var v := {}
+	for t in 3:
+		if not await _until(func(): return biscuit.is_eating() and biscuit._lure_t > 6.5):
+			break
+		v = await _shoot_and_hand(minou, Vector3(1.6, 0, 11.5), biscuit.global_position + Vector3.UP * 0.25, m_talk, 5.0)
+		_try("Minou", t, minou, v)
+		if minou.satisfied:
+			break
+	_check("Minou HAPPY", minou.satisfied, _verdict(v))
+
+	# --- To the farm
+	if not await _walk_into(scene.get_node("FarmExit"), Vector3(0, 0, -59.5), "res://levels/farm.tscn"):
+		_finish()
+		return
+	scene = get_tree().current_scene
+	_bind(scene)
+	await _frames(60)
+	_check("farm: no arrival line, quest kept", not DialogueManager.is_playing and QuestLog.title.ends_with("(1/3)")
+		and QuestLog.lines.any(func(l): return l.done), "'%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return l.text)])
+	await _fps_at("farm entry", Vector3(0, 0, 32), Vector3(0, 1.6, 0))
+	await _fps_at("farm pen", Vector3(9, 0, 16), Vector3(9, 1, 4))
+
+	# --- Farmer Bastien: carrot, close the gate (Vermillon opens it), close again, carrot over the gate; 4.5 s
+	var bastien: Node3D = scene.get_node("Bastien")
+	var duchess: Node3D = scene.get_node("Duchess")
+	var gate: Node3D = scene.get_node("PenGate")
+	var sab: Node3D = scene.get_node("GateSabotage")
+	var b_talk := bastien.global_position + Vector3(0, 0, 1.8)
+	await _client(bastien, b_talk, bastien.global_position + Vector3.UP * 0.85)
+	var carrot: Node3D = scene.get_node("CarrotItem")
+	_check("carrot taken", await _take(carrot, [Vector3(18, 0, -4.4), Vector3(18, 0, -8.0), Vector3(16.3, 0, -6.2),
+		Vector3(19.7, 0, -6.2)], &"carrot"), "")
+	var back_in := func(): return duchess.pen == 0 and duchess.global_position.z < 8.0 # Pen.INSIDE, away from the gate
+	_check("Duchess back in (gate open)", await _until(back_in) and gate.open, "pen %d" % duchess.pen)
+	await _toggle_gate(gate)
+	_check("gate closed", not gate.open, "")
+	await _wait_dialogue()
+	_check("sabotage: Vermillon, game paused", sab.vermillon.visible and get_tree().paused and DialogueManager.is_playing, "")
+	await _through()
+	_check("sabotage: gate open, Duchess leaving", gate.open and duchess.pen != 0, "pen %d" % duchess.pen)
+	await _wait_dialogue()
+	await _through() # Gaston: she'll wander back
+	_check("sabotage over", not sab.vermillon.visible and not get_tree().paused, "")
+	_check("Duchess back in again", await _until(back_in), "pen %d" % duchess.pen)
+	await _toggle_gate(gate)
+	await _frames(90)
+	_check("second close: no sabotage", not gate.open and not DialogueManager.is_playing, "")
+	_check("carrot placed over the gate", await _place(scene.get_node("CarrotSpot"), [Vector3(9, 0, 9.7)]), "")
+	v = {}
+	for t in 3:
+		if not await _until(func(): return duchess.is_eating() and duchess._lure_t > 6.5):
+			break
+		# from right at the fence: from further back the 1 m gate hides her (scoring ray to her centre)
+		v = await _shoot_and_hand(bastien, Vector3(9, 0, 9.6), duchess.global_position + Vector3.UP * 0.4, b_talk, 4.5)
+		_try("Bastien", t, bastien, v)
+		if bastien.satisfied:
+			break
+	_check("Bastien HAPPY", bastien.satisfied, _verdict(v))
+
+	# --- Back to the market
+	if not await _walk_into(scene.get_node("MarketExit"), Vector3(0, 0, 33.5), "res://levels/market.tscn"):
+		_finish()
+		return
+	scene = get_tree().current_scene
+	_bind(scene)
+	cd = scene.get_node("ChapterDirector")
+	await _frames(60)
+	_check("market again: no arrival line, (2/3)", not DialogueManager.is_playing and QuestLog.title.ends_with("(2/3)"),
+		QuestLog.title)
+
+	# --- Mimi & Momo: talk (catch Mimi), cupcake, they sit; 4 s (band 3-6)
+	var twins: Node3D = scene.get_node("Twins")
+	var mimi: Node3D = twins.get_node("Mimi")
+	await _client(twins, _beside(twins, mimi), mimi.global_position + Vector3.UP * 0.6)
+	_check("twins job started", twins.started, "")
+	v = {}
+	for t in 3:
+		if not twins.given: # first time, or they got up again: fetch a cupcake and give it
+			var cupcake: Node3D = scene.get_node("CupcakeItem")
+			_check("cupcake taken", await _take(cupcake, [Vector3(-1.1, 0, -14.05), Vector3(-2.55, 0, -12.6)], &"cupcake"), "")
+			await _aim(_beside(twins, mimi), mimi.global_position + Vector3.UP * 0.6)
+			await _through(true)
+			_check("cupcake given", twins.given, "")
+		if not await _until(func(): return twins.is_settled() and twins._sit_left > 6.5):
+			break
+		var seat := mimi.global_position
+		v = await _shoot_and_hand(twins, twins.global_position + Vector3(0, 0, 4.5), twins.global_position + Vector3.UP * 0.55,
+			seat + Vector3(0, 0, 1.5), 4.0, seat + Vector3.UP * 0.6)
+		_try("Twins", t, twins, v)
+		if twins.satisfied:
+			break
+	_check("Twins HAPPY", twins.satisfied, _verdict(v))
+
+	# --- End beat (Margot's news), wherever the last client was
+	var n := 0
+	while not cd.is_completed() and n < FRAME_LIMIT:
+		if DialogueManager.is_playing:
+			_press()
+			await _frames(6)
+			n += 6
+		else:
+			await _frames(1)
+			n += 1
+	await _through()
+	_check("Chapter 2 complete", cd.is_completed() and GameState.unlocked_chapters.has(3) and SaveSystem.has_save()
+		and not get_tree().paused, "unlocked %s, saved=%s" % [GameState.unlocked_chapters, SaveSystem.has_save()])
+	_check("done title", QuestLog.title == cd.done_title, QuestLog.title)
+	await get_tree().create_timer(3.0).timeout
+	_check("stays in the market (no Chapter 3 yet)", get_tree().current_scene == scene and not SceneFlow.busy, "")
+	_finish()
+
+
+## The first try is its own check: a job that only passes on a retry is the kind of luck T-332 looks for.
+func _try(who: String, t: int, c: Node3D, v: Dictionary) -> void:
+	_say("%s try %d: %s" % [who, t + 1, _verdict(v)])
+	if t == 0:
+		_check("%s happy on the first try" % who, c.satisfied, "")
+
+
+func _until(cond: Callable, frames := FRAME_LIMIT) -> bool:
+	for i in frames:
+		if cond.call():
+			return true
+		await get_tree().process_frame
+	return false
+
+
+## Tries each standing spot until F picks the item up.
+func _take(item: Node3D, stands: Array, id: StringName) -> bool:
+	var hands: Node = _player.get_node("Hands")
+	for s in stands:
+		await _aim(s, item.global_position + Vector3.UP * 0.05)
+		_press()
+		await _frames(4)
+		if hands.has_item(id):
+			_say("took %s standing at %s" % [id, s])
+			return true
+	return false
+
+
+func _place(spot: Node3D, stands: Array) -> bool:
+	for s in stands:
+		await _aim(s, spot.global_position + Vector3.UP * 0.2) # the spot's F sphere centre (game/place_spot.tscn)
+		_press()
+		await _frames(4)
+		if spot.item != null:
+			_say("placed on %s standing at %s" % [spot.name, s])
+			return true
+	return false
+
+
+## Faces the gate's F target (its leaf, open or shut) from 1.8 m and presses F.
+func _toggle_gate(gate: Node3D) -> void:
+	var leaf: Vector3 = gate.global_transform.basis.x.normalized()
+	var mid: Vector3 = gate.global_position + leaf * gate.length / 2.0 + Vector3.UP * 0.5
+	var side := leaf.cross(Vector3.UP) * 1.8
+	await _aim(Vector3(mid.x + side.x, 0, mid.z + side.z), mid)
+	_press()
+	await _frames(45) # the swing
+
+
+## Just outside the twins' circle, next to Mimi.
+func _beside(twins: Node3D, mimi: Node3D) -> Vector3:
+	var out := (mimi.global_position - twins.global_position) * Vector3(1, 0, 1)
+	return mimi.global_position + out.normalized() * 1.6
+
+
+func _walk_into(exit: Node3D, from: Vector3, path: String) -> bool:
+	await _aim(from, Vector3(exit.global_position.x, 1.6, exit.global_position.z))
+	Input.action_press("move_forward")
+	var ok := await _arrive(path)
+	Input.action_release("move_forward")
+	if not ok: # already a FAIL; go through anyway so the rest of the chapter still gets checked
+		_say("stuck at %s, paused=%s, dialogue=%s; going on via SceneFlow" % [_player.global_position.snappedf(0.1),
+			get_tree().paused, DialogueManager.is_playing])
+		SceneFlow.go_to(exit.to_area)
+		ok = await _arrive(path)
+	return ok
+
+
+## Stands still at a view for 2 s and reports frames per second and draw calls.
+func _fps_at(label: String, pos: Vector3, at: Vector3) -> void:
+	await _aim(pos, at)
+	await _frames(30)
+	var f := Engine.get_process_frames()
+	var t := Time.get_ticks_msec()
+	await get_tree().create_timer(2.0).timeout
+	var fps := (Engine.get_process_frames() - f) * 1000.0 / (Time.get_ticks_msec() - t)
+	_say("fps %s: %.0f, draw calls %d" % [label, fps,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+	# 2 s of gravity have passed: a floor collider out of place shows up here (market Ground was at y -1.3)
+	_check("standing on the floor at %s" % label, absf(_player.global_position.y) < 0.1, "y %.2f" % _player.global_position.y)
+
+
 func _finish() -> void:
 	Input.action_release("move_forward")
 	SaveSystem.delete_save()
 	_say("DONE: %s, %.1f s" % ["PASS" if _fails == 0 else "%d FAIL" % _fails, (Time.get_ticks_msec() - _t0) / 1000.0])
+	if not OS.has_feature("web"):
+		get_tree().quit() # flushes the output; a timeout kill would lose it
 
 
 ## Waits for SceneFlow to finish loading this scene; FAIL after FRAME_LIMIT frames.
@@ -203,10 +436,10 @@ func _client(c: Node3D, stand: Vector3, look: Vector3) -> void:
 	_say("%s: started=%s band %.1f-%.1f s" % [c.name, c.started, _cam.band.min_time, _cam.band.max_time])
 
 
-func _shoot_and_hand(c: Node3D, spot: Vector3, look: Vector3, stand: Vector3, seconds: float) -> Dictionary:
+func _shoot_and_hand(c: Node3D, spot: Vector3, look: Vector3, stand: Vector3, seconds: float, hand_at := Vector3.INF) -> Dictionary:
 	await _aim(spot, look)
 	await _photo(seconds)
-	await _aim(stand, c.global_position + Vector3.UP * 0.85)
+	await _aim(stand, c.global_position + Vector3.UP * 0.85 if hand_at == Vector3.INF else hand_at)
 	var got: Array = []
 	var grab := func(verdict): got.append(verdict)
 	c.photo_judged.connect(grab)
@@ -316,4 +549,4 @@ func _check(what: String, ok: bool, detail := "") -> void:
 
 
 func _say(s: String) -> void:
-	print("CH1 ", s)
+	print(_tag, " ", s)

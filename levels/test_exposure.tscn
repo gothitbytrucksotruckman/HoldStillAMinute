@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" path="res://characters/crowd.png" id="1_crowd"]
 [ext_resource type="Script" path="res://characters/test_walker.gd" id="2_walker"]
-[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Table_RoundSmall.fbx" id="3_table"]
-[ext_resource type="PackedScene" path="res://levels/assets/InteriornFurniture/FBX-20261128T120634Z-1-001/FBX/Houseplant_1.fbx" id="4_plant"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/furniture/Table_RoundSmall.fbx" id="3_table"]
+[ext_resource type="PackedScene" path="res://levels/assets/interior/furniture/Houseplant_1.fbx" id="4_plant"]
 [ext_resource type="Script" path="res://levels/test_preview.gd" id="6_preview"]
 [ext_resource type="Script" path="res://levels/test_exposure.gd" id="8_test"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="9_player"]

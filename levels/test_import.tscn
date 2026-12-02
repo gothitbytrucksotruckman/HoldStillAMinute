@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120828Z-1-001/FBX/House1.fbx" id="1_house"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120828Z-1-001/FBX/Building4.fbx" id="2_b4"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120828Z-1-001/FBX/Building1_Small.fbx" id="3_b1s"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120858Z-1-001/FBX/1Story_Mat.fbx" id="4_s1"]
-[ext_resource type="PackedScene" path="res://levels/assets/Buildings/FBX-20261128T120858Z-1-001/FBX/2Story_Mat.fbx" id="5_s2"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/small_houses/House1.fbx" id="1_house"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/small_houses/Building4.fbx" id="2_b4"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/small_houses/Building1_Small.fbx" id="3_b1s"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/town_houses/1Story_Mat.fbx" id="4_s1"]
+[ext_resource type="PackedScene" path="res://levels/assets/buildings/town_houses/2Story_Mat.fbx" id="5_s2"]
 
 [sub_resource type="CapsuleMesh" id="1_person"]
 radius = 0.3

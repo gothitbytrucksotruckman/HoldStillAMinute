@@ -1,6 +1,6 @@
 [gd_resource type="MultiMesh" format=3]
 
-[ext_resource type="ArrayMesh" path="res://levels/assets/Buildings/Path Straight by Quaternius - ZuRHRsKWoz/path_straight_tile.res" id="1_24hes"]
+[ext_resource type="ArrayMesh" path="res://levels/assets/street/path_straight/path_straight_tile.res" id="1_24hes"]
 
 [resource]
 transform_format = 1

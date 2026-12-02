@@ -90,6 +90,8 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 ## Phase 5 — Release
 
+> Done early (2026-12-02, Rangga's call): unused 3D assets deleted from levels/assets and the rest sorted into readable folders; web index.pck 104 → 62 MB (see LOG). Any further size trim stays here.
+
 - **Target days:** 10
 - **Goal:** submitted.
 - **Deliverables:** final web + Windows builds; itch.io page; screenshots/GIFs; credits.

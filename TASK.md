@@ -15,12 +15,12 @@ Builds on Phase 3a (closed 2026-12-02, see LOG): scene flow, ChapterDirector + q
 
 ### Staging systems
 - [x] T-323 | Placing items: holding an item + F on a marked spot puts it there (extends player/hands.gd; T-308 only gives to clients) | RaymonT | done (game/place_spot.tscn: `accepts` item ids, signals placed/removed; market has FishItem on the stall crate + FishSpot by Minou's spot; the farm's carrot + spot come with T-327)
-- [ ] T-324 | Lure: a walker that goes to a placed item and stays still on it (eats) for a set time, then wanders again; used by Biscuit (fish) and Duchess (carrot) | RaymonT | done (characters/walker.gd: set `lure_items`; `eat_time`, `lure_range`, `lure_cooldown`; signals eating_started / eating_finished, `is_eating()`)
-- [ ] T-325 | Gate: F opens/closes the pen gate; Duchess wanders out through an open gate (photo fails: she's out of frame/blocked) | RaymonT | done (levels/pen_gate.gd on PenGate, signal toggled; characters/duchess.gd; Duchess uses a pale Biscuit sprite as placeholder until T-331)
+- [x] T-324 | Lure: a walker that goes to a placed item and stays still on it (eats) for a set time, then wanders again; used by Biscuit (fish) and Duchess (carrot) | RaymonT | done (characters/walker.gd: set `lure_items`; `eat_time`, `lure_range`, `lure_cooldown`; signals eating_started / eating_finished, `is_eating()`)
+- [x] T-325 | Gate: F opens/closes the pen gate; Duchess wanders out through an open gate (photo fails: she's out of frame/blocked) | RaymonT | done (levels/pen_gate.gd on PenGate, signal toggled; characters/duchess.gd; Duchess uses a pale Biscuit sprite as placeholder until T-331)
 
 ### Clients
-- [ ] T-326 | Auntie Minou job: Biscuit, nice and clear (fish from the stall, place it, shoot while she eats; market crowd erased) | RaymonT | done (jobs/minou.tres, data/dialogue/minou.json; Minou + Biscuit in levels/market.tscn; Minou uses the crowd placeholder sprite until T-331)
-- [ ] T-327 | Farmer Bastien job: Duchess for the prize photo (close the gate, place the carrot, shoot while she eats) | RaymonT | done (jobs/bastien.tres, data/dialogue/bastien.json; Bastien (crowd placeholder), CarrotItem by the field's south fence, CarrotSpot inside the pen gate in levels/farm.tscn)
+- [x] T-326 | Auntie Minou job: Biscuit, nice and clear (fish from the stall, place it, shoot while she eats; market crowd erased) | RaymonT | done (jobs/minou.tres, data/dialogue/minou.json; Minou + Biscuit in levels/market.tscn; Minou uses the crowd placeholder sprite until T-331)
+- [x] T-327 | Farmer Bastien job: Duchess for the prize photo (close the gate, place the carrot, shoot while she eats) | RaymonT | done (jobs/bastien.tres, data/dialogue/bastien.json; Bastien (crowd placeholder), CarrotItem by the field's south fence, CarrotSpot inside the pen gate in levels/farm.tscn)
 - [x] T-328 | Mimi & Momo job: the twins run around until given the cupcake ("treat"), then both sit still for a while; one family photo | RaymonT | done (characters/twins.tscn + twins.gd; jobs/twins.tres, data/dialogue/twins.json; CupcakeItem restocks on the pastry crate (-2.9, -14.4); twins use small crowd placeholders until T-331)
 
 ### Story
@@ -38,7 +38,7 @@ Builds on Phase 3a (closed 2026-12-02, see LOG): scene flow, ChapterDirector + q
 - [ ] T-331 | Chapter 2 art: Auntie Minou, Farmer Bastien, Duchess, Mimi & Momo (world sprites + portraits); Biscuit and Duchess still/eating poses | team | todo
 
 ### Close
-- [ ] T-332 | Self-check: Chapter 2 start to end on desktop and web (like game/chapter1_check.gd) | RaymonT | todo
+- [x] T-332 | Self-check: Chapter 2 start to end on desktop and web (like game/chapter1_check.gd) | Rangga | done (`--check=chapter2` / `?check=chapter2` in game/chapter1_check.gd; desktop 3/3 PASS, web PASS at 60 FPS on market and farm; fixed: the market's farm exit was blocked by two hedge bushes)
 - [ ] T-333 | Playtest: new players solve the 3 staging puzzles from dialogue hints alone; testers watch silently (the phase's Done-when check) | RaymonT | todo
 
 ## Blocked / questions
@@ -46,6 +46,6 @@ Builds on Phase 3a (closed 2026-12-02, see LOG): scene flow, ChapterDirector + q
 - **Decided 2026-12-02 (RaymonT):** Day Two starts with a fade to a "Day Two" card right after Chapter 1's end beat, straight into the market (no sleep scene). Market and farm are **two scenes** joined by exits (T-322, T-334); one ChapterDirector must count clients across both (Minou + twins in the market, Bastien on the farm). Staging: Duchess = carrot, twins = cupcake.
 - Props in the packs: Fish, Carrot, Cupcake (Quaternius food pack in levels/assets/Foods), fences and gates (Kenney Retro Fantasy kit). No market stall model: build stalls from crates/barrels/awnings already in the packs, or ask before downloading one.
 - Owners: RaymonT for code; art goes to the team.
-- Carried: web index.pck ~104 MB (trim in Phase 5); thin character lines fade at ~6 m.
+- Carried: web index.pck 62 MB after the asset trim of 2026-12-02 (was ~104 MB; further trim in Phase 5); thin character lines fade at ~6 m.
 - The farm costs ~935 draw calls on desktop (town ~755): check its browser FPS; if low, merge the grass, flowers and crop plants into MultiMeshes.
-- The nature pack in levels/assets/TreesnNature/FBX-20261128T120447Z-1-001 renders pure white (textures missing): don't use it.
+- The white-rendering nature pack (TreesnNature/FBX-20261128T120447Z-1-001) was deleted in the 2026-12-02 asset trim; levels/assets is now sorted into buildings/, interior/, nature/, food/, street/, textures/.
