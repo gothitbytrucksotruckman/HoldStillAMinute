@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/amelie.png" id="tex_amelie"]
 [ext_resource type="Script" path="res://characters/newlyweds.gd" id="1_script"]
 [ext_resource type="Script" path="res://scoring/photo_subject.gd" id="2_subject"]
 [ext_resource type="Script" path="res://game/interactable.gd" id="3_interact"]
@@ -48,11 +49,11 @@ position = Vector3(0.4, 0, 0)
 script = ExtResource("4_fidget")
 
 [node name="Sprite3D" type="Sprite3D" parent="Amelie"]
-position = Vector3(0, 0.8, 0)
-pixel_size = 0.00074
+position = Vector3(0, 0.862, 0)
+pixel_size = 0.000702
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_amelie")
 
 [node name="PhotoSubject" type="Node3D" parent="Amelie"]
 position = Vector3(0, 0.8, 0)

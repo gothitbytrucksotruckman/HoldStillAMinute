@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dpxl57sss1hqi"]
 
+[ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://cbyr8hmtf0dgi" path="res://levels/box_colliders.gd" id="2_colliders"]
 [ext_resource type="Texture2D" uid="uid://es6k7js8rwdu" path="res://levels/assets/textures/kenney_fantasy/floor_ground_grass.png" id="3_grass"]
@@ -1117,11 +1118,11 @@ shape = SubResource("door_trigger")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.6)
 
 [node name="Sprite3D" type="Sprite3D" parent="Margot" unique_id=554603839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-pixel_size = 0.00055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
+pixel_size = 0.00052
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("10_crowd")
+texture = ExtResource("tex_margot")
 
 [node name="OpeningDirector" type="Node" parent="." unique_id=367986849 node_paths=PackedStringArray("box", "box_interactable", "margot", "door_trigger")]
 script = ExtResource("7_opening")

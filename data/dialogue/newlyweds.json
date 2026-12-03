@@ -11,12 +11,12 @@
 		{ "speaker": "jules", "text": "She, um... she does love flowers. I saw one growing by the fence, near the garden wall." }
 	],
 	"given": [
-		{ "speaker": "amelie", "text": "For me? Oh... it's beautiful." },
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "For me? Oh... it's beautiful." },
 		{ "speaker": "jules", "text": "Look at that. Not a single wiggle." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Quick, before the hummingbird comes back. Hold still!" }
 	],
 	"happy": [
-		{ "speaker": "amelie", "text": "That's us! That's really us! Jules, we're FOREVER!" },
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "That's us! That's really us! Jules, we're FOREVER!" },
 		{ "speaker": "jules", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
 	],
 	"unhappy": [

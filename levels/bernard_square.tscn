@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b68hen5ue67v5"]
 
+[ext_resource type="Texture2D" path="res://characters/babette.png" id="tex_babette"]
+[ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://characters/client.tscn" id="2_client"]
 [ext_resource type="Resource" uid="uid://bnbydf4q4yk16" path="res://jobs/bernard.tres" id="3_job"]
@@ -945,7 +947,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 33.5)
 job = ExtResource("3_job")
 texture = ExtResource("4_bernard_tex")
 pixel_size = 0.000768
-sprite_center_y = 0.869
+sprite_center_y = 0.895
 
 [node name="Passersby" type="Node3D" parent="." unique_id=2102687281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 33.5)
@@ -1044,7 +1046,9 @@ id = &"shop_sign"
 [node name="Babette" parent="." unique_id=448503818 instance=ExtResource("2_client")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 3.6)
 job = ExtResource("14_babette_job")
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_babette")
+pixel_size = 0.000733
+sprite_center_y = 0.905
 
 [node name="Newlyweds" parent="." unique_id=1783414759 instance=ExtResource("15_newlyweds")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, -2)
@@ -1144,11 +1148,11 @@ texture = ExtResource("5_crowd")
 [node name="Margot" type="Node3D" parent="VermillonScene" unique_id=1685691178]
 
 [node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Margot" unique_id=458637510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-pixel_size = 0.00055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
+pixel_size = 0.00052
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_margot")
 
 [node name="ChapterDirector" type="Node" parent="." unique_id=762338632 node_paths=PackedStringArray("end_scene")]
 script = ExtResource("12_director")

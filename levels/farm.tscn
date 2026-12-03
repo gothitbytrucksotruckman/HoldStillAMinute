@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="Script" path="res://levels/box_colliders.gd" id="f_0"]
 [ext_resource type="Script" path="res://levels/area_exit.gd" id="f_1"]
 [ext_resource type="PackedScene" path="res://levels/assets/nature/trees_bushes_rocks/Bush_1.fbx" id="f_2"]
@@ -2234,8 +2235,8 @@ dialogue_file = "res://data/dialogue/chapter2.json"
 [node name="Margot" type="Node3D" parent="EndScene"]
 
 [node name="Sprite3D" type="Sprite3D" parent="EndScene/Margot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-pixel_size = 0.00055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
+pixel_size = 0.00052
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("g_6")
+texture = ExtResource("tex_margot")

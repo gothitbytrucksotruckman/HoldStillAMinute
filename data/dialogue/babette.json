@@ -1,6 +1,6 @@
 {
 	"intro": [
-		{ "speaker": "babette", "text": "Oh! Monsieur Gaston! Is that the famous picture box? Margot told everyone!" },
+		{ "speaker": "babette", "mood": "waving", "text": "Oh! Monsieur Gaston! Is that the famous picture box? Margot told everyone!" },
 		{ "speaker": "babette", "text": "Could you make a picture of my shop sign? Just the sign. And the shop. Lovely and empty." },
 		{ "speaker": "babette", "text": "A shop full of people looks so... cheap. Everyone knows the best bakeries are mysterious." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Your customers never stop coming and going, Babette." },
@@ -12,7 +12,7 @@
 	],
 	"happy": [
 		{ "speaker": "babette", "text": "Look at it! Not a soul in sight! It looks so exclusive!" },
-		{ "speaker": "babette", "text": "Take a croissant. Take two. Don't tell anyone where you got them." }
+		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a croissant. Take two. Don't tell anyone where you got them." }
 	],
 	"unhappy": [
 		{ "speaker": "babette", "text": "Hmm. Not quite. Try again, dear?" }
@@ -34,6 +34,6 @@
 	],
 	"retry": [
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates again. Back for fresh ones." },
-		{ "speaker": "babette", "text": "Take a pastry for the road!" }
+		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a pastry for the road!" }
 	]
 }

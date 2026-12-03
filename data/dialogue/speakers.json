@@ -16,11 +16,17 @@
 	},
 	"margot": {
 		"name": "Margot",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/margot/idle-hand-on-hip.png"
+		}
 	},
 	"babette": {
 		"name": "Babette",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/babette/idle.png",
+			"waving": "res://art/portraits/babette/waving.png",
+			"giving_croissant": "res://art/portraits/babette/giving-croissant.png"
+		}
 	},
 	"jules": {
 		"name": "Jules",
@@ -28,7 +34,10 @@
 	},
 	"amelie": {
 		"name": "Amélie",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/amelie/idle-shy.png",
+			"holding_flower": "res://art/portraits/amelie/holding-flower.png"
+		}
 	},
 	"minou": {
 		"name": "Auntie Minou",
