@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://dpxl57sss1hqi"]
 
+[ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
+[ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
+[ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
+[ext_resource type="AudioStream" path="res://audio/Crowd Audio take 4.mp3" id="la_crowd"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://cbyr8hmtf0dgi" path="res://levels/box_colliders.gd" id="2_colliders"]
@@ -1135,3 +1139,14 @@ door_trigger = NodePath("../DoorTrigger")
 
 [node name="Player" parent="." unique_id=1697492151 instance=ExtResource("1_player")]
 transform = Transform3D(-0.812952, 0, 0.5823307, 0, 1, 0, -0.5823307, 0, -0.812952, -1.1, 0, -2.5)
+
+[node name="LevelAudio" type="Node3D" parent="."]
+script = ExtResource("la_script")
+ambience = ExtResource("la_birds")
+surface = &"grass"
+
+[node name="CabinFloor" type="Node3D" parent="LevelAudio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+script = ExtResource("la_zone")
+size = Vector2(6.1, 9.0)
+surface = &"wood"

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://player/interactor.gd" id="3_interactor"]
 [ext_resource type="Script" path="res://player/interact_hint.gd" id="4_hint"]
 [ext_resource type="Script" path="res://player/hands.gd" id="6_hands"]
+[ext_resource type="Script" path="res://player/footsteps.gd" id="7_steps"]
 
 [sub_resource type="CapsuleShape3D" id="1_shape"]
 radius = 0.3
@@ -46,3 +47,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_hint")
 
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+volume_db = -16.0
+script = ExtResource("7_steps")

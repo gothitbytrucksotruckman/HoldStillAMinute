@@ -19,12 +19,17 @@ var _center: CenterContainer
 var _text: Label
 var _count: Label
 var _button: Button
+var _page_sound: AudioStreamPlayer
 
 
 func _ready() -> void:
 	layer = 25 # above the dialogue box (20) and the peek screen, under the pause card (30)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
+	_page_sound = AudioStreamPlayer.new()
+	_page_sound.stream = preload("res://audio/Page turning.mp3")
+	_page_sound.volume_db = -6.0
+	add_child(_page_sound)
 	hide()
 
 
@@ -47,6 +52,7 @@ func show_pages(pages: Array, over_ui := false) -> void:
 
 
 func _show_page() -> void:
+	_page_sound.play() # every page, the first one included
 	var page: Dictionary = _pages[_index]
 	_image.texture = page.get("image")
 	_image.visible = _image.texture != null

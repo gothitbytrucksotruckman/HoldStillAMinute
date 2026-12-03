@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
+[ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
+[ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
+[ext_resource type="AudioStream" path="res://audio/Crowd Audio take 4.mp3" id="la_crowd"]
 [ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="Script" path="res://levels/box_colliders.gd" id="f_0"]
@@ -2241,3 +2245,9 @@ pixel_size = 0.00052
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")
+
+[node name="LevelAudio" type="Node3D" parent="." node_paths=PackedStringArray("stepping_stones")]
+script = ExtResource("la_script")
+ambience = ExtResource("la_birds")
+surface = &"grass"
+stepping_stones = NodePath("../Path")

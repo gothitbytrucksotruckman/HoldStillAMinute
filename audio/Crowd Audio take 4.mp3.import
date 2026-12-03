@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Crowd Audio take 4.mp3-ee01a831ad9c30a9c2615b
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

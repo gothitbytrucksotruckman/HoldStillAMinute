@@ -8,6 +8,11 @@ const KEYS := [[1, 38], [39, 3], [42, 13], [55, 16], [71, 62], [133, 12], [145, 
 
 @export var fps := 24.0
 @export var next_area: StringName = &"cabin"
+@export var birds: AudioStream = preload("res://audio/Bird Ambient audio.mp3")
+@export var rustle: AudioStream = preload("res://audio/Clothes audio.mp3")
+@export var rustle_key := 5 # the drawing (index into KEYS) where Gaston starts getting up: frame 133
+@export var birds_db := -14.0
+@export var rustle_db := -6.0
 
 @onready var _gaston: AnimatedSprite2D = $Overlay/Gaston
 
@@ -21,9 +26,19 @@ func _ready() -> void:
 	_gaston.sprite_frames = sf
 	get_viewport().size_changed.connect(_fit)
 	_fit()
+	_play(birds, birds_db)
+	_gaston.frame_changed.connect(func(): if _gaston.frame == rustle_key: _play(rustle, rustle_db))
 	_gaston.play()
 	await _gaston.animation_finished
 	SceneFlow.go_to(next_area)
+
+
+func _play(stream: AudioStream, db: float) -> void:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = db
+	add_child(p)
+	p.play()
 
 
 ## Frames are drawn on a 1920x1080 canvas: fill the screen height, centred.

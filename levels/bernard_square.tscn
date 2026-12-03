@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://b68hen5ue67v5"]
 
+[ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
+[ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
+[ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
+[ext_resource type="AudioStream" path="res://audio/Crowd Audio take 4.mp3" id="la_crowd"]
 [ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/babette.png" id="tex_babette"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
@@ -1481,3 +1485,15 @@ texture = ExtResource("5_crowd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 script = ExtResource("7_subject")
 id = &"festival_crowd"
+
+[node name="LevelAudio" type="Node3D" parent="."]
+script = ExtResource("la_script")
+ambience = ExtResource("la_crowd")
+surface = &"stone"
+
+[node name="Park" type="Node3D" parent="LevelAudio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.875, 0, -2.25)
+script = ExtResource("la_zone")
+size = Vector2(28.75, 30)
+surface = &"grass"
+ambience = ExtResource("la_birds")

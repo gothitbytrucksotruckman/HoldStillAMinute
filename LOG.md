@@ -2,6 +2,29 @@
 
 Newest entry first.
 
+## 2026-12-04 — Footsteps quieter and further apart
+- Asked: [Asher] Lower the footsteps again and space them out (no automatic test).
+- Did: [Asher] player.tscn Footsteps volume_db -10 → -16 dB; player/footsteps.gd stride 1.0 → 1.4 m (at 2.5 m/s walk: about 1.8 steps a second instead of 2.5). Web release re-exported, both zips rebuilt.
+- Result: [Asher] Not tested here, on request.
+
+## 2026-12-04 — Fewer, quieter floor creaks
+- Asked: [Asher] Creaks too frequent; make them rarer and quieter (no automatic test).
+- Did: [Asher] player/footsteps.gd: creak_chance 0.3 → 0.1 (about one wood step in ten), creak_volume_db -16 → -22 dB. Web release re-exported, both zips rebuilt.
+- Result: [Asher] Not tested here, on request.
+
+## 2026-12-04 — Quieter default volumes
+- Asked: [Asher] Lower the sounds by default; Asher tests by ear (no automatic test).
+- Did: [Asher] Every new sound 6 dB quieter (about half as loud): ambience beds -8 → -14 dB (LevelAudio.volume_db), footsteps -4 → -10 dB (player.tscn Footsteps), floor creaks -10 → -16 dB, cutscene birds -8 → -14 dB, clothes rustle 0 → -6 dB (new export rustle_db), page turn 0 → -6 dB. Web release re-exported, both zips rebuilt.
+- Result: [Asher] Not tested here, on request.
+
+## 2026-12-04 — Team audio in: ambience, cutscene, page turn, footsteps
+- Asked: [Asher] Use the team's new sounds: birds in the opening cutscene, the cabin, the town's garden (Chapter 1), the market garden where Mimi & Momo play and the farm (Chapter 2); the clothes rustle on the cutscene frame where Gaston stirs on the bed; the crowd in the square and market (Chapters 1–2) and on Day Three; the page turn for tutorial cards; creaking wood, grass and stone as footsteps. Ignore GameplayProbsAudio and MenuAudioRealOne for now.
+- Did: [Asher] levels/level_audio.gd (class LevelAudio, group "level_audio"): one per level, a looping ambience bed (two players, 1.5 s crossfade, keeps playing through dialogue and cards) and the footstep surface; child SoundZones (levels/sound_zone.gd: a ground rectangle with its own surface and/or bed); children of `stepping_stones` count as stone within 0.8 m. Placed: cabin (birds, grass; CabinFloor zone = wood), town (crowd, stone; Park zone over the ParkGround = grass + birds; Day Three uses the same), market (crowd, stone; Garden zone over the GreenGround = grass + birds; Path stones = stone), farm (birds, grass; Path stones = stone). player/footsteps.gd (Footsteps node in player.tscn, -4 dB): a step every 1 m walked on the floor, a random take of "Walking on grass/stone 1–6" or "Walking wood 1–6" for the surface, never the same take twice, ±7% pitch; on wood a "Creaking wood 1–4" creak on ~30% of steps (-10 dB). levels/opening_wake.gd: birds from the start (-8 dB), the clothes rustle when drawing 133 (Gaston starts getting up) comes on. ui/tutorial_card.gd: page turn on every page shown. Bird and crowd imports set to loop. Scenes patched by script (backups in the session scratchpad): cabin 327 → 329, square 383 → 385, market 354 → 356, farm 697 → 698, player 9 → 10 nodes.
+- Decisions: [Asher] The "Walking wood" takes are the wood steps and the "Creaking wood" takes are occasional creaks over them (a creak on every step sounded like the shortcut it is). Sounds play on the Master bus: the settings' music/sfx volumes in GameState aren't wired to buses yet (Phase 4 settings menu).
+- Result: [Asher] Test (scratchpad audio_t.gd), all 20 PASS: cutscene birds, rustle at drawing 133; cabin birds, wood steps inside, grass outside; page turn on opening and on Next; town crowd, stone steps, grass + birds in the park; market crowd, stone, grass + birds in the garden, path stone = stone; farm birds, grass, path stone = stone; Day Three crowd. Chapter 1 check PASS (59.0 s), Chapter 2 check PASS (97.1 s), Phase 2 as before, T-358 band show PASS. Web release re-exported (01:27), both zips rebuilt (70.5 MB). Test saves deleted.
+- Open: [Asher] Volumes are first guesses (exported: LevelAudio volume_db, Footsteps volume_db / creak_volume_db, OpeningWake birds_db), tune by ear. The two unused music files are still exported (~10 MB of the pck); exclude them or use them later. Not heard in a browser yet (web audio starts after the first click).
+- Next: [Asher] T-359 (Chapter 3 dialogue and end beat).
+
 ## 2026-12-04 — Team art in: Jules, Sir Vermillon (T-313 done, T-312 in part)
 - Asked: [Asher] Put in Jules and Sir Vermillon, which completes Chapter 1's cast.
 - Did: [Asher] World sprites, each at its placeholder's height (1.70 m), feet on the ground: characters/jules.png (characters/newlyweds.tscn: pixel_size 0.00072, y 0.878), characters/sir-vermillon.png (town VermillonScene and farm GateSabotage: pixel_size 0.000729, y 0.907). levels/vermillon_scene.gd: during his Chapter 1 lines his world sprite switches to characters/sir-vermillon-grumpy.png whenever his portrait is a grumpy one, and back to the smug face after (export grumpy_texture). Portraits in speakers.json: jules idle / smiling; vermillon idle / palms_out (kept) / grumpy / grumpy_eyes_open. Moods: Vermillon's "A grey smudge..." and Chapter 2's "A true artist..." idle; "A toy for fools!... Ha ha." grumpy_eyes_open; "I show my paintings..." grumpy; Jules smiling on "Not a single wiggle", "Thank you, sir", "A very happy smudge" and "A beautiful ghost bride". New textures imported with mipmaps on. Scenes patched by script (backups in the session scratchpad; node counts unchanged: square 383, farm 697, newlyweds 11).
