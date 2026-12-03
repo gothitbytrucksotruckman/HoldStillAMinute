@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3s8ktio4di8a"
+path="res://.godot/imported/Clothes audio.mp3-a700e5101bed57a540d2399067e35d0f.mp3str"
+
+[deps]
+
+source_file="res://audio/Clothes audio.mp3"
+dest_files=["res://.godot/imported/Clothes audio.mp3-a700e5101bed57a540d2399067e35d0f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

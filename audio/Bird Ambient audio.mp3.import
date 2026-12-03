@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cn8lus40nj0s7"
+path="res://.godot/imported/Bird Ambient audio.mp3-38dcf9c8f950fe7fb0131adb80ca5e30.mp3str"
+
+[deps]
+
+source_file="res://audio/Bird Ambient audio.mp3"
+dest_files=["res://.godot/imported/Bird Ambient audio.mp3-38dcf9c8f950fe7fb0131adb80ca5e30.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

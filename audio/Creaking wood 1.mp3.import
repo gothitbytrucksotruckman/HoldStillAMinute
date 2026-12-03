@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cr76uhrethan2"
+path="res://.godot/imported/Creaking wood 1.mp3-9240015f86f5cd7d9953eeb75e0a990a.mp3str"
+
+[deps]
+
+source_file="res://audio/Creaking wood 1.mp3"
+dest_files=["res://.godot/imported/Creaking wood 1.mp3-9240015f86f5cd7d9953eeb75e0a990a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

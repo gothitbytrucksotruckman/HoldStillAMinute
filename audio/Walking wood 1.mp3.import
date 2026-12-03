@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bhm7555wfc40e"
+path="res://.godot/imported/Walking wood 1.mp3-561aaa96565bbc91a73bbfebb00e2527.mp3str"
+
+[deps]
+
+source_file="res://audio/Walking wood 1.mp3"
+dest_files=["res://.godot/imported/Walking wood 1.mp3-561aaa96565bbc91a73bbfebb00e2527.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8svapwj3bsn6"
+path="res://.godot/imported/Walking on grass 5.mp3-bbf2815bc6e71865240b1a56940c7f26.mp3str"
+
+[deps]
+
+source_file="res://audio/Walking on grass 5.mp3"
+dest_files=["res://.godot/imported/Walking on grass 5.mp3-bbf2815bc6e71865240b1a56940c7f26.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

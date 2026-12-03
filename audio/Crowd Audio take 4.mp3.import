@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dpqfok4viht2u"
+path="res://.godot/imported/Crowd Audio take 4.mp3-ee01a831ad9c30a9c2615bed708faedb.mp3str"
+
+[deps]
+
+source_file="res://audio/Crowd Audio take 4.mp3"
+dest_files=["res://.godot/imported/Crowd Audio take 4.mp3-ee01a831ad9c30a9c2615bed708faedb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

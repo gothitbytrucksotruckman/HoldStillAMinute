@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c04vpy5q8vdoi"
+path="res://.godot/imported/Walking stone 2.mp3-35d0bb720044c7a3dac2faef3192fa69.mp3str"
+
+[deps]
+
+source_file="res://audio/Walking stone 2.mp3"
+dest_files=["res://.godot/imported/Walking stone 2.mp3-35d0bb720044c7a3dac2faef3192fa69.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
