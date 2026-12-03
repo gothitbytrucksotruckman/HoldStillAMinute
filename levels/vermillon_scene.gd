@@ -6,6 +6,7 @@ extends Node3D
 
 @export_file("*.json") var dialogue_file := "res://data/dialogue/chapter1.json"
 @export var turn_time := 0.8
+@export var grumpy_texture: Texture2D = preload("res://characters/sir-vermillon-grumpy.png") # while his portrait is grumpy
 
 @onready var vermillon: Node3D = get_node_or_null("Vermillon")
 @onready var margot: Node3D = $Margot
@@ -28,13 +29,27 @@ func play() -> void:
 		vermillon.global_position = _free_spot(player, [-55, -30, -85, -120, 30, 85, 150, 180], [4.0, 3.0, 2.0])
 		vermillon.show()
 		await _look_at(player, vermillon.global_position + Vector3.UP * 1.1)
-		await DialogueManager.play(DialogueData.lines(dialogue_file, "vermillon"))
+		await _play_with_face(DialogueData.lines(dialogue_file, "vermillon"))
 		vermillon.hide() # he sweeps off
 	margot.show()
 	await _look_at(player, margot.global_position + Vector3.UP * 0.9)
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "end"))
 	margot.hide()
 	get_tree().paused = false
+
+
+## Vermillon's lines; his world sprite wears the grumpy face whenever his portrait does.
+func _play_with_face(lines: Array) -> void:
+	var sprite: Sprite3D = vermillon.get_node("Sprite3D")
+	var smug := sprite.texture
+	var face := func(i: int) -> void:
+		var portrait: Texture2D = lines[i].get("portrait")
+		if lines[i].get("name") == "Sir Vermillon":
+			sprite.texture = grumpy_texture if portrait and portrait.resource_path.contains("grumpy") else smug
+	DialogueManager.line_started.connect(face)
+	await DialogueManager.play(lines)
+	DialogueManager.line_started.disconnect(face)
+	sprite.texture = smug
 
 
 ## A point on the ground `dist` metres away, `angle` radians off the player's facing (positive = left).

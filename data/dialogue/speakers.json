@@ -11,7 +11,10 @@
 	"vermillon": {
 		"name": "Sir Vermillon",
 		"portraits": {
-			"palms_out": "res://art/portraits/sir-vermillon/palms-out.png"
+			"idle": "res://art/portraits/sir-vermillon/idle.png",
+			"palms_out": "res://art/portraits/sir-vermillon/palms-out.png",
+			"grumpy": "res://art/portraits/sir-vermillon/idle-grumpy.png",
+			"grumpy_eyes_open": "res://art/portraits/sir-vermillon/idle-grumpy-eyes-open.png"
 		}
 	},
 	"margot": {
@@ -30,7 +33,10 @@
 	},
 	"jules": {
 		"name": "Jules",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/jules/idle.png",
+			"smiling": "res://art/portraits/jules/smiling.png"
+		}
 	},
 	"amelie": {
 		"name": "Amélie",

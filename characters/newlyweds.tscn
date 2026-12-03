@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/jules.png" id="tex_jules"]
 [ext_resource type="Texture2D" path="res://characters/amelie.png" id="tex_amelie"]
 [ext_resource type="Script" path="res://characters/newlyweds.gd" id="1_script"]
 [ext_resource type="Script" path="res://scoring/photo_subject.gd" id="2_subject"]
@@ -33,11 +34,11 @@ shape = SubResource("1_talk")
 position = Vector3(-0.4, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="Jules"]
-position = Vector3(0, 0.849, 0)
-pixel_size = 0.000789
+position = Vector3(0, 0.878, 0)
+pixel_size = 0.00072
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_jules")
 
 [node name="PhotoSubject" type="Node3D" parent="Jules"]
 position = Vector3(0, 0.85, 0)

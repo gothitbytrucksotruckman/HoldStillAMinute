@@ -12,19 +12,19 @@
 	],
 	"given": [
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "For me? Oh... it's beautiful." },
-		{ "speaker": "jules", "text": "Look at that. Not a single wiggle." },
+		{ "speaker": "jules", "mood": "smiling", "text": "Look at that. Not a single wiggle." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Quick, before the hummingbird comes back. Hold still!" }
 	],
 	"happy": [
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "That's us! That's really us! Jules, we're FOREVER!" },
-		{ "speaker": "jules", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
+		{ "speaker": "jules", "mood": "smiling", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
 	],
 	"unhappy": [
 		{ "speaker": "jules", "text": "It's... almost us. Sorry. Could we try again?" }
 	],
 	"unhappy_amelie_missing": [
 		{ "speaker": "amelie", "text": "Where am I?! I'm just a smudge next to Jules!" },
-		{ "speaker": "jules", "text": "A very happy smudge, darling." },
+		{ "speaker": "jules", "mood": "smiling", "text": "A very happy smudge, darling." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She has to stop wiggling first. Something to hold her attention, maybe." }
 	],
 	"unhappy_jules_missing": [
@@ -40,7 +40,7 @@
 	],
 	"funny": [
 		{ "speaker": "amelie", "text": "Why am I see-through?! Am I a ghost bride?!" },
-		{ "speaker": "jules", "text": "A beautiful ghost bride." },
+		{ "speaker": "jules", "mood": "smiling", "text": "A beautiful ghost bride." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Half wiggle, half still. Almost there." }
 	],
 	"retry": [

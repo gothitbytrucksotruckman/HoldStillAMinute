@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b68hen5ue67v5"]
 
+[ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/babette.png" id="tex_babette"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
@@ -1139,11 +1140,11 @@ script = ExtResource("19_vscene")
 [node name="Vermillon" type="Node3D" parent="VermillonScene" unique_id=1561794206]
 
 [node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Vermillon" unique_id=719991262]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907, 0)
+pixel_size = 0.000729
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_vermillon")
 
 [node name="Margot" type="Node3D" parent="VermillonScene" unique_id=1685691178]
 

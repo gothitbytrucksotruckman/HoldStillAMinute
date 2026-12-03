@@ -4,10 +4,10 @@
 	],
 	"vermillon": [
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston and his little wooden box. Everyone, come and look!" },
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Your kings had to sit for six weeks. Mine sat for five seconds." },
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "A toy for fools! No machine will ever replace the artist's hand. Never. Ha. Ha ha." },
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "I show my paintings that same night, right across the street from your little 'exhibition'. We shall see where the town goes." },
+		{ "speaker": "vermillon", "mood": "grumpy_eyes_open", "text": "A toy for fools! No machine will ever replace the artist's hand. Never. Ha. Ha ha." },
+		{ "speaker": "vermillon", "mood": "grumpy", "text": "I show my paintings that same night, right across the street from your little 'exhibition'. We shall see where the town goes." },
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "Ta-ta, box man!" }
 	],
 	"end": [

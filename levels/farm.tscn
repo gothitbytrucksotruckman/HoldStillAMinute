@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
 [ext_resource type="Script" path="res://levels/box_colliders.gd" id="f_0"]
 [ext_resource type="Script" path="res://levels/area_exit.gd" id="f_1"]
@@ -743,11 +744,11 @@ client = NodePath("../Bastien")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10.2)
 
 [node name="Sprite3D" type="Sprite3D" parent="GateSabotage/Vermillon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907, 0)
+pixel_size = 0.000729
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("g_6")
+texture = ExtResource("tex_vermillon")
 
 [node name="GateIn" type="Marker3D" parent="Spots"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7.8)
