@@ -14,10 +14,10 @@
 		{ "speaker": "minou", "text": "Biscuit, darling, you're going to be in an EXHIBITION." }
 	],
 	"unhappy": [
-		{ "speaker": "minou", "text": "Hmm. That isn't Biscuit's best side. She has only best sides. Try again." }
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Hmm. That isn't Biscuit's best side. She has only best sides. Try again." }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "minou", "text": "Why is it night? Biscuit doesn't go out at night. Well. She does. But not in pictures." },
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Why is it night? Biscuit doesn't go out at night. Well. She does. But not in pictures." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
 	],
 	"unhappy_washed_out": [
@@ -25,7 +25,7 @@
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Not quite so long." }
 	],
 	"unhappy_market_crowd_visible": [
-		{ "speaker": "minou", "text": "Who is that person? Why are they standing in Biscuit's picture?" },
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Who is that person? Why are they standing in Biscuit's picture?" },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still in the crowd. A little longer and they'd have faded." }
 	],
 	"unhappy_biscuit_missing": [

@@ -100,7 +100,7 @@
 		{ "speaker": "momo", "text": "Tambourine! Tambourine! Can't catch us!" }
 	],
 	"twins_cupcake": [
-		{ "speaker": "mimi", "text": "CUPCAKE!" },
-		{ "speaker": "momo", "text": "Sit down, sit down, sit down!" }
+		{ "speaker": "mimi", "mood": "looking_at_cupcake", "text": "CUPCAKE!" },
+		{ "speaker": "momo", "mood": "holding_cupcake", "text": "Sit down, sit down, sit down!" }
 	]
 }

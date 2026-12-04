@@ -2,6 +2,18 @@
 
 Newest entry first.
 
+## 2026-12-04 — Twins swap seats
+- Asked: [Asher] When Mimi & Momo sit with the cupcake: Momo on the left, Mimi on the right.
+- Did: [Asher] characters/twins.gd: seats swapped (Mimi +0.35, Momo -0.35 on local X), as seen walking in from the market path. The Day Three band twins are unchanged.
+- Result: [Asher] Screenshot: Momo left, Mimi right, both with their cupcake poses. Chapter 2 check PASS. Web release re-exported, both zips rebuilt. Test saves deleted.
+
+## 2026-12-04 — Team art in: Minou, Bastien, Mimi & Momo, Jules's hand-out portrait (T-331 in part)
+- Asked: [Asher] Put in the Chapter 2 sprites and Jules's new art (a portrait: art/portraits/jules/hand-out.png; his world sprite is unchanged).
+- Did: [Asher] World sprites at their placeholders' heights, feet on the ground: characters/minou.png (market, 1.70 m: pixel_size 0.000721, y 0.879), characters/bastien.png (farm, 1.70 m to the hat: 0.000709, y 0.887). Mimi & Momo, 1.10 m standing (scale from the cupcake pose, one pixel_size per twin: Mimi 0.000517, y 0.608; Momo 0.000498, y 0.592): characters/twins.tscn runs with mimi-running / momo-running and characters/twins.gd shows mimi-looking-at-cupcake / momo-holding-cupcake while they sit; the Day Three band twins (Festival/Band/Mimi, Momo) get the same art via a new band_member.gd export sitting_texture, and lose their placeholder tint. Portraits in speakers.json: minou idle / head_scratch, bastien idle, mimi idle / looking_at_cupcake, momo idle (idle-arm-crossed) / holding_cupcake, jules + hand_out. Moods: Minou head_scratch on "That isn't Biscuit's best side", "Why is it night?", "Who is that person?"; Mimi looking_at_cupcake on "CUPCAKE!" and Momo holding_cupcake on "Sit, sit, sit" (market) and "Sit down, sit down" (band); Jules hand_out on "Um... excuse me, sir?" and his flower hint. New textures imported with mipmaps on. Scenes patched by script (backups in the session scratchpad; node counts unchanged: market 356, farm 698, square 385, twins 11).
+- Result: [Asher] Test (scratchpad sprites3.gd): all eight portraits by mood, Minou, Bastien, twins running, then sitting with the cupcake poses (market and band) PASS; its "band twins modulate is white" check was wrong (the festival's evening tint applies to every sprite; the placeholder tint is gone). Screenshots checked. Chapter 1 check PASS (61.8 s), Chapter 2 check PASS (99.6 s), Phase 2 as before, T-358 band show PASS. T-357's test fails one stale check ("meet the band (4/4)"; since T-358 that line becomes the band's photo request), its other checks pass. Web release re-exported, both zips rebuilt (80.4 MB). Test saves deleted.
+- Open: [Asher] Duchess, Biscuit and their eating poses still to come (T-331, T-312). Running twins' feet sit ~1 cm off the ground (one height per twin for both poses). The web build keeps growing with full-size art (80 MB zip). If the scenes are open in the editor: Reload from disk.
+- Next: [Asher] T-359 (Chapter 3 dialogue and end beat).
+
 ## 2026-12-04 — Footsteps quieter and further apart
 - Asked: [Asher] Lower the footsteps again and space them out (no automatic test).
 - Did: [Asher] player.tscn Footsteps volume_db -10 → -16 dB; player/footsteps.gd stride 1.0 → 1.4 m (at 2.5 m/s walk: about 1.8 steps a second instead of 2.5). Web release re-exported, both zips rebuilt.

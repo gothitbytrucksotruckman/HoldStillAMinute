@@ -29,7 +29,7 @@ Builds on Phase 3b (closed 2026-12-02, RaymonT's call; its task list is in LOG.m
   - Brief (Asher, 2026-12-03): upbeat French guinguette / swing-folk (guitar, drums, tambourine; no vocals in the loop), 120 BPM 4/4, seamless ~60 s (32 bars) OGG loop; a separate crash cymbal; a separate ~4 s held "laaa". The code cues them every 8 bars (cymbal at 11.5 s, note 12–16 s of each 16 s cycle), so any 120 BPM loop fits. CC0/CC-BY, credited in CREDITS.md, no AI audio. Drop them into Festival/Band's band_loop, cymbal, long_note.
 - [ ] T-312 | (carried from 3a) Biscuit (walk + sitting), Margot (portrait), Vermillon (world sprite) | team | in progress: Margot (2026-12-03) and Vermillon (2026-12-04, + grumpy face) in; Biscuit to go
 - [x] T-313 | (carried from 3a) Babette, Jules & Amélie (world sprites + portraits), the calming item | team | done 2026-12-04 (the calming item stays the flower model already in the square)
-- [ ] T-331 | (carried from 3b) Auntie Minou, Farmer Bastien, Duchess, Mimi & Momo (world sprites + portraits); Biscuit and Duchess eating poses | team | todo
+- [ ] T-331 | (carried from 3b) Auntie Minou, Farmer Bastien, Duchess, Mimi & Momo (world sprites + portraits); Biscuit and Duchess eating poses | team | in progress: Minou, Bastien, Mimi & Momo (running + cupcake poses) in (2026-12-04); Duchess, Biscuit and Duchess eating poses to go
 
 ### Close
 - [ ] T-362 | Self-check: Chapter 3 start to end on desktop and web (extend game/chapter1_check.gd) | Asher | todo

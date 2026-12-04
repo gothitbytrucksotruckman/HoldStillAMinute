@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/bastien.png" id="tex_bastien"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
 [ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
@@ -724,7 +725,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, 7.5)
 [node name="Bastien" parent="." instance=ExtResource("g_4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10.8)
 job = ExtResource("g_5")
-texture = ExtResource("g_6")
+texture = ExtResource("tex_bastien")
+pixel_size = 0.000709
+sprite_center_y = 0.887
 
 [node name="CarrotItem" parent="." instance=ExtResource("g_7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.02, -6.2)

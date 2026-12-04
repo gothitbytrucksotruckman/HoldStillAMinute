@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://b68hen5ue67v5"]
 
+[ext_resource type="Texture2D" path="res://characters/mimi-running.png" id="tex_mimi_run"]
+[ext_resource type="Texture2D" path="res://characters/mimi-looking-at-cupcake.png" id="tex_mimi_cake"]
+[ext_resource type="Texture2D" path="res://characters/momo-running.png" id="tex_momo_run"]
+[ext_resource type="Texture2D" path="res://characters/momo-holding-cupcake.png" id="tex_momo_cake"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
 [ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
@@ -1303,20 +1307,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.4)
 role = 3
 key = "twins"
 subject_id = &"mimi"
-texture = ExtResource("5_crowd")
-pixel_size = 0.00051
-sprite_center_y = 0.55
-tint = Color(1, 0.9, 0.7, 1)
+texture = ExtResource("tex_mimi_run")
+sitting_texture = ExtResource("tex_mimi_cake")
+pixel_size = 0.000517
+sprite_center_y = 0.608
 
 [node name="Momo" parent="Festival/Band" instance=ExtResource("bd_member")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0.4)
 role = 3
 key = "twins"
 subject_id = &"momo"
-texture = ExtResource("5_crowd")
-pixel_size = 0.00051
-sprite_center_y = 0.55
-tint = Color(1, 0.9, 0.7, 1)
+texture = ExtResource("tex_momo_run")
+sitting_texture = ExtResource("tex_momo_cake")
+pixel_size = 0.000498
+sprite_center_y = 0.592
 
 [node name="TitoSnackSpot" parent="Festival/Band" instance=ExtResource("bd_spot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.2)

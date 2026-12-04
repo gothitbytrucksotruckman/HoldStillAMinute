@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dsw2kja68723u"]
 
+[ext_resource type="Texture2D" path="res://characters/minou.png" id="tex_minou"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
 [ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
@@ -755,7 +756,9 @@ accepts = Array[StringName]([&"fish"])
 [node name="Minou" parent="." unique_id=1783247310 instance=ExtResource("m_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 5)
 job = ExtResource("m_43")
-texture = ExtResource("m_3")
+texture = ExtResource("tex_minou")
+pixel_size = 0.000721
+sprite_center_y = 0.879
 
 [node name="Biscuit" type="Node3D" parent="." unique_id=1098095861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 8.5)

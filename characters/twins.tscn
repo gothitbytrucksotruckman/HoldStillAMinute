@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/mimi-running.png" id="tex_mimi"]
+[ext_resource type="Texture2D" path="res://characters/momo-running.png" id="tex_momo"]
 [ext_resource type="Script" path="res://characters/twins.gd" id="1_script"]
 [ext_resource type="Script" path="res://scoring/photo_subject.gd" id="2_subject"]
 [ext_resource type="Script" path="res://game/interactable.gd" id="3_interact"]
@@ -31,11 +33,11 @@ shape = SubResource("1_talk")
 position = Vector3(2.2, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="Mimi"]
-position = Vector3(0, 0.55, 0)
-pixel_size = 0.00051
+position = Vector3(0, 0.608, 0)
+pixel_size = 0.000517
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_mimi")
 
 [node name="PhotoSubject" type="Node3D" parent="Mimi"]
 position = Vector3(0, 0.55, 0)
@@ -46,11 +48,11 @@ id = &"mimi"
 position = Vector3(-2.2, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="Momo"]
-position = Vector3(0, 0.55, 0)
-pixel_size = 0.00051
+position = Vector3(0, 0.592, 0)
+pixel_size = 0.000498
 billboard = 2
 alpha_cut = 1
-texture = ExtResource("5_crowd")
+texture = ExtResource("tex_momo")
 
 [node name="PhotoSubject" type="Node3D" parent="Momo"]
 position = Vector3(0, 0.55, 0)

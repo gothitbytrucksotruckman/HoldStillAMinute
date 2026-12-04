@@ -1,6 +1,6 @@
 {
 	"intro": [
-		{ "speaker": "jules", "text": "Um... excuse me, sir? Sorry. Are you the man with the picture box?" },
+		{ "speaker": "jules", "mood": "hand_out", "text": "Um... excuse me, sir? Sorry. Are you the man with the picture box?" },
 		{ "speaker": "amelie", "text": "We were married this morning! We want a portrait, a real one, to hang over the fireplace!" },
 		{ "speaker": "jules", "text": "Amélie, darling... I think you have to stand still for it." },
 		{ "speaker": "amelie", "text": "I AM standing still! I'm just... very happy! Oh, look, a pigeon!" },
@@ -8,7 +8,7 @@
 	],
 	"hint": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the garden. Maybe there's something here that would make her stop and smile..." },
-		{ "speaker": "jules", "text": "She, um... she does love flowers. I saw one growing by the fence, near the garden wall." }
+		{ "speaker": "jules", "mood": "hand_out", "text": "She, um... she does love flowers. I saw one growing by the fence, near the garden wall." }
 	],
 	"given": [
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "For me? Oh... it's beautiful." },

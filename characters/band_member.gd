@@ -17,6 +17,7 @@ enum Role { LUCIEN, TITO, NOEL, TWIN }
 @export var pixel_size := 0.000789
 @export var sprite_center_y := 0.849
 @export var tint := Color.WHITE
+@export var sitting_texture: Texture2D # twins: shown while sitting with the cupcake
 
 var eating := false # Tito
 var seated := false # Noël
@@ -72,6 +73,7 @@ func _process(delta: float) -> void:
 			sprite.flip_h = seated
 		Role.TWIN:
 			subject.still = sitting and position.is_equal_approx(_band.twin_goal(self))
+			sprite.texture = sitting_texture if sitting and sitting_texture else texture
 			position = position.move_toward(_band.twin_goal(self), (2.5 if sitting else 3.0) * delta)
 
 

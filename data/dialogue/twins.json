@@ -12,8 +12,8 @@
 		{ "speaker": "gaston", "mood": "thinking", "text": "The pastry stall at the top of the market, by the green, had cupcakes. Children sit down to eat cake. Mostly." }
 	],
 	"given": [
-		{ "speaker": "mimi", "text": "CUPCAKE!" },
-		{ "speaker": "momo", "text": "Sit, sit, sit, we have to sit for cake!" },
+		{ "speaker": "mimi", "mood": "looking_at_cupcake", "text": "CUPCAKE!" },
+		{ "speaker": "momo", "mood": "holding_cupcake", "text": "Sit, sit, sit, we have to sit for cake!" },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Now. Quick, while they're eating." }
 	],
 	"happy": [
