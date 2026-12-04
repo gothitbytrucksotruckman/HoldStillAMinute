@@ -16,3 +16,23 @@ https://freesound.org/people/Cinetony/sounds/575380/
 ## Audio Theme
 https://musopen.org/music/44070-gnossiennes-no-1/ (Edward Rosser)
 https://musopen.org/music/8010-3-gymnopedies/ (Edward Rosser)
+
+## Footsteps Audio
+https://freesound.org/people/Rudmer_Rotteveel/sounds/502507/ (creaking Wood ahh)
+https://freesound.org/people/Fission9/sounds/521589/ (Wood)
+https://freesound.org/people/Fission9/sounds/521590/ (Stone)
+https://freesound.org/people/Fission9/sounds/521587/ (Grass)
+
+## Clothes and Page Audio
+https://freesound.org/people/Joao_Janz/sounds/493338/ (Clothes rustle)
+https://freesound.org/people/davidbain/sounds/136778/ (Page turning)
+
+## Ambient noises
+https://freesound.org/people/GammaGool/sounds/850507/ (Birds ambient)
+https://freesound.org/people/Breviceps/sounds/457043/ (Crowded room)
+https://freesound.org/people/BenDrain/sounds/488064/ (Farm)
+
+## Sounds that were edited to Ambient noises (Farm)
+https://freesound.org/people/Breviceps/sounds/456803/ (chicken)
+https://freesound.org/people/spurioustransients/sounds/513565/ (cow)
+https://freesound.org/people/satoristudios3/sounds/692900/ (sheep)
