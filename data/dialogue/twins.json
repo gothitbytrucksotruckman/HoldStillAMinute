@@ -21,6 +21,11 @@
 		{ "speaker": "momo", "text": "I look like a grown-up! A small grown-up!" },
 		{ "speaker": "mimi", "text": "Maman will cry. Maman cries at everything. Thank you, Monsieur Gaston!" }
 	],
+	"after": [
+		{ "speaker": "mimi", "text": "Monsieur Gaston! Maman cried! Like we said!" },
+		{ "speaker": "momo", "text": "Then she laughed. Then she cried again. Then she put it on the mantelpiece and told us not to touch it." },
+		{ "speaker": "mimi", "text": "We touched it a little. Thank you for the picture!" }
+	],
 	"unhappy": [
 		{ "speaker": "momo", "text": "Where are we? Is that us? I can't tell!" }
 	],

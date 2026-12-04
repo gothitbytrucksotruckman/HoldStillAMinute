@@ -31,6 +31,10 @@ Chapter1Check="*res://game/chapter1_check.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="uid://yb1ra5kadb8v"
+
 [input]
 
 move_forward={

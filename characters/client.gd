@@ -3,7 +3,7 @@ extends Node3D
 ## First F: intro dialogue, then the job starts (camera gets the job's exposure band).
 ## With a photo in the box: F hands it over → judged → happy / unhappy / funny dialogue; the photo is used up.
 ## No plate limit (T-317): an unhappy client just waits for a better photo; nothing restarts.
-## Otherwise F: hint dialogue (or the happy lines again once satisfied).
+## Otherwise F: hint dialogue (or the "after" thanks once satisfied, falling back to "happy").
 
 signal job_started(job: ClientJob)
 ## verdict = ClientJob.judge() result plus the photo: {reaction, reasons, photo, rating, open_time, scores}
@@ -65,7 +65,11 @@ func _on_interacted(by: Node) -> void:
 	elif _can_hand_over():
 		await hand_over()
 	else:
-		await DialogueManager.play(DialogueData.lines(job.dialogue_file, "happy" if satisfied else "hint"))
+		var key := "hint"
+		if satisfied:
+			# Talking again after the hand-over: thanks and praise, not the hand-over lines again.
+			key = "after" if DialogueData.has_key(job.dialogue_file, "after") else "happy"
+		await DialogueManager.play(DialogueData.lines(job.dialogue_file, key))
 
 
 ## Points the player's camera at this job: its exposure band.

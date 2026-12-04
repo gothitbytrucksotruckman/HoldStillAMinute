@@ -13,6 +13,11 @@
 		{ "speaker": "minou", "text": "Oh! OH! Look at her whiskers! Every single one!" },
 		{ "speaker": "minou", "text": "Biscuit, darling, you're going to be in an EXHIBITION." }
 	],
+	"after": [
+		{ "speaker": "minou", "text": "Gaston, darling! I've shown Biscuit's picture to the baker, the fishmonger and the priest." },
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Biscuit pretended not to care. But she's been sitting by it all morning. Admiring herself." },
+		{ "speaker": "minou", "text": "You've made a cat very vain, Gaston. Thank you!" }
+	],
 	"unhappy": [
 		{ "speaker": "minou", "mood": "head_scratch", "text": "Hmm. That isn't Biscuit's best side. She has only best sides. Try again." }
 	],

@@ -15,6 +15,11 @@
 		{ "speaker": "mayor", "text": "Splendid! Me, the stage, the lights. Not a single hat. This goes in the town hall." },
 		{ "speaker": "mayor", "text": "Bigger than the bronze fellow's, of course." }
 	],
+	"after": [
+		{ "speaker": "mayor", "text": "Ah! The box man! The town's finest artist, after me!" },
+		{ "speaker": "mayor", "text": "I have shown the portrait to the whole council. Twice. Some of them twice more." },
+		{ "speaker": "mayor", "text": "I'll put your name on a little plaque under it. Very small letters. My name, very big." }
+	],
 	"unhappy": [
 		{ "speaker": "mayor", "text": "No, no. This won't do. A mayor deserves better. Again!" }
 	],

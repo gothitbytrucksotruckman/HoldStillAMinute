@@ -19,6 +19,11 @@
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "That's us! That's really us! Jules, we're FOREVER!" },
 		{ "speaker": "jules", "mood": "smiling", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
 	],
+	"after": [
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "Monsieur! We keep looking at it. Jules has looked at it nine times." },
+		{ "speaker": "jules", "mood": "smiling", "text": "Ten. Sorry. It's just... we look so calm. We've never looked calm in our lives." },
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "When we're old and wrinkly, we'll still have this morning. Thank you." }
+	],
 	"unhappy": [
 		{ "speaker": "jules", "text": "It's... almost us. Sorry. Could we try again?" }
 	],

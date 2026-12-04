@@ -15,6 +15,11 @@
 		{ "speaker": "bastien", "text": "That's her. Every hair. Look at that beard." },
 		{ "speaker": "bastien", "text": "Don't tell Margot I said so, but that's a fine box." }
 	],
+	"after": [
+		{ "speaker": "bastien", "text": "Hm. Still here?" },
+		{ "speaker": "bastien", "text": "Duchess looked at the picture this morning. Then she ate the corner. Means she likes it." },
+		{ "speaker": "bastien", "text": "...Thank you. There. Said it once. Don't make me say it again." }
+	],
 	"unhappy": [
 		{ "speaker": "bastien", "text": "That's no prize photo. Again." }
 	],

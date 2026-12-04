@@ -15,6 +15,11 @@
 		{ "speaker": "bernard", "text": "Magnificent. Not a single pigeon. Just me, and my perfect stillness." },
 		{ "speaker": "bernard", "text": "Hang it somewhere tall. People should look UP at it." }
 	],
+	"after": [
+		{ "speaker": "bernard", "text": "..." },
+		{ "speaker": "bernard", "text": "I am still holding still. For the photograph. In spirit." },
+		{ "speaker": "bernard", "text": "When people see it they will say: there is a man who did not move. You gave me that, box man. A small bow. Very small. Art must not wobble." }
+	],
 	"unhappy": [
 		{ "speaker": "bernard", "text": "No, no, no. This is not art. Try again, box man." }
 	],

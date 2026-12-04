@@ -14,6 +14,11 @@
 		{ "speaker": "ondine", "text": "Two of me! Look at us! We're a duet!" },
 		{ "speaker": "ondine", "text": "I'll dance for your exhibition tomorrow. Both of me will." }
 	],
+	"after": [
+		{ "speaker": "ondine", "text": "La la la... the duet man!" },
+		{ "speaker": "ondine", "text": "I look at your picture and I see both of me, and I forget I ever twirled at all. Like magic." },
+		{ "speaker": "ondine", "text": "Next time I'll dance THREE times. No, don't make that face. Thank you, really!" }
+	],
 	"unhappy": [
 		{ "speaker": "ondine", "text": "Hmm, no. That's not the dance I danced. Again!" }
 	],

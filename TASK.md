@@ -47,7 +47,7 @@ Builds on Phase 3b (closed 2026-12-02, RaymonT's call; its task list is in LOG.m
 - [x] T-369 | Main menu: live 3D backdrop (the cabin's forest clearing, the box on a mossy log), crane-down camera on the first show after launch, camera drifts toward the cursor; menu on the right: Continue, New game, Chapters, Credits, Quit (not on web); the project's main scene | Asher | done (ui/main_menu.gd/.tscn; pause card's "Restart" became "Main menu")
 - [x] T-370 | Settings: master / music / SFX volume, mouse sensitivity, exposure mode (hold, or click to start and stop); from the main menu and the pause card; kept across new games | Asher | done (ui/settings_page.gd, default_bus_layout.tres, user://settings.json; Music = the menu track MenuAudioRealOne + ambience, Asher)
 - [x] T-371 | Album: best accepted photo per client, from the main menu | Asher | done (ui/album_page.gd: 8 clients in story order, empty frames for the rest, click a photo to see it full size; the cactus photo is never kept, so not listed)
-- [ ] T-372 | Title intro: the long exposure (PRD section 5) before the menu | Asher | todo
+- [x] T-372 | Title intro: the long exposure (PRD section 5) before the menu | Asher | done
 
 ## Blocked / questions
 

@@ -14,6 +14,11 @@
 		{ "speaker": "babette", "text": "Look at it! Not a soul in sight! It looks so exclusive!" },
 		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a croissant. Take two. Don't tell anyone where you got them." }
 	],
+	"after": [
+		{ "speaker": "babette", "mood": "waving", "text": "Monsieur Gaston! My photograph is in the window now. Nobody can see in past it. Perfect." },
+		{ "speaker": "babette", "text": "Three ladies asked who made it. I said a mysterious stranger. That's you. You're welcome." },
+		{ "speaker": "babette", "mood": "giving_croissant", "text": "Here, one for the road. Hide it in your coat." }
+	],
 	"unhappy": [
 		{ "speaker": "babette", "text": "Hmm. Not quite. Try again, dear?" }
 	],
