@@ -1,9 +1,5 @@
 [gd_scene format=3 uid="uid://b68hen5ue67v5"]
 
-[ext_resource type="Texture2D" path="res://characters/mimi-running.png" id="tex_mimi_run"]
-[ext_resource type="Texture2D" path="res://characters/mimi-looking-at-cupcake.png" id="tex_mimi_cake"]
-[ext_resource type="Texture2D" path="res://characters/momo-running.png" id="tex_momo_run"]
-[ext_resource type="Texture2D" path="res://characters/momo-holding-cupcake.png" id="tex_momo_cake"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
 [ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
@@ -85,12 +81,20 @@
 [ext_resource type="Resource" path="res://jobs/mayor.tres" id="my_job"]
 [ext_resource type="PackedScene" path="res://characters/ondine.tscn" id="on_scene"]
 [ext_resource type="Resource" path="res://jobs/ondine.tres" id="on_job"]
-[ext_resource type="Script" path="res://levels/band.gd" id="bd_script"]
-[ext_resource type="Resource" path="res://jobs/band.tres" id="bd_job"]
-[ext_resource type="PackedScene" path="res://characters/band_member.tscn" id="bd_member"]
-[ext_resource type="PackedScene" path="res://game/place_spot.tscn" id="bd_spot"]
-[ext_resource type="PackedScene" uid="uid://by22v36o8sq7l" path="res://levels/assets/interior/furniture_extra/Stool.fbx" id="bd_stool"]
 [ext_resource type="PackedScene" uid="uid://cihc5klunkam" path="res://levels/assets/food/food_pack/Cupcake.fbx" id="bd_cupcake"]
+[ext_resource type="Script" path="res://levels/finale.gd" id="fn_script"]
+[ext_resource type="PackedScene" path="res://characters/finale_guest.tscn" id="fn_guest"]
+[ext_resource type="PackedScene" uid="uid://ddr1v8grhx014" path="res://levels/assets/food/food_pack/Fish.fbx" id="fn_fish"]
+[ext_resource type="Texture2D" path="res://characters/jules.png" id="fn_jules"]
+[ext_resource type="Texture2D" path="res://characters/amelie.png" id="fn_amelie"]
+[ext_resource type="Texture2D" path="res://characters/amelie-holding-flower.png" id="fn_amelie_flower"]
+[ext_resource type="Texture2D" path="res://characters/minou.png" id="fn_minou"]
+[ext_resource type="Texture2D" path="res://characters/biscuit.png" id="fn_biscuit"]
+[ext_resource type="Texture2D" path="res://characters/bastien.png" id="fn_bastien"]
+[ext_resource type="Texture2D" path="res://characters/mimi-running.png" id="fn_mimi"]
+[ext_resource type="Texture2D" path="res://characters/mimi-looking-at-cupcake.png" id="fn_mimi_cake"]
+[ext_resource type="Texture2D" path="res://characters/momo-running.png" id="fn_momo"]
+[ext_resource type="Texture2D" path="res://characters/momo-holding-cupcake.png" id="fn_momo_cake"]
 
 [sub_resource type="StandardMaterial3D" id="sq_ground_mat"]
 albedo_color = Color(0.36, 0.34, 0.31, 1)
@@ -1177,11 +1181,13 @@ end_scene = NodePath("../VermillonScene")
 [node name="Chapter3Director" type="Node" parent="."]
 script = ExtResource("12_director")
 chapter = 3
-clients = Array[StringName]([&"mayor", &"ondine", &"band"])
+clients = Array[StringName]([&"mayor", &"ondine", &"town"])
 dialogue_file = "res://data/dialogue/chapter3.json"
 quest_title = "Find three last clients at the festival"
 intro_key = "arrive"
 only_via_scene_flow = true
+hidden_client = &"town"
+hidden_text = "The whole town: one photo of everyone in the festival square"
 
 [node name="Festival" type="Node3D" parent="." node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("fe_script")
@@ -1266,77 +1272,6 @@ modulate = Color(1, 0.72, 0.82, 1)
 [node name="Babette" type="Marker3D" parent="Festival/Spots"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 33.4)
 
-[node name="Band" type="Node3D" parent="Festival" node_paths=PackedStringArray("lucien", "tito_spot", "stool_spot", "job_client", "mayor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0, 40.2)
-script = ExtResource("bd_script")
-lucien = NodePath("Lucien")
-tito_spot = NodePath("TitoSnackSpot")
-stool_spot = NodePath("StoolSpot")
-job_client = NodePath("BandJob")
-mayor = NodePath("../Mayor")
-
-[node name="BandJob" parent="Festival/Band" instance=ExtResource("2_client")]
-job = ExtResource("bd_job")
-
-[node name="Lucien" parent="Festival/Band" instance=ExtResource("bd_member")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -0.2)
-role = 0
-key = "lucien"
-subject_id = &"lucien"
-texture = ExtResource("5_crowd")
-tint = Color(0.85, 0.8, 1, 1)
-
-[node name="Tito" parent="Festival/Band" instance=ExtResource("bd_member")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, 0.7)
-role = 1
-key = "tito"
-subject_id = &"tito"
-texture = ExtResource("5_crowd")
-tint = Color(1, 0.8, 0.65, 1)
-
-[node name="Noel" parent="Festival/Band" instance=ExtResource("bd_member")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0.2)
-role = 2
-key = "noel"
-subject_id = &"noel"
-texture = ExtResource("5_crowd")
-tint = Color(0.75, 0.9, 0.8, 1)
-
-[node name="Mimi" parent="Festival/Band" instance=ExtResource("bd_member")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.4)
-role = 3
-key = "twins"
-subject_id = &"mimi"
-texture = ExtResource("tex_mimi_run")
-sitting_texture = ExtResource("tex_mimi_cake")
-pixel_size = 0.000517
-sprite_center_y = 0.608
-
-[node name="Momo" parent="Festival/Band" instance=ExtResource("bd_member")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0.4)
-role = 3
-key = "twins"
-subject_id = &"momo"
-texture = ExtResource("tex_momo_run")
-sitting_texture = ExtResource("tex_momo_cake")
-pixel_size = 0.000498
-sprite_center_y = 0.592
-
-[node name="TitoSnackSpot" parent="Festival/Band" instance=ExtResource("bd_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.2)
-accepts = Array[StringName]([&"croissant"])
-
-[node name="StoolSpot" parent="Festival/Band" instance=ExtResource("bd_spot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -1.2)
-accepts = Array[StringName]([&"stool"])
-
-[node name="StoolItem" parent="Festival" instance=ExtResource("17_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 41.6)
-item_id = &"stool"
-display_name = "Stool"
-
-[node name="Stool" parent="Festival/StoolItem" instance=ExtResource("bd_stool")]
-
 [node name="CroissantItem" parent="Festival" instance=ExtResource("17_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0.75, 31.75)
 item_id = &"croissant"
@@ -1354,6 +1289,144 @@ restock = true
 
 [node name="Cupcake" parent="Festival/CupcakeItem" instance=ExtResource("bd_cupcake")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Finale" type="Node3D" parent="Festival" node_paths=PackedStringArray("vermillon_scene")]
+script = ExtResource("fn_script")
+vermillon_scene = NodePath("../../VermillonScene")
+replaces = Array[NodePath]([NodePath("../../Bernard"), NodePath("../../Babette"), NodePath("../../Newlyweds"), NodePath("../Mayor"), NodePath("../Ondine"), NodePath("../Crowd"), NodePath("../../Passersby"), NodePath("../../Customers")])
+
+[node name="Guests" type="Node3D" parent="Festival/Finale"]
+
+[node name="Bernard" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 34.0)
+subject_id = &"bernard"
+key = "bernard"
+texture = ExtResource("4_bernard_tex")
+pixel_size = 0.000768
+sprite_center_y = 0.895
+
+[node name="Mayor" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 35.0)
+subject_id = &"mayor"
+key = "mayor"
+texture = ExtResource("5_crowd")
+pixel_size = 0.000882
+sprite_center_y = 0.949
+tint = Color(1, 0.86, 0.55, 1)
+
+[node name="Babette" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 36.0)
+subject_id = &"babette"
+key = "babette"
+texture = ExtResource("tex_babette")
+pixel_size = 0.000733
+sprite_center_y = 0.905
+wants_item = &"croissant"
+
+[node name="Ondine" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 37.0)
+subject_id = &"ondine"
+key = "ondine"
+texture = ExtResource("5_crowd")
+tint = Color(1, 0.72, 0.82, 1)
+
+[node name="Minou" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 33.4)
+subject_id = &"minou"
+key = "minou"
+texture = ExtResource("fn_minou")
+pixel_size = 0.000721
+sprite_center_y = 0.879
+wants_item = &"fish"
+
+[node name="Biscuit" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 32.7)
+subject_id = &"biscuit"
+key = "biscuit"
+texture = ExtResource("fn_biscuit")
+pixel_size = 0.0003597
+sprite_center_y = 0.211
+calm_with = NodePath("../Minou")
+lap_offset = Vector3(0.25, 0.42, 0)
+
+[node name="Mimi" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 34.3)
+subject_id = &"mimi"
+key = "mimi"
+texture = ExtResource("fn_mimi")
+calm_texture = ExtResource("fn_mimi_cake")
+pixel_size = 0.000517
+sprite_center_y = 0.608
+wants_item = &"cupcake"
+
+[node name="Momo" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 34.9)
+subject_id = &"momo"
+key = "momo"
+texture = ExtResource("fn_momo")
+calm_texture = ExtResource("fn_momo_cake")
+pixel_size = 0.000498
+sprite_center_y = 0.592
+wants_item = &"cupcake"
+
+[node name="Amelie" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 35.8)
+subject_id = &"amelie"
+key = "amelie"
+texture = ExtResource("fn_amelie")
+calm_texture = ExtResource("fn_amelie_flower")
+pixel_size = 0.000702
+sprite_center_y = 0.862
+wants_item = &"flower"
+
+[node name="Jules" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 36.5)
+subject_id = &"jules"
+key = "jules"
+texture = ExtResource("fn_jules")
+pixel_size = 0.00072
+sprite_center_y = 0.878
+calm_with = NodePath("../Amelie")
+
+[node name="Duchess" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 37.4)
+subject_id = &"duchess"
+key = "duchess"
+texture = ExtResource("fn_biscuit")
+pixel_size = 0.00072
+sprite_center_y = 0.42
+tint = Color(0.95, 0.92, 0.85, 1)
+wants_item = &"ribbon"
+
+[node name="Bastien" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 38.0)
+subject_id = &"bastien"
+key = "bastien"
+texture = ExtResource("fn_bastien")
+pixel_size = 0.000709
+sprite_center_y = 0.887
+gives_item = &"ribbon"
+gives_name = "Duchess's ribbon"
+calm_with = NodePath("../Duchess")
+
+[node name="Items" type="Node3D" parent="Festival/Finale"]
+
+[node name="FishItem" parent="Festival/Finale/Items" instance=ExtResource("17_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 0.75, 30.35)
+item_id = &"fish"
+display_name = "Fish"
+restock = true
+
+[node name="Fish" parent="Festival/Finale/Items/FishItem" instance=ExtResource("fn_fish")]
+transform = Transform3D(1.53081e-17, 0, 0.25, 0, 0.25, 0, -0.25, 0, 1.53081e-17, 0, 0, 0)
+
+[node name="FlowerItem" parent="Festival/Finale/Items" instance=ExtResource("17_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 0.75, 38.7)
+item_id = &"flower"
+display_name = "Flower"
+restock = true
+
+[node name="Flower_3" parent="Festival/Finale/Items/FlowerItem" instance=ExtResource("18_flower")]
 
 [node name="Crowd" type="Node3D" parent="Festival"]
 

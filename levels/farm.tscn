@@ -199,7 +199,6 @@ transform = Transform3D(0, 0, 3.33333, 0, 3.33333, 0, -3.33333, 0, 0, 14, 0, 7.3
 
 [node name="PenGate" type="Node3D" parent="."]
 script = ExtResource("g_0")
-open = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.333, 0, 9)
 
 [node name="Leaf" parent="PenGate" instance=ExtResource("f_8")]
@@ -741,11 +740,12 @@ transform = Transform3D(0, 0.3, 0, -0.3, 0, 0, 0, 0, 0.3, 0, 0.06, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7.3)
 accepts = Array[StringName]([&"carrot"])
 
-[node name="GateSabotage" type="Node3D" parent="." node_paths=PackedStringArray("gate", "duchess", "client")]
+[node name="GateSabotage" type="Node3D" parent="." node_paths=PackedStringArray("gate", "duchess", "client", "carrot_spot")]
 script = ExtResource("g_10")
 gate = NodePath("../PenGate")
 duchess = NodePath("../Duchess")
 client = NodePath("../Bastien")
+carrot_spot = NodePath("../CarrotSpot")
 
 [node name="Vermillon" type="Node3D" parent="GateSabotage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10.2)

@@ -54,7 +54,7 @@ func _ready() -> void:
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "wake"))
 	if not _has_box:
 		QuestLog.set_goal("Find out what the box does", [
-			{"id": "bench", "text": "Look around: something's on the workbench (WASD to walk, F to look)"}])
+			{"id": "bench", "text": "Look around: something's on the workbench (WASD to walk, Shift to hurry, F to look)"}])
 
 
 func _on_box(_by: Node) -> void:

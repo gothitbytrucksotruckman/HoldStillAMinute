@@ -4,6 +4,8 @@ extends Node
 ##   chapter1: the opening and all of Chapter 1, on into the Day Two arrival
 ##   chapter2: from the Day Two fade through Minou, Bastien (with the sabotage), the twins and the end beat,
 ##             plus FPS samples on the market and the farm
+##   chapter3: from the Day Three fade through the Mayor, Ondine, the finale (gather, Vermillon, calming all
+##             12 guests), the 3 s final photo and Margot, to the end of the credits (T-362)
 ##   desktop: godot --path . -- --check=chapter1   (quits by itself when done)
 ##   web:     index.html?check=chapter1
 ## Deletes the save at the start and at the end.
@@ -19,7 +21,7 @@ var _tag := "CH1"
 
 func _ready() -> void:
 	var mode := _mode()
-	if mode not in ["chapter1", "chapter2"]:
+	if mode not in ["chapter1", "chapter2", "chapter3"]:
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS # keeps driving while dialogue pauses the tree
 	SaveSystem.delete_save()
@@ -28,6 +30,9 @@ func _ready() -> void:
 	if mode == "chapter2":
 		_tag = "CH2"
 		_run2()
+	elif mode == "chapter3":
+		_tag = "CH3"
+		_run3()
 	else:
 		_run()
 
@@ -44,6 +49,9 @@ func _mode() -> String:
 
 func _run() -> void:
 	_say("start: main scene %s" % get_tree().current_scene.scene_file_path)
+	await _frames(2)
+	if get_tree().current_scene.has_method("new_game"): # the main menu (T-369): New game plays the opening
+		get_tree().current_scene.new_game()
 
 	# --- Wake-up cutscene → cabin
 	if not await _arrive("res://levels/cabin.tscn"):
@@ -231,32 +239,41 @@ func _run2() -> void:
 	await _fps_at("farm entry", Vector3(0, 0, 32), Vector3(0, 1.6, 0))
 	await _fps_at("farm pen", Vector3(9, 0, 16), Vector3(9, 1, 4))
 
-	# --- Farmer Bastien: carrot, close the gate (Vermillon opens it), close again, carrot over the gate; 4.5 s
+	# --- Farmer Bastien (farm rework 2026-12-04): gate shut and locked; carrot to the gate, "Throw carrot"
+	# starts Vermillon's scene (gate opens, Duchess out, carrot kept); carrot over the gate calls her back in;
+	# close the gate; 4.5 s while she eats
 	var bastien: Node3D = scene.get_node("Bastien")
 	var duchess: Node3D = scene.get_node("Duchess")
 	var gate: Node3D = scene.get_node("PenGate")
 	var sab: Node3D = scene.get_node("GateSabotage")
+	var hands: Node = _player.get_node("Hands")
+	_check("gate starts shut and locked, Duchess in", not gate.open and gate.locked and duchess.pen == 0, "")
 	var b_talk := bastien.global_position + Vector3(0, 0, 1.8)
 	await _client(bastien, b_talk, bastien.global_position + Vector3.UP * 0.85)
+	await _frames(5)
+	_check("no gate prompt without a carrot", not gate.interactable.enabled, "")
 	var carrot: Node3D = scene.get_node("CarrotItem")
 	_check("carrot taken", await _take(carrot, [Vector3(18, 0, -4.4), Vector3(18, 0, -8.0), Vector3(16.3, 0, -6.2),
 		Vector3(19.7, 0, -6.2)], &"carrot"), "")
-	var back_in := func(): return duchess.pen == 0 and duchess.global_position.z < 8.0 # Pen.INSIDE, away from the gate
-	_check("Duchess back in (gate open)", await _until(back_in) and gate.open, "pen %d" % duchess.pen)
+	await _frames(5)
+	_check("gate prompt: Throw carrot", gate.interactable.enabled and gate.interactable.prompt == "Throw carrot",
+		gate.interactable.prompt)
 	await _toggle_gate(gate)
-	_check("gate closed", not gate.open, "")
 	await _wait_dialogue()
 	_check("sabotage: Vermillon, game paused", sab.vermillon.visible and get_tree().paused and DialogueManager.is_playing, "")
 	await _through()
-	_check("sabotage: gate open, Duchess leaving", gate.open and duchess.pen != 0, "pen %d" % duchess.pen)
+	_check("sabotage: gate open, Duchess leaving, carrot kept", gate.open and duchess.pen != 0 and hands.has_item(&"carrot"),
+		"pen %d" % duchess.pen)
 	await _wait_dialogue()
-	await _through() # Gaston: she'll wander back
-	_check("sabotage over", not sab.vermillon.visible and not get_tree().paused, "")
-	_check("Duchess back in again", await _until(back_in), "pen %d" % duchess.pen)
+	await _through() # Gaston: lay the carrot inside the fence
+	_check("sabotage over, gate unlocked", not sab.vermillon.visible and not get_tree().paused and not gate.locked
+		and gate.interactable.prompt == "Close gate", gate.interactable.prompt)
+	_check("carrot placed over the gate", await _place(scene.get_node("CarrotSpot"), [Vector3(9, 0, 9.7)]), "")
+	var back_in := func(): return duchess.pen == 0 and duchess.global_position.z < 8.0 # Pen.INSIDE, past the gate
+	_check("Duchess back in for the carrot", await _until(back_in), "pen %d" % duchess.pen)
 	await _toggle_gate(gate)
 	await _frames(90)
-	_check("second close: no sabotage", not gate.open and not DialogueManager.is_playing, "")
-	_check("carrot placed over the gate", await _place(scene.get_node("CarrotSpot"), [Vector3(9, 0, 9.7)]), "")
+	_check("gate closed behind her: no more scenes", not gate.open and not DialogueManager.is_playing, "")
 	v = {}
 	for t in 3:
 		if not await _until(func(): return duchess.is_eating() and duchess._lure_t > 6.5):
@@ -334,6 +351,186 @@ func _run2() -> void:
 	_check("Day Three quest", QuestLog.title == "Find three last clients at the festival (0/3)" and GameState.current_chapter == 3
 		and GameState.current_area == &"festival", "'%s', chapter %d, area %s" % [QuestLog.title, GameState.current_chapter, GameState.current_area])
 	_finish()
+
+
+func _run3() -> void:
+	await _frames(2) # leave the opening the way Chapter 2's end beat does
+	GameState.current_chapter = 2
+	GameState.unlock_chapter(2)
+	GameState.unlock_chapter(3)
+	GameState.current_area = &"market"
+	SceneFlow.go_to(&"festival", "Day Three")
+	if not await _arrive("res://levels/bernard_square.tscn"):
+		_finish()
+		return
+	var scene := get_tree().current_scene
+	_bind(scene)
+	var heard: Array = []
+	DialogueManager.line_started.connect(func(i): heard.append(str(DialogueManager._lines[i].get("text", ""))))
+	await _wait_dialogue()
+	await _through()
+	_check("quest (0/3) with ???", QuestLog.title == "Find three last clients at the festival (0/3)"
+		and QuestLog.lines.size() == 1 and QuestLog.lines[0].text == "???", "'%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return l.text)])
+	await _fps_at("festival stage", Vector3(6, 0, 35), Vector3(-5, 1.6, 35))
+
+	# --- Mayor Bouffant: talk from the plaza floor, 8 s from across the plaza (the crowd walks off), hand over
+	var mayor: Node3D = scene.get_node("Festival/Mayor")
+	var m_talk := Vector3(-3.5, 0, 35)
+	await _client(mayor, m_talk, mayor.global_position + Vector3.UP * 1.2)
+	_check("Mayor's job started", mayor.started, "")
+	var v := {}
+	for t in 3:
+		await _aim(Vector3(8, 0, 35), mayor.global_position + Vector3.UP * 1.0)
+		await _plate([9.0])
+		v = await _hand(mayor, m_talk, mayor.global_position + Vector3.UP * 1.2)
+		_try("Mayor", t, mayor, v)
+		if mayor.satisfied:
+			break
+	_check("Mayor HAPPY", mayor.satisfied, _verdict(v))
+
+	# --- Ondine: talk in pose one; 3 s in pose one + 3 s in pose two on one plate
+	var o: Node3D = scene.get_node("Festival/Ondine")
+	var home: Vector3 = o.get_parent().to_global(o._home) # pose one's spot (she may be mid-twirl now)
+	await _until(func(): return o.step == 0)
+	await _aim(home + Vector3(-2, 0, 0), home + Vector3.UP * 1.2)
+	await _client(o, home + Vector3(-2, 0, 0), home + Vector3.UP * 1.2)
+	_check("Ondine's job started", o.started, "")
+	await _frames(5)
+	_check("double exposure tutorial after her intro: 5 pages with pictures", TutorialCard.visible
+		and TutorialCard._pages.size() == 5 and TutorialCard._pages.all(func(pg): return pg.image != null),
+		"%s, %d pages" % [TutorialCard.visible, TutorialCard._pages.size()])
+	await _cards()
+	for t in 3:
+		await _aim(Vector3(2, 0, 34.5), Vector3(9, 1, 34.5))
+		_cam.set_raised(true)
+		await _frames(25)
+		await _until(func(): return o.step == 0)
+		await _expose(3.0)
+		await _until(func(): return o.step == 2)
+		await _expose(3.0)
+		await _develop()
+		await _until(func(): return o.step == 0)
+		v = await _hand(o, home + Vector3(-2, 0, 0), home + Vector3.UP * 1.2)
+		var happy := GameState.is_satisfied(&"ondine") # she may be gone already (the reveal)
+		_say("Ondine try %d: %s" % [t + 1, _verdict(v)])
+		if t == 0:
+			_check("Ondine happy on the first try", happy, "")
+		if happy:
+			break
+	_check("Ondine HAPPY", GameState.is_satisfied(&"ondine"), _verdict(v))
+
+	# --- The reveal: Ondine's lines, the Mayor gathers everyone, the guests appear, Vermillon's taunt
+	var fin: Node = scene.get_node("Festival/Finale")
+	var n := 0
+	while (DialogueManager.is_playing or get_tree().paused or not fin.is_revealed) and n < FRAME_LIMIT:
+		if DialogueManager.is_playing:
+			_press()
+		await _frames(5)
+		n += 5
+	await _through()
+	_check("reveal", fin.is_revealed and fin.guests.get_child_count() == 12 and not scene.has_node("Festival/Crowd"), "")
+	_check("gather + Vermillon's taunt", heard.has("Citizens! Friends! Voters! Everyone, to the stage!")
+		and heard.any(func(t): return t.begins_with("The whole town in one picture?")), "%d lines" % heard.size())
+	_check("quest (2/3), the town revealed", QuestLog.title.ends_with("(2/3)") and QuestLog.lines[-1].text.begins_with("The whole town"), QuestLog.title)
+	await _fps_at("finale crowd", Vector3(6, 0, 35), Vector3(-4, 1.4, 35))
+
+	# --- Calm everyone, the way a player does: walk up, F; fetch items from the stalls
+	var g := {}
+	for c in fin.guests.get_children():
+		g[c.name] = c
+	var hands: Node = _player.get_node("Hands")
+	for who in ["Bernard", "Mayor", "Ondine"]:
+		await _talk_to(g[who])
+	await _fetch(&"croissant")
+	await _talk_to(g.Babette)
+	await _fetch(&"fish")
+	await _talk_to(g.Minou)
+	await _fetch(&"flower")
+	await _talk_to(g.Amelie)
+	await _fetch(&"cupcake")
+	await _talk_to(g.Mimi)
+	await _fetch(&"cupcake")
+	await _talk_to(g.Momo)
+	await _talk_to(g.Bastien)
+	_check("Bastien hands over the ribbon", hands.has_item(&"ribbon"), "")
+	await _talk_to(g.Duchess)
+	var restless: Array = g.values().filter(func(x): return not x.calm).map(func(x): return x.name)
+	_check("all 12 calm", fin.all_calm(), "still fidgeting: %s" % [restless])
+	_check("Hold still a minute!", heard.any(func(t): return t.contains("HOLD STILL A MINUTE")), "")
+
+	# --- The final photo: 3 s of shutter, Margot, the credits
+	await _aim(Vector3(6, 0, 35), Vector3(-4, 1.3, 35))
+	_cam.set_raised(true)
+	await _frames(25)
+	var shot: Array = []
+	fin.final_photo_taken.connect(func(p): shot.append(p))
+	_cam._open_shutter()
+	await _until(func(): return not shot.is_empty(), 600)
+	_check("3 s hold takes the final photo", shot.size() == 1 and shot[0] is Texture2D, "open %.1f s" % _cam.accumulator.open_time)
+	await _through()
+	_check("Margot after the photo", heard.has("Grandpa! You did it! The whole town, and not one ghost!"), "")
+	if not await _arrive("res://ui/credits.tscn"):
+		_finish()
+		return
+	var cr := get_tree().current_scene
+	_check("credits show the final photo", cr._photo.texture == shot[0], "")
+	_check("credits scroll to the end", await _until(func(): return cr.done, FRAME_LIMIT * 2), "")
+	_check("ends on thanks", cr._text.text.ends_with("Thanks for playing!"), "")
+	_finish()
+
+
+## Stand 1.5 m in front of a finale guest (toward the plaza) and press F through their lines.
+func _talk_to(guest: Node3D) -> void:
+	var at := guest.global_position + Vector3.UP * (0.85 if guest.global_position.y > 0.5 or guest.sprite_center_y > 0.5 else 0.3)
+	await _aim(Vector3(guest.global_position.x + 1.6, 0, guest.global_position.z), at)
+	await _through(true)
+
+
+## Picks up an item from its stall or crate (a restocked copy has another node name).
+func _fetch(id: StringName) -> void:
+	var item: Node3D = null
+	for n in get_tree().current_scene.get_node("Festival").find_children("*", "Node3D", true, false):
+		if n.get("item_id") == id and n.is_inside_tree() and n.has_node("Interactable"):
+			item = n
+			break
+	var p := item.global_position
+	_check("took the %s" % id, await _take(item, [Vector3(p.x - 1.3, 0, p.z), Vector3(p.x - 1.3, 0, p.z + 0.8)], id), "")
+
+
+## Chapter 3's plates wait after the shutter closes (T-355): exposures, then develop.
+func _plate(seconds: Array) -> void:
+	_cam.set_raised(true)
+	await _frames(25)
+	for t in seconds:
+		await _expose(t)
+	await _develop()
+
+
+func _expose(seconds: float) -> void:
+	var start: float = _cam.accumulator.open_time if _cam.waiting else 0.0
+	_cam._open_shutter()
+	while _cam.accumulator.open_time - start < seconds:
+		await get_tree().process_frame
+	_cam._close_shutter()
+	await _cards()
+
+
+func _develop() -> void:
+	await _cam.finish_plate()
+	_cam.set_raised(false)
+	await _frames(25)
+
+
+## Hand the photo in the box over (F) and return the verdict.
+func _hand(c: Node3D, stand: Vector3, look: Vector3) -> Dictionary:
+	await _aim(stand, look)
+	var got: Array = []
+	var grab := func(verdict): got.append(verdict)
+	c.photo_judged.connect(grab)
+	await _through(true)
+	if is_instance_valid(c): # the finale's reveal removes the day's clients once Ondine is happy
+		c.photo_judged.disconnect(grab)
+	return got[0] if not got.is_empty() else {"reaction": -1, "reasons": ["no hand-over"], "scores": {}}
 
 
 ## The first try is its own check: a job that only passes on a retry is the kind of luck T-332 looks for.
@@ -447,6 +644,10 @@ func _bind(scene: Node) -> void:
 ## Walk up, talk (intro → job starts).
 func _client(c: Node3D, stand: Vector3, look: Vector3) -> void:
 	await _aim(stand, look)
+	var it: Node = _player.get_node("Interactor").current
+	if it == null or it.get_parent() != c:
+		_say("%s: facing %s (paused %s, dialogue %s, card %s)" % [c.name, it.get_parent().name if it else "nothing",
+			get_tree().paused, DialogueManager.is_playing, TutorialCard.visible])
 	await _through(true)
 	_say("%s: started=%s band %.1f-%.1f s" % [c.name, c.started, _cam.band.min_time, _cam.band.max_time])
 

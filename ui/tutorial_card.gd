@@ -29,6 +29,7 @@ func _ready() -> void:
 	_page_sound = AudioStreamPlayer.new()
 	_page_sound.stream = preload("res://audio/Page turning.mp3")
 	_page_sound.volume_db = -6.0
+	_page_sound.bus = &"SFX"
 	add_child(_page_sound)
 	hide()
 

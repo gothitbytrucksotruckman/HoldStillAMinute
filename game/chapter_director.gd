@@ -24,6 +24,10 @@ signal chapter_completed(chapter: int)
 ## only runs when the scene is entered as an area of its chapter; loaded directly (tests, editor F6),
 ## only the ones without only_via_scene_flow run.
 @export var only_via_scene_flow := false
+## Chapter 3: a client listed in `clients` whose quest line reads "???" until every other client is
+## satisfied, then `hidden_text` (the finale crowd photo).
+@export var hidden_client: StringName = &""
+@export var hidden_text := ""
 
 
 func _ready() -> void:
@@ -52,6 +56,15 @@ func _ready() -> void:
 		QuestLog.set_title(_quest_title()) # same chapter, another of its areas: keep the met clients' lines
 	else:
 		QuestLog.set_goal(_quest_title())
+	if not is_completed():
+		_show_hidden()
+
+
+func _show_hidden() -> void:
+	if hidden_client == &"":
+		return
+	var revealed := clients.all(func(id): return id == hidden_client or GameState.is_satisfied(id))
+	QuestLog.set_line(hidden_client, hidden_text if revealed else "???", GameState.is_satisfied(hidden_client), true)
 
 
 func _quest_title() -> String:
@@ -73,6 +86,7 @@ func _on_client_satisfied(id: StringName) -> void:
 	progress_changed.emit(done_count(), clients.size())
 	if quest_title != "" and not is_completed():
 		QuestLog.set_title(_quest_title())
+		_show_hidden()
 	if done_count() == clients.size() and not is_completed():
 		await _complete()
 

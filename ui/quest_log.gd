@@ -38,15 +38,17 @@ func set_title(new_title: String) -> void:
 	_view.queue_redraw()
 
 
-## Adds a line, or updates it if `id` is already there.
-func set_line(id: StringName, text: String, done := false) -> void:
+## Adds a line, or updates it if `id` is already there. A `last` line stays below the lines added after it
+## (Chapter 3's "???" slot under the clients met later).
+func set_line(id: StringName, text: String, done := false, last := false) -> void:
 	for l in lines:
 		if l.id == id:
 			l.text = text
 			l.done = done
 			_view.queue_redraw()
 			return
-	lines.append({"id": id, "text": text, "done": done})
+	var at := lines.size() if last else lines.find_custom(func(l): return l.get("last", false))
+	lines.insert(at if at >= 0 else lines.size(), {"id": id, "text": text, "done": done, "last": last})
 	_view.queue_redraw()
 
 

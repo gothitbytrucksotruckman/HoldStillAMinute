@@ -4,7 +4,7 @@ Nov 27, 2026 · @Rangga Arsandy
 
 ## 1. Overview
 
-*Hold Still A Minute!* is a cozy, funny first-person puzzle-story game. Old Gaston, a tinkerer, discovers that a box with a tiny hole captures images, and becomes the world's first photographer. Every photo is a long exposure: **things that stay still appear, things that move fade away.** The player stages scenes (baiting a cat, calming twins, timing a singer) so the right subjects hold still, across three days leading up to his first exhibition.
+*Hold Still A Minute!* is a cozy, funny first-person puzzle-story game. Old Gaston, a tinkerer, discovers that a box with a tiny hole captures images, and becomes the world's first photographer. Every photo is a long exposure: **things that stay still appear, things that move fade away.** The player stages scenes (baiting a cat, calming twins, erasing a crowd) so the right subjects hold still, across three days leading up to his first exhibition.
 
 **Theme link ("Back to Basics"):** photography reduced to first principles: a dark box and light × time. It was inspired by Daguerre's 1838 *Boulevard du Temple* photo, where a busy street came out empty except for one man standing still for a shoeshine.
 
@@ -29,13 +29,13 @@ Nov 27, 2026 · @Rangga Arsandy
 
 | Criterion | Weight | How this design targets it |
 | --- | --- | --- |
-| Gameplay/design | 25% | Staging puzzles, one new mechanic per chapter, review puzzle before finale |
+| Gameplay/design | 25% | Staging puzzles, one new mechanic per chapter, the finale crowd photo reviews every trick |
 | Fun factor | 20% | Funny clients, ghostly failed photos, client reactions |
 | Technic/execution | 20% | Real-time long-exposure renderer, stable web build |
 | Originality | 10% | No game found using exposure time to filter moving subjects |
 | Visual | 10% | Paper-style 2D characters in a low-poly 3D world, black-and-white photos |
 | Theme match | 10% | Photography's most basic form |
-| Audio | 5% | Free human-made music and SFX, band timing cue |
+| Audio | 5% | Free human-made music and SFX |
 
 ## 2. Story and characters
 
@@ -60,14 +60,13 @@ Nov 27, 2026 · @Rangga Arsandy
 | **Jules & Amélie** | 1 | Newlyweds; one shy, one fidgety |
 | **Auntie Minou** + cat **Biscuit** | 2 | Eccentric; talks only about Biscuit |
 | **Farmer Bastien** + goat **Duchess** | 2 | Grumpy skeptic of "magic boxes" |
-| **Mimi & Momo** | 2 (and band in 3) | Chaotic twins who never stop running |
+| **Mimi & Momo** | 2 (and the finale) | Chaotic twins who never stop running |
 | **Mayor Bouffant** | 3 | Pompous, loves speeches, hates being upstaged |
 | **Ondine** | 3 | Elegant dancer who never stops twirling |
-| **The Tambourines** | 3 | Festival band: **Lucien** (dramatic vocalist), **Tito** (hyperactive drummer), **Noël** (shy guitarist), **Mimi & Momo** (tambourine). Named after the twins' tambourine, "the only instrument they couldn't break." |
 
 **Biscuit** also appears in the opening, on the dresser by Gaston's front door (she wanders over from town), so players meet her before Chapter 2.
 
-**Art count (corrected):** 16 named people: 3 main cast + Bernard, Babette, Jules, Amélie, Auntie Minou, Farmer Bastien, Mimi, Momo, Mayor Bouffant, Ondine, Lucien, Tito, Noël. If pairs share one portrait (Jules & Amélie, Mimi & Momo), that is **14 portraits**. Plus 2 pets (Biscuit, Duchess) and 3–4 reusable townsfolk sprites for crowds. Earlier brainstorm notes said 12; this count supersedes it.
+**Art count (corrected 2026-12-04, band cut):** 13 named people: 3 main cast + Bernard, Babette, Jules, Amélie, Auntie Minou, Farmer Bastien, Mimi, Momo, Mayor Bouffant, Ondine. If pairs share one portrait (Jules & Amélie, Mimi & Momo), that is **11 portraits**. Plus 2 pets (Biscuit, Duchess) and 3–4 reusable townsfolk sprites for crowds. Earlier brainstorm notes said 12; this count supersedes it.
 
 ## 3. Chapters, clients and endings
 
@@ -116,33 +115,19 @@ The festival is held in the town (the Chapter 1 area, at festival time); Day Thr
 | --- | --- | --- |
 | Mayor Bouffant | "Only me, the festival behind me, nobody in front" | Erase the crowd walking in front while he holds his speech pose |
 | Ondine | "Show me dancing twice in one picture!" | Double exposure: cover the hole between two pauses |
-| The Tambourines | Band photo | **Review puzzle**, two phases (below) |
+| The whole town | "Everyone, all together!" | **Review puzzle**: the finale crowd photo (below) |
 
-**The Tambourines:**
+**Band cut (2026-12-04, Asher):** The Tambourines (Lucien, Tito, Noël and the twins as a band, with a backstage phase and a live show) are removed: too much art for the time left. Chapter 3 still has three jobs; the third is the finale. The quest shows it as "???" until the Mayor and Ondine are done.
 
-- **Phase 1, backstage briefing:** meet each member, learn their habit through dialogue, place props (Tito's snack, a prop so Noël can't hide).
-- **Phase 2, live show:** no talking. Watch and time the shot.
+### Finale: the crowd photo (Chapter 3's third job)
 
-| Member | Habit | Mechanic reviewed |
-| --- | --- | --- |
-| Lucien (vocalist) | Head bobs to the beat; holds still on each long high note, cued by a cymbal hit | Timing |
-| Tito (drummer) | Never stops drumming unless he has a snack | Staging |
-| Noël (guitarist) | Keeps hiding behind the others | Blocking |
-| Mimi & Momo (tambourine) | Run around the stage | Callback: the Chapter 2 trick |
+Once the Mayor and Ondine are done, the Mayor calls the whole town into the **festival square** for one picture, and Sir Vermillon taunts Gaston in front of everyone. Every client attends. Each one fidgets and needs the trick that worked on them before. When everyone is calm, Gaston shouts **"Hold still a minute!"** and the crowd photo is the last image of the game.
 
-### Finale: exhibition night
+**The final photo is not judged (Asher, 2026-12-04).** Once everyone is calm, holding the shutter for 3 seconds takes it; the game fades to the credits.
 
-Every client attends. Each one fidgets and needs the trick that worked on them before. When everyone is calm, Gaston shouts **"Hold still a minute!"** and the crowd photo is the last image of the game. The finale has its own retry.
+### Ending
 
-### Endings
-
-| Ending | Trigger | What happens |
-| --- | --- | --- |
-| **Great** | Good crowd shot and most clients satisfied | Cheers; Sir Vermillon asks for his portrait; credits roll over the crowd photo |
-| **Okay** | Good crowd shot, few clients satisfied | Crowd is happy, some clients grumble; Vermillon asks half-reluctantly |
-| **Bad, but funny** | Blurry or ghostly crowd shot | The ghost photo is shown first; the crowd refuses; Vermillon gloats; Margot says "Tomorrow, Grandpa"; the player can retry the final shot |
-
-Thresholds for "most" and "few" clients satisfied are tuned in Phase 4 (suggested starting point: Great at 7 or more of 9).
+One ending (decided 2026-12-04; the Great / Okay / Bad endings and the retry are dropped). The final photo fills the screen, dims, and the credits (CREDITS.md) scroll over it, ending on "Thanks for playing!"; a click starts the game over.
 
 ## 4. Core mechanics
 
@@ -161,7 +146,7 @@ A photo is the **average of everything the camera saw while the shutter was open
 
 ### Exposure band
 
-Holding too short leaves the photo dark; holding too long washes it out. Each client job defines its own ideal range (short for Lucien's long note, long for erasing a crowd). This replaces a hard time cap and stops "just hold forever."
+Holding too short leaves the photo dark; holding too long washes it out. Each client job defines its own ideal range (short for a quick pause, long for erasing a crowd). This replaces a hard time cap and stops "just hold forever."
 
 ### Photos (no plate limit)
 
@@ -170,7 +155,7 @@ Holding too short leaves the photo dark; holding too long washes it out. Each cl
 
 ### Staging
 
-Players change the scene so a subject holds still: place bait (fish for Biscuit), close gates, give items (Tito's snack), trigger distractions. Every subject has two clearly readable states: **moving** and **still**.
+Players change the scene so a subject holds still: place bait (fish for Biscuit), close gates, give items (the twins' cupcake), trigger distractions. Every subject has two clearly readable states: **moving** and **still**.
 
 ### Double exposure (Chapter 3)
 
@@ -253,8 +238,7 @@ After the T-315 playtest: right after Gaston picks up the box, a pop-up card wit
 
 ### Ending screens
 
-- The final crowd photo fills the screen, then the ending dialogue and credits.
-- Bad ending: the ghostly photo first, then dialogue, then a **Retry final shot** button.
+- The final crowd photo fills the screen, then the credits scroll over it (one ending, 2026-12-04).
 
 ## 6. Art and audio
 
@@ -272,7 +256,7 @@ After the T-315 playtest: right after Gaston picks up the box, a pop-up card wit
 
 ### Character sprite frames (minimum)
 
-- **Idle:** 2 frames. **Walk:** 4 frames. **One special pose** per character (Lucien's long note, Biscuit eating, Bernard's statue pose).
+- **Idle:** 2 frames. **Walk:** 4 frames. **One special pose** per character (Ondine's poses, Biscuit eating, Bernard's statue pose).
 - The still state and the moving state must read clearly at a glance; the whole game depends on it.
 - Background crowds reuse 3–4 townsfolk sprites in different colors.
 
@@ -303,7 +287,6 @@ Avoid Pixabay audio, or check each file's AI label, because Pixabay hosts AI-gen
 | Chapter 1, Town Square | Light, cheerful, morning |
 | Chapter 2, Market and Farm | Bouncy, playful, pastoral |
 | Chapter 3, Festival Night | Lively, magical |
-| Band performance | Upbeat instrumental loop with a strong beat |
 | Endings | Warm and triumphant (Great, Okay); comic "wah-wah" (Bad) |
 
 ### Sound effects
@@ -312,10 +295,6 @@ Avoid Pixabay audio, or check each file's AI label, because Pixabay hosts AI-gen
 - **Interaction:** pick up, place, hand over photo, dialogue blips, UI clicks.
 - **World:** footsteps, ambiences (square, market, farm, festival crowd), cat meow, goat bleat, pigeons.
 - **Reactions:** client happy, client unhappy, crowd cheer.
-
-### Band audio trick
-
-The band track is an instrumental loop. Lucien's long note is a **separate sound triggered by code** at fixed times, preceded by a cymbal hit. This makes the puzzle timing reliable. The team can record the "laaa" themselves (allowed, not AI).
 
 ### Credits
 
@@ -408,8 +387,8 @@ The game is built **phase by phase**. A phase is closed only when its done check
 | **2. Client loop** | 3–4 | Dialogue system with portraits, client job data, 3 plates, hand-over (F), reactions, album entry, auto-save | Bernard the Bronze is playable start to finish, including failing and retrying |
 | **3a. Opening + Chapter 1** | 4–5 | Cabin opening with Biscuit (cabin, clearing, forest path), town square, Babette, Jules & Amélie, Vermillon scene | A new player finishes Chapter 1 without help |
 | **3b. Chapter 2** | 5–6 | Market and farm, staging items (fish, gate, carrot, cupcake), Minou, Bastien, Mimi & Momo, sabotage beat | All 3 staging puzzles solvable; testers understand them from dialogue hints |
-| **3c. Chapter 3** | 6–7 | Festival, Mayor, Ondine (double exposure), The Tambourines (briefing + live show with cymbal cue) | All 3 jobs solvable. **Feature freeze at end of day 7** |
-| **4. Finale and wrap-up** | 8–9 | Finale crowd shot, 3 endings, title screen intro, main menu, chapter select, settings, audio pass, tuning, bug fixing | Full playthrough with each ending reached at least once; no blocking bugs |
+| **3c. Chapter 3** | 6–7 | Festival, Mayor, Ondine (double exposure), the finale crowd photo in the festival square (band cut 2026-12-04) | All 3 jobs solvable. **Feature freeze at end of day 7** |
+| **4. Finale and wrap-up** | 8–9 | Credits after the final photo (one ending), title screen intro, main menu, chapter select, settings, audio pass, tuning, bug fixing | Full playthrough to the credits; no blocking bugs |
 | **5. Release** | 10 | Final web + Windows builds, itch.io page, screenshots/GIFs, credits | Submitted before the deadline, with time to spare |
 
 ### Cut list (if behind schedule, cut in this order)
@@ -418,7 +397,7 @@ The game is built **phase by phase**. A phase is closed only when its done check
 2. Chapter select (keep Continue)
 3. "Okay" ending (keep Great and Bad)
 4. Ondine's double exposure (replace with a simpler timing job)
-5. The Tambourines' backstage phase (use hints from a band manager instead)
+5. ~~The Tambourines' backstage phase~~ (whole band cut 2026-12-04)
 
 Never cut: the exposure renderer, the opening's first photo, the finale.
 

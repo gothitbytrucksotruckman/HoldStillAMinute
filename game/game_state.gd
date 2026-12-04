@@ -12,14 +12,14 @@ var current_client: StringName = &""
 var current_job: ClientJob # the active job (not saved: restored from current_client by the level)
 var satisfied := {} # client id -> true; a dictionary used as a set
 var unlocked_chapters: Array[int] = [0]
-# shortcut: not saved, so the double-exposure card (T-355) shows again after a restart; save it if testers mind.
-var double_exposure_explained := false
+var reached_chapter := 0 # furthest chapter ever unlocked: the main menu's Chapters list (replaying one re-locks later ones)
 
 ## Best accepted photo per client (T-211 decides "best"):
 ## client id -> {photo: ImageTexture, rating: int (ExposureBand.Rating), open_time: float,
 ##   scores: Dictionary (subject id -> Array of visibilities, as ExposureScorer.results())}
 var album := {}
 
+## Saved on their own (SaveSystem.save_settings, user://settings.json), not with the game.
 var settings := {
 	"exposure_mode": "hold", # "hold" (hold to expose) or "toggle" (click to start, click to stop)
 	"master_volume": 1.0,
@@ -56,6 +56,7 @@ func set_album_entry(client_id: StringName, photo: ImageTexture, rating: int, op
 
 
 func unlock_chapter(chapter: int) -> void:
+	reached_chapter = maxi(reached_chapter, chapter)
 	if chapter not in unlocked_chapters:
 		unlocked_chapters.append(chapter)
 		unlocked_chapters.sort()
@@ -74,8 +75,8 @@ func to_dict() -> Dictionary:
 		"current_client": String(current_client),
 		"satisfied": satisfied.keys().map(func(k): return String(k)),
 		"unlocked_chapters": unlocked_chapters,
+		"reached_chapter": reached_chapter,
 		"album": album_meta,
-		"settings": settings,
 	}
 
 
@@ -89,7 +90,7 @@ func from_dict(d: Dictionary) -> void:
 	for id in d.get("satisfied", []):
 		satisfied[StringName(id)] = true
 	unlocked_chapters.assign(d.get("unlocked_chapters", [0]).map(func(c): return int(c)))
-	settings.merge(d.get("settings", {}), true)
+	reached_chapter = maxi(int(d.get("reached_chapter", 0)), unlocked_chapters.max())
 	album.clear()
 	var meta: Dictionary = d.get("album", {})
 	for id in meta:
@@ -103,7 +104,6 @@ func from_dict(d: Dictionary) -> void:
 
 func reset() -> void:
 	from_dict({})
-	double_exposure_explained = false
 
 
 func _keys_to_strings(d: Dictionary) -> Dictionary:

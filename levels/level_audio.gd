@@ -26,6 +26,7 @@ func _ready() -> void:
 	for i in 2:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -80.0
+		p.bus = &"Music" # ambience counts as music (Asher, T-370)
 		add_child(p)
 		_players.append(p)
 	_fade_to(ambience, 0.0)

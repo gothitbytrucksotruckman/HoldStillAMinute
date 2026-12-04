@@ -84,6 +84,20 @@ func go_to(area: StringName, card := "") -> bool:
 	return true
 
 
+## Fades out to a scene that isn't an area (the credits, ui/credits.tscn) and fades in on it.
+func go_to_scene(path: String) -> void:
+	if busy:
+		return
+	busy = true
+	_black.mouse_filter = Control.MOUSE_FILTER_STOP
+	await _fade(1.0)
+	get_tree().change_scene_to_file(path)
+	await get_tree().scene_changed
+	get_tree().paused = false
+	await _fade(0.0)
+	_finish()
+
+
 ## An area with several ways in has a Marker3D "Spawns/From_<area>" per way in (e.g. the farm's
 ## "From_market"); arriving from that area puts the player there. Otherwise the scene's own spot stands.
 func _place_player(from_area: StringName) -> void:

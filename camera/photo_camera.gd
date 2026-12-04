@@ -6,6 +6,7 @@ extends Node
 ## Double exposure (T-355, from Chapter 3 on): letting go of the shutter doesn't develop yet; the plate
 ## waits. Left-click again adds more light to the same plate; E develops it (and opens the peek), and so
 ## does lowering the box. Open time and scoring add up over all the open periods.
+## The tutorial for it is Ondine's (characters/ondine.gd), the client who needs it.
 
 signal raised_changed(raised: bool)
 signal exposure_started
@@ -37,9 +38,6 @@ var unseen := false # the photo in the box hasn't been looked at yet
 var waiting := false # double exposure: a plate exposed but not developed yet
 
 const DOUBLE_EXPOSURE_CHAPTER := 3
-const DOUBLE_EXPOSURE_TEXT := "The box can now hold more than one exposure.
-Let go of the shutter and the plate waits: left-click again to add more to the same picture.
-Press E to develop it. Lowering the box develops it too."
 const PEEK_LABEL := "Peek at the photo"
 const WAIT_LABEL := "Develop  (left-click adds more)"
 
@@ -79,10 +77,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("camera_raise"):
 		set_raised(not raised)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("shutter") and exposing and GameState.settings.exposure_mode == "toggle":
+		_close_shutter() # Settings: click to start, click to stop
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("shutter") and raised:
 		_open_shutter()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_released("shutter") and exposing:
+	elif event.is_action_released("shutter") and exposing and GameState.settings.exposure_mode != "toggle":
 		_close_shutter()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("peek") and not exposing:
@@ -179,7 +180,6 @@ func _close_shutter() -> void:
 		waiting = true
 		_prompt.label = WAIT_LABEL
 		_prompt.pending = true
-		_explain_double_exposure()
 		return
 	develop(accumulator.open_time)
 
@@ -191,14 +191,6 @@ func finish_plate() -> void:
 	waiting = false
 	_prompt.label = PEEK_LABEL
 	await develop(accumulator.open_time)
-
-
-## The first time a plate waits: a tutorial card.
-func _explain_double_exposure() -> void:
-	if GameState.double_exposure_explained:
-		return
-	GameState.double_exposure_explained = true
-	await TutorialCard.show_pages([{"text": DOUBLE_EXPOSURE_TEXT}])
 
 
 ## Renders the photo once through the photo shader with the band's exposure for this open time, then puts

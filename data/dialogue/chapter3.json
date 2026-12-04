@@ -3,5 +3,22 @@
 		{ "speaker": "gaston", "mood": "idle", "text": "Day three. The festival is tonight, and the exhibition is tomorrow." },
 		{ "speaker": "gaston", "mood": "thinking", "text": "The Mayor wants his portrait with the whole town behind him. Everyone moving about, at night..." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Well, box. One more day. Let's find out who else wants a picture." }
+	],
+	"gather": [
+		{ "speaker": "mayor", "text": "Citizens! Friends! Voters! Everyone, to the stage!" },
+		{ "speaker": "mayor", "text": "Monsieur Gaston will now make one picture of our whole town. Tonight. In one go!" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "...Will I? Everyone I've photographed, all at once." }
+	],
+	"vermillon": [
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "The whole town in one picture? With that toy? Oh, this I must see." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "Look at them, Gaston. Twitching, fidgeting, chasing cats. Not one of them can hold still for a sneeze." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "They held still for me before. Each one has their reason to." },
+		{ "speaker": "vermillon", "mood": "grumpy_eyes_open", "text": "Then do it. In front of everyone. And when it comes out a grey ghost soup..." },
+		{ "speaker": "vermillon", "mood": "grumpy", "text": "...tomorrow the whole town sees my paintings instead. Ta-ta, box man." }
+	],
+	"after_photo": [
+		{ "speaker": "margot", "text": "Grandpa! You did it! The whole town, and not one ghost!" },
+		{ "speaker": "margot", "text": "This one goes right in the middle of the exhibition tomorrow. Let Vermillon top THAT." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Hm. Not bad for a box with a hole in it." }
 	]
 }

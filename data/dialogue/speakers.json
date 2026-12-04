@@ -73,18 +73,6 @@
 			"holding_cupcake": "res://art/portraits/momo/holding-cupcake.png"
 		}
 	},
-	"lucien": {
-		"name": "Lucien",
-		"portraits": {}
-	},
-	"tito": {
-		"name": "Tito",
-		"portraits": {}
-	},
-	"noel": {
-		"name": "Noël",
-		"portraits": {}
-	},
 	"ondine": {
 		"name": "Ondine",
 		"portraits": {}

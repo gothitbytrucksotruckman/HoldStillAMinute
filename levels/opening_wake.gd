@@ -37,6 +37,7 @@ func _play(stream: AudioStream, db: float) -> void:
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
 	p.volume_db = db
+	p.bus = &"Music" if stream == birds else &"SFX"
 	add_child(p)
 	p.play()
 

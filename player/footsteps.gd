@@ -40,8 +40,10 @@ var _body: CharacterBody3D
 
 func _ready() -> void:
 	_body = get_parent()
+	bus = &"SFX"
 	_creak = AudioStreamPlayer.new()
 	_creak.volume_db = creak_volume_db
+	_creak.bus = &"SFX"
 	add_child(_creak)
 
 

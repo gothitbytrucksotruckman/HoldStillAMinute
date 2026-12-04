@@ -1,8 +1,10 @@
 extends CanvasLayer
-## Esc pause card (autoload "PauseMenu"): Resume, or Restart from the beginning (asks once, then wipes the save
-## and plays the opening again). Stand-in until Phase 4's settings menu.
+## Esc pause card (autoload "PauseMenu"): Resume, Settings (ui/settings_page.gd), or back to the main menu (saves first; the menu's Continue
+## comes back to this area). Not in scenes in the "no_pause" group (the main menu, the credits).
+## make_column / make_button give the paper card look; the main menu (ui/main_menu.gd) uses them too.
 ## Opens on Esc, or when the browser lets go of the mouse (on web the first Esc usually goes to the browser).
 
+const SettingsPage := preload("res://ui/settings_page.gd")
 const INK := Color("#2F2F2F")
 const PAPER := Color("#E7E7E7")
 
@@ -10,6 +12,7 @@ var _was_paused := false
 var _last_mouse := Input.MOUSE_MODE_VISIBLE
 var _main: VBoxContainer
 var _confirm: VBoxContainer
+var _settings: VBoxContainer
 
 
 func _ready() -> void:
@@ -40,7 +43,7 @@ func _process(_delta: float) -> void:
 
 
 func open() -> void:
-	if visible or SceneFlow.busy:
+	if visible or SceneFlow.busy or (get_tree().current_scene and get_tree().current_scene.is_in_group(&"no_pause")):
 		return
 	_was_paused = get_tree().paused
 	get_tree().paused = true
@@ -55,18 +58,27 @@ func _resume() -> void:
 	# The mouse stays free; the next click in the game captures it again (player.gd).
 
 
-func _restart() -> void:
+func _to_main_menu() -> void:
 	hide()
 	DialogueManager.stop()
-	QuestLog.clear()
-	SaveSystem.delete_save()
-	get_tree().paused = false
-	get_tree().change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	SaveSystem.save_game() # Continue picks up in this area
+	SceneFlow.go_to_scene(ProjectSettings.get_setting("application/run/main_scene"))
 
 
 func _show_confirm(on: bool) -> void:
 	_main.visible = not on
 	_confirm.visible = on
+	_settings.visible = false
+
+
+func _show_settings() -> void:
+	# Rebuilt each time: the main menu may have changed the values since.
+	var parent := _settings.get_parent()
+	var at := _settings.get_index()
+	_settings.free()
+	_settings = SettingsPage.build(parent, _show_confirm.bind(false))
+	parent.move_child(_settings, at)
+	_main.visible = false
 
 
 func _build_ui() -> void:
@@ -93,16 +105,20 @@ func _build_ui() -> void:
 	var stack := VBoxContainer.new()
 	card.add_child(stack)
 
-	_main = _column(stack, "Paused")
-	_button(_main, "Resume", _resume)
-	_button(_main, "Restart from the beginning", _show_confirm.bind(true))
+	_main = make_column(stack, "Paused")
+	make_button(_main, "Resume", _resume)
+	make_button(_main, "Settings", _show_settings)
+	make_button(_main, "Main menu", _show_confirm.bind(true))
 
-	_confirm = _column(stack, "Start over from the beginning?\nYour progress will be lost.")
-	_button(_confirm, "Yes, start over", _restart)
-	_button(_confirm, "No, go back", _show_confirm.bind(false))
+	_confirm = make_column(stack, "Back to the main menu?\nThe game is saved; Continue brings you back here.")
+	make_button(_confirm, "Yes, main menu", _to_main_menu)
+	make_button(_confirm, "No, go back", _show_confirm.bind(false))
+
+	_settings = SettingsPage.build(stack, _show_confirm.bind(false))
+	_settings.hide()
 
 
-func _column(parent: Control, title: String) -> VBoxContainer:
+func make_column(parent: Control, title: String) -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 12)
 	parent.add_child(col)
@@ -115,7 +131,7 @@ func _column(parent: Control, title: String) -> VBoxContainer:
 	return col
 
 
-func _button(parent: Control, text: String, action: Callable) -> void:
+func make_button(parent: Control, text: String, action: Callable) -> void:
 	var b := Button.new()
 	b.text = text
 	b.add_theme_font_size_override("font_size", 20)
