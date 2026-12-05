@@ -57,6 +57,7 @@
 [ext_resource type="PackedScene" uid="uid://cmexuvmgolplr" path="res://levels/assets/nature/trees_bushes_rocks/Grass_Short.fbx" id="r_38"]
 [ext_resource type="PackedScene" uid="uid://c7i150074dffd" path="res://levels/assets/nature/trees_bushes_rocks/Flowers.fbx" id="r_39"]
 [ext_resource type="PackedScene" uid="uid://b3kyg4k8gbkue" path="res://levels/assets/nature/trees_bushes_rocks/Plant_1.fbx" id="r_40"]
+[ext_resource type="Script" path="res://levels/glow_parts.gd" id="look_glow"]
 
 [sub_resource type="StandardMaterial3D" id="grass_mat"]
 albedo_texture = ExtResource("3_grass")
@@ -70,10 +71,19 @@ size = Vector2(90, 90)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.72, 0.82, 0.9, 1)
+background_color = Color(0.5, 0.72, 0.95, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 0.96, 0.88, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(1, 0.9, 0.78, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.05
+fog_enabled = true
+fog_light_color = Color(0.62, 0.77, 0.95, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.0
 
 [sub_resource type="BoxShape3D" id="wall_0"]
 size = Vector3(6.4, 4, 0.3)
@@ -123,7 +133,8 @@ shape = SubResource("floor_shape")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1450781401]
 transform = Transform3D(0.8253356, -0.44229966, 0.3509874, 0, 0.62161, 0.7833269, -0.5646425, -0.6465076, 0.51303685, 0, 0, 0)
-light_color = Color(1, 0.94, 0.82, 1)
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 1.25
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=690864137]
@@ -1150,3 +1161,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
 script = ExtResource("la_zone")
 size = Vector2(6.1, 9.0)
 surface = &"wood"
+
+[node name="DeskLampGlow" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("look_glow")
+target = NodePath("../Decor/DeskLamp")
+materials = PackedStringArray("White")

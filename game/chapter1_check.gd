@@ -50,6 +50,17 @@ func _mode() -> String:
 func _run() -> void:
 	_say("start: main scene %s" % get_tree().current_scene.scene_file_path)
 	await _frames(2)
+	var menu := get_tree().current_scene
+	if menu.has_method("new_game"): # Settings' anti-aliasing button (on by default) switches MSAA 4x
+		var aa: Array = menu._pages["settings"].find_children("*", "Button", true, false).filter(func(b): return b.text.begins_with("Smooth edges"))
+		var was: int = get_tree().root.msaa_3d
+		if aa.size() == 1:
+			aa[0].pressed.emit()
+		var off: int = get_tree().root.msaa_3d
+		if aa.size() == 1:
+			aa[0].pressed.emit()
+		_check("anti-aliasing toggle", aa.size() == 1 and was == Viewport.MSAA_4X and off == Viewport.MSAA_DISABLED
+			and get_tree().root.msaa_3d == Viewport.MSAA_4X and GameState.settings.anti_aliasing, "msaa %d -> %d" % [was, off])
 	if get_tree().current_scene.has_method("new_game"): # the main menu (T-369): New game plays the opening
 		get_tree().current_scene.new_game()
 

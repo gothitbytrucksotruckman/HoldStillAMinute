@@ -2,6 +2,83 @@
 
 Newest entry first.
 
+## 2026-12-05 — Festival: brighter lamps by the item crates [Asher]
+- Asked: the croissant and cupcake crates are too dark at the festival; the user moved two lamps up front (levels/bernard_square.tscn: Props/Lamp_6 -> (11.3, 0, 29.1), Props/Lamp_8 -> (11.0, 0, 40.1)) and wants them clearly lit.
+- levels/festival_only.gd: new exports item_lamps, item_lamp_energy 10.0, item_lamp_range 6.0. Lamps in item_lamps get that light instead of the street lamps' 2.6 / 7 m (also lit if not in `lamps`).
+- levels/bernard_square.tscn: Festival.item_lamps = Props/Lamp_6, Props/Lamp_8 (both were already in `lamps`).
+- Compared by screenshots from next to the stalls: 6.0 / 11 m and 9.0 / 13 m lit the whole square and lost the night; 10.0 / 6 m gives a warm pool on each crate and stall with the square around it still dark. Kept that.
+- Lamp_6 and Lamp_8 are Day One props too, so they also stand in the new spots on Day One (unlit by day).
+- Test (the user's 17:48 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter3 PASS 93.4 s. Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — Anti-aliasing raised to MSAA 4x [Asher]
+- Asked about 8x. Tested 2x/4x/8x full size: 4x a bit smoother than 2x, 8x barely different from 4x; GPU time on this PC within noise (square 4.6/4.4/4.2 ms, market 6.2/4.8/4.6, farm 4.0/3.9/5.0). 8x skipped: many browsers' WebGL only allow up to 4x, and it costs more at fullscreen sizes. Team chose 4x.
+- game/save_system.gd: apply_settings uses MSAA_4X when anti_aliasing is on. Comments in game/game_state.gd and the check in game/chapter1_check.gd updated to 4x.
+- Test (the user's 16:55 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS (anti-aliasing toggle 4x -> off -> 4x). Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — Anti-aliasing: MSAA 2x, on by default, toggle in Settings [Asher]
+- Asked: is anti-aliasing possible? Tested in the Compatibility renderer: MSAA works (smooth roof, lamp and barn edges at 2x and 4x); FXAA doesn't ("Screen-space AA is only available when using the Forward+ or Mobile renderer"); TAA is Forward+ only.
+- Cost on this PC (GPU ms per frame, off / 2x / 4x): square 3.9/5.5/4.6, market 3.6/5.5/5.9, farm 3.4/4.3/4.3. Web on weak laptops not measured. Team chose 2x with a toggle.
+- game/game_state.gd: new setting anti_aliasing (default true), saved in user://settings.json with the others.
+- game/save_system.gd: apply_settings sets the game window's msaa_3d to 2x or off.
+- ui/settings_page.gd: button "Smooth edges (anti-aliasing): on/off" under the exposure button (main menu and pause Settings). Checked it fits the main menu card.
+- The box's photos render in their own viewport and stay without MSAA (grainy and soft anyway).
+- game/chapter1_check.gd: new check "anti-aliasing toggle" (on by default, the button turns it off and on).
+- Test (the user's 16:55 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.4 s (with the new check), chapter2 PASS 79.7 s, chapter3 PASS 93.3 s. Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — New coloured hands UI [Asher]
+- The user rendered characters/hands-ui.png in colour (wooden box, skin tones). Same 1791x2537 canvas and same drawn area (284,1127)-(1791,2536) as before, so camera/hands_ui.gd's region still fits.
+- Already imported at half size (process/size_limit=1269 since the half-size pass): no resize, no code change. Reimported.
+- Tutorial pictures re-rendered with tools/render_opening_tutorial.gd and render_double_exposure_tutorial.gd (both SHOTS PASS), so they show the new hands and today's sky and shadows.
+- Test (the user's 16:55 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.4 s. Web export rebuilt (pck 52.9 MB), both zips 43.3 MB.
+
+## 2026-12-05 — One day look everywhere: blue sky, sun shadows, light haze, no day glow [Asher]
+- Asked: bring the shadows back, keep the clear blue sky, fix the washed-out sky in the cabin and title screen, add a slight fog and look, in every area.
+- Cause of the white sky: the cabin's glow (Compatibility renderer blooms the whole bright sky). The title screen reuses the cabin, so it had it too.
+- levels/cabin.tscn (cabin, forest, title screen): sky Color(0.5, 0.72, 0.95); glow removed (desk lamp keeps its glowing bulb and light, only the bloom halo goes); haze added. Sun, ambient and contrast unchanged.
+- levels/bernard_square.tscn, market.tscn, farm.tscn: blue sky kept; sun warm Color(1, 0.93, 0.8) at 1.7 with shadows (orthogonal, 25 m); ambient Color(0.9, 0.92, 1) at 0.45; filmic tone mapping, contrast 1.08, saturation 1.1; haze added.
+- Haze in all four: fog_light_color Color(0.62, 0.77, 0.95), density 0.0025, fog_sky_affect 0 (the sky stays clean blue). Tried 0.005 first: distant town buildings went pale.
+- Festival night: keeps its own dusk sky, glow and haze (festival_only.gd); the low evening sun now casts the same 25 m shadows.
+- Draw calls: title 553 settled; forest 1308/1742; square 1871/1499, market 1801/1283, farm 2423/2185; festival 1907/645/892. Web FPS not measured.
+- Test (the user's save from 16:55 backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter2 PASS 79.5 s, chapter3 PASS 93.3 s. Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — Day sun reverted; clear blue sky instead [Asher]
+- Asked: the sky looked blown-out white with the stronger sun; go back to the old sun and just make the sky clear blue.
+- Reverted the two entries below in levels/bernard_square.tscn, market.tscn, farm.tscn (sun colour/energy, shadows, ambient, tone mapping, adjustments) and the shadow line in levels/festival_only.gd. The day lighting is as it was before today.
+- Day sky (background colour, same three scenes) Color(0.75, 0.8, 0.85) grey -> Color(0.5, 0.72, 0.95) clear blue. Festival evening keeps its own dusk sky.
+- Draw calls back to square 1527/1031, market 1337/899, farm 1879/877.
+- Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.4 s, chapter2 PASS 79.7 s, chapter3 PASS 93.2 s. Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — Sun shadows on: town (Day One), market, farm [Asher]
+- Team chose the cheap shadow option from the test below.
+- levels/bernard_square.tscn, market.tscn, farm.tscn: Sun shadow_enabled, directional_shadow_mode 0 (orthogonal, one pass), directional_shadow_max_distance 25 m around the player.
+- levels/festival_only.gd: _evening turns the sun's shadows off again, so Day Three (festival night) is as before.
+- Draw calls: square 1871/1499, market 1801/1283, farm 2423/2185 (were 1527/1031, 1337/899, 1879/877). Web FPS not measured.
+- Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.5 s, chapter2 PASS 79.2 s, chapter3 PASS 93.2 s. Web export rebuilt, both zips rebuilt.
+
+## 2026-12-05 — Sun shadow test: town, market, farm [Asher]
+- Test only, scenes unchanged: the Sun got shadows at run time (scratch dayshots script), same six views as the sun pass.
+- Draw calls (no shadows / orthogonal 25 m / 2 splits 40 m / 4 splits 100 m): square 1527/1871/2211/4245 and 1031/1499/1787/2521; market 1337/1801/2087/3895 and 899/1283/1623/2277; farm 1879/2423/2909/5691 and 877/2185/2489/4645.
+- Orthogonal 25 m costs about +20-50% in town and market, up to 2.5x looking at the farm's trees; the 4-split default (what T-335 measured) is 2.5-5x. Shadows make the sunlight read clearly (street and building shadows). Waiting on the team's choice.
+
+## 2026-12-05 — Stronger day sun: town (Day One), market, farm [Asher]
+- Asked: the sun doesn't show in the Day One town and the rest of Chapter 2; make it shine stronger.
+- Cause: white sun at energy 1.0 against a white ambient at 0.6, so lit and shaded faces came out nearly the same.
+- levels/bernard_square.tscn, market.tscn, farm.tscn: Sun warm Color(1, 0.93, 0.8) at energy 1.7; ambient a cool Color(0.9, 0.92, 1) at 0.45 (fill, lower); filmic tone mapping (exposure 1.0), contrast 1.08, saturation 1.1. Sunlit faces now brighter and warmer, shaded sides darker.
+- No glow by day: tried glow (0.5, threshold 1.1); the Compatibility renderer blooms the bright sky into white. Glow stays only in the cabin and the festival night.
+- Sun shadows still off (T-335: they double the draw calls). Draw calls unchanged: square 1527/1031, market 1337/899, farm 1879/877.
+- The festival (Day Three) sets its own evening values in festival_only.gd, so it's unchanged.
+- Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.8 s, chapter2 PASS 79.7 s, chapter3 PASS 93.2 s. Web export rebuilt (pck 52.8 MB), build/web.zip and build.zip 43.1 MB each.
+
+## 2026-12-05 — Cozy lighting look test: cabin and festival [Asher]
+- Asked: better graphics, cozy lighting with bloom. Agreed: a look test on the cabin (day) and the festival (night) first, then the market and farm.
+- Probe first (Compatibility renderer, 4.7.2): glow, tone mapping, adjustments, depth fog and SSAO all change the picture; volumetric fog doesn't (Forward+ only).
+- New levels/glow_parts.gd (class GlowParts): makes named material slots of a model emissive and puts a warm OmniLight3D (no shadows) just under them; as a node (target) or GlowParts.light_up() from code.
+- levels/cabin.tscn: Environment gets filmic tone mapping (exposure 1.0), glow (intensity 0.7, screen blend, threshold 1.0), contrast 1.12 / saturation 1.05, a creamier ambient (energy 0.6 -> 0.5); the sun warmer and 1.25; new node DeskLampGlow lights the desk lamp's "White" slot (bulb) with a lamp light under it. The fireplace has no fire model, so it stays unlit.
+- levels/festival_only.gd (Day Three only; Day One's town untouched): filmic tone mapping, glow (1.0, threshold 0.8), saturation 1.1, contrast 1.08, a faint warm haze (fog 0.004); ambient 0.5 -> 0.38; the streetlights' "Light" slot (bulb) glows (emission 10) with the lamp light under it, lamp energy 1.6 -> 2.6. Exports in the "Look" group.
+- Two passes, compared by screenshots (cabin room, door, dresser, desk lamp, a cactus photo; festival stalls, stage, wide, a lamp, a 3 s photo). Pass 1 was too bright in the cabin and foggy in the festival; pass 2 kept. Photos come out slightly brighter in the cabin, otherwise the same.
+- Test (save folder was empty since 16:07, the user's; tests ran fresh and left it empty): chapter1 PASS 68.2 s, chapter3 PASS 93.1 s. Web FPS with glow not measured yet.
+- Web build re-exported; zips rebuilt.
+
 ## 2026-12-05 — Character sprites and portraits imported at half size [Asher]
 - Asked: import the character sprites and portraits at half size to shrink the web build.
 - All 47 images (characters/*.png, art/portraits/*/*.png; all one 1791x2537 canvas) get process/size_limit=1269 in their .import: they import at 895x1269. Source PNGs unchanged.

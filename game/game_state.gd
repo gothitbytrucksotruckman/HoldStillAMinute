@@ -25,6 +25,7 @@ var settings := {
 	"music_volume": 0.8,
 	"sfx_volume": 1.0,
 	"mouse_sensitivity": 0.002, # radians per pixel (player.gd's default)
+	"anti_aliasing": true, # MSAA 4x on the game view (FXAA/TAA aren't in the Compatibility renderer)
 }
 
 

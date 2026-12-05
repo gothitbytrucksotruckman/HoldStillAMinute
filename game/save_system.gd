@@ -99,8 +99,9 @@ func save_settings() -> void:
 		f.store_string(JSON.stringify(GameState.settings, "	"))
 
 
-## Bus volumes. Mouse sensitivity and exposure mode are read where they're used (player.gd, photo_camera.gd).
+## Bus volumes and anti-aliasing. Mouse sensitivity and exposure mode are read where they're used (player.gd, photo_camera.gd).
 func apply_settings() -> void:
+	get_tree().root.msaa_3d = Viewport.MSAA_4X if GameState.settings.anti_aliasing else Viewport.MSAA_DISABLED
 	for bus in BUSES:
 		var i := AudioServer.get_bus_index(bus)
 		if i >= 0:

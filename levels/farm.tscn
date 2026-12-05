@@ -91,10 +91,19 @@ size = Vector2(100, 100)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.75, 0.8, 0.85, 1)
+background_color = Color(0.5, 0.72, 0.95, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.9, 0.92, 1, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.1
+fog_enabled = true
+fog_light_color = Color(0.62, 0.77, 0.95, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.0
 
 [sub_resource type="StandardMaterial3D" id="soil_mat"]
 albedo_texture = ExtResource("d_0")
@@ -124,6 +133,11 @@ shape = SubResource("floor_shape")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")

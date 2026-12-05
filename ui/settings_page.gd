@@ -1,5 +1,5 @@
 extends RefCounted
-## Settings (T-370, PRD section 4): master / music / SFX volume, mouse sensitivity, exposure mode.
+## Settings (T-370, PRD section 4): master / music / SFX volume, mouse sensitivity, exposure mode, anti-aliasing.
 ## Each change applies and saves at once (SaveSystem: user://settings.json, kept across new games).
 ## Built into the main menu's card and the pause card: preload this script, then SettingsPage.build(parent, on_back).
 ## Music = the menu's track and the ambience beds (birds, crowds); SFX = steps, page turns, dialogue blips.
@@ -7,6 +7,7 @@ extends RefCounted
 const VOLUMES := [["Master volume", "master_volume"], ["Music and ambience", "music_volume"], ["Sound effects", "sfx_volume"]]
 const HOLD_TEXT := "Exposure: hold left-click"
 const TOGGLE_TEXT := "Exposure: click to start, click to stop"
+const AA_TEXT := "Smooth edges (anti-aliasing): %s"
 
 
 static func build(parent: Control, on_back: Callable) -> VBoxContainer:
@@ -21,6 +22,13 @@ static func build(parent: Control, on_back: Callable) -> VBoxContainer:
 		var toggle: bool = GameState.settings.exposure_mode != "toggle"
 		_change("exposure_mode", "toggle" if toggle else "hold")
 		mode.text = TOGGLE_TEXT if toggle else HOLD_TEXT)
+	PauseMenu.make_button(col, "", func(): pass)
+	var aa: Button = col.get_child(col.get_child_count() - 1)
+	aa.text = AA_TEXT % ("on" if GameState.settings.anti_aliasing else "off")
+	aa.pressed.connect(func():
+		var on: bool = not GameState.settings.anti_aliasing
+		_change("anti_aliasing", on)
+		aa.text = AA_TEXT % ("on" if on else "off"))
 	PauseMenu.make_button(col, "Back", on_back)
 	return col
 
