@@ -36,3 +36,7 @@ https://freesound.org/people/BenDrain/sounds/488064/ (Farm)
 https://freesound.org/people/Breviceps/sounds/456803/ (chicken)
 https://freesound.org/people/spurioustransients/sounds/513565/ (cow)
 https://freesound.org/people/satoristudios3/sounds/692900/ (sheep)
+
+## Sounds for Shutter and Timer
+https://freesound.org/people/jdaniel1999/sounds/376205/ (Shutter)
+https://freesound.org/people/keweldog/sounds/181148/ (Oven TImer)
