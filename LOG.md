@@ -2,6 +2,33 @@
 
 Newest entry first.
 
+## 2026-12-05 — Text pass applied to the game [Asher]
+- Asked: apply every change in TEXTS.md (tutorial, dialogue, quest log) to the game.
+- Tutorial: levels/opening_director.gd INTRO_PAGES (3) and METER_TEXT; characters/ondine.gd TUTORIAL (5).
+- Dialogue: all 13 data/dialogue/*.json rewritten from TEXTS.md (same keys; 385 lines, up from 301; speaker names mapped back to ids via speakers.json).
+- Quest log: opening goals and lines (opening_director.gd), ChapterDirector quest_title / done_title / hidden_text (bernard_square, market, farm .tscn), finale line (finale.gd), quest_text and request_text in jobs/*.tres.
+- Check: TEXTS.md rebuilt from the game files matches Asher's file (only the line count differed, now 394). game/chapter1_check.gd quest-title literals updated to the new goals.
+- Test (user's 00:32 save moved aside, restored, md5-verified): chapter1 PASS 71.1 s, chapter2 PASS 80.7 s, chapter3 PASS 94.0 s (its Margot check now reads the first after_photo line from chapter3.json instead of a copied string).
+- Web build re-exported; zips rebuilt.
+
+## 2026-12-05 — TEXTS.md: newlyweds' thank-you line to Jules [Asher]
+- Newlyweds "happy": "Thank you for your time, sir, we definitely loved it." now spoken by Jules (smiling) instead of Gaston (hands_out).
+
+## 2026-12-05 — Margot is a boy [Asher]
+- Asked: Asher confirmed Margot is a boy (matches his portrait); the PRD said "grandkid" and one "she".
+- TEXTS.md: Minou's "She says it draws" → "He", Bastien's "Thought she made it up" → "he". PRD opening step 5: "grandkid" → "grandson", "She decides" → "He decides". game/chapter1_check.gd comment "turn to her" → "him". No game dialogue referred to Margot as she.
+
+## 2026-12-05 — TEXTS.md: typo fixes in Asher's part [Asher]
+- Asked: fix the typos in Asher's rewritten section (tutorial cards through the Chapter 2 story).
+- Spelling and plain grammar slips only (e.g. "lonng", "a not under my bed", "Thank your", "Granpa", "unbelivable", "didn't drew", "People needs", "haven't came", "Did you spilled"); voice and slang kept ("I guess bro...", "gramp gramp", "Yuh uh"). A stray blank line in the Chapter 2 arrival removed. Lines left as written: Margot called "he" in the Chapter 2 arrival, and the newlyweds' "Thank you for your time, sir, we definitely loved it" spoken by Gaston.
+- Still only TEXTS.md; game files wait until Asher says the file is done.
+
+## 2026-12-05 — TEXTS.md: rewrite from Auntie Minou on, in Asher's style [Asher]
+- Asked: Asher rewrote TEXTS.md up to the end of the Chapter 2 story; copy that style for the rest (Minou, Bastien, the twins, Chapter 3 story, Mayor, Ondine, finale guests, quest log).
+- Style copied: casual modern voice; clients greet Gaston, notice the box, he explains it ("draws anything I point it at"), then they ask; "picture"/"draw" over "photo"; "..." beats; Gaston's old-man jokes and "kiddo"; Margot's "gramps"; failed hand-overs end on a short tip ("or maybe change the angle"); thank-you lines short and sincere.
+- Only TEXTS.md changed (Asher's part untouched, checked against the snapshot); the game files are not updated until Asher says the file is done. Same 137 sections, every speaker and mood exists in speakers.json.
+- Quest log: "photo" → "picture", "about 3 seconds" → "a few seconds" (matching Asher's tutorial edit); request_text lines rewritten too, still not shown in game.
+
 ## 2026-12-05 — TEXTS.md: quest log lines [Asher]
 - Asked: add the quest log lines to TEXTS.md.
 - New section 3: opening goals and lines in play order (opening_director.gd), chapter goals / done titles / the hidden "whole town" line (ChapterDirector exports in bernard_square, market, farm .tscn), the finale's "Everyone's still" line (finale.gd), and each client's "name: quest_text" (jobs/*.tres).

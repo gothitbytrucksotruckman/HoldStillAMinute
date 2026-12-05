@@ -95,7 +95,7 @@ func _run() -> void:
 	await _aim(spot, target)
 	await _photo(4.0)
 	_say("first photo scores %s" % _rounded(_cam.last_scores))
-	# first_photo, then Margot: the box lowering and the turn to her sit between the blocks, so keep going
+	# first_photo, then Margot: the box lowering and the turn to him sit between the blocks, so keep going
 	# until the director's last hint is up
 	for i in 10:
 		if QuestLog.title == "Head to town":
@@ -120,7 +120,7 @@ func _run() -> void:
 	await _wait_dialogue()
 	_check("arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
 	await _through()
-	_check("town quest", QuestLog.title.begins_with("Find three clients") and QuestLog.title.ends_with("(0/3)"), QuestLog.title)
+	_check("town quest", QuestLog.title.begins_with("Find three locals who want") and QuestLog.title.ends_with("(0/3)"), QuestLog.title)
 	_check("town reached", GameState.current_chapter == 1 and GameState.current_area == &"square",
 		"player at %s, unlocked %s" % [_player.global_position.snappedf(0.1), GameState.unlocked_chapters])
 
@@ -204,7 +204,7 @@ func _run2() -> void:
 	await _wait_dialogue()
 	_check("arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
 	await _through()
-	_check("quest (0/3)", QuestLog.title.begins_with("Find three more clients") and QuestLog.title.ends_with("(0/3)")
+	_check("quest (0/3)", QuestLog.title.begins_with("Find three more locals") and QuestLog.title.ends_with("(0/3)")
 		and GameState.current_chapter == 2, "'%s', chapter %d" % [QuestLog.title, GameState.current_chapter])
 	await _fps_at("market street", Vector3(0, 0, 27), Vector3(0, 1.6, 0))
 	await _fps_at("market green", Vector3(0, 0, -30), Vector3(0, 1.6, -45))
@@ -348,7 +348,7 @@ func _run2() -> void:
 	await _wait_dialogue()
 	_check("Day Three arrival line", DialogueManager.is_playing and QuestLog.title == "", "quest '%s'" % QuestLog.title)
 	await _through()
-	_check("Day Three quest", QuestLog.title == "Find three last clients at the festival (0/3)" and GameState.current_chapter == 3
+	_check("Day Three quest", QuestLog.title == "Find the last three pictures at the festival (0/3)" and GameState.current_chapter == 3
 		and GameState.current_area == &"festival", "'%s', chapter %d, area %s" % [QuestLog.title, GameState.current_chapter, GameState.current_area])
 	_finish()
 
@@ -369,7 +369,7 @@ func _run3() -> void:
 	DialogueManager.line_started.connect(func(i): heard.append(str(DialogueManager._lines[i].get("text", ""))))
 	await _wait_dialogue()
 	await _through()
-	_check("quest (0/3) with ???", QuestLog.title == "Find three last clients at the festival (0/3)"
+	_check("quest (0/3) with ???", QuestLog.title == "Find the last three pictures at the festival (0/3)"
 		and QuestLog.lines.size() == 1 and QuestLog.lines[0].text == "???", "'%s' %s" % [QuestLog.title, QuestLog.lines.map(func(l): return l.text)])
 	await _fps_at("festival stage", Vector3(6, 0, 35), Vector3(-5, 1.6, 35))
 
@@ -468,7 +468,7 @@ func _run3() -> void:
 	await _until(func(): return not shot.is_empty(), 600)
 	_check("3 s hold takes the final photo", shot.size() == 1 and shot[0] is Texture2D, "open %.1f s" % _cam.accumulator.open_time)
 	await _through()
-	_check("Margot after the photo", heard.has("Grandpa! You did it! The whole town, and not one ghost!"), "")
+	_check("Margot after the photo", heard.has(DialogueData.lines("res://data/dialogue/chapter3.json", "after_photo")[0].text), "")
 	if not await _arrive("res://ui/credits.tscn"):
 		_finish()
 		return

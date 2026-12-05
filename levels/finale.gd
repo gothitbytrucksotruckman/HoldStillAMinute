@@ -86,7 +86,7 @@ func all_calm() -> bool:
 func _on_guest_calmed() -> void:
 	if not all_calm():
 		return
-	QuestLog.set_line(&"town", "Everyone's still: hold the shutter on them for three seconds")
+	QuestLog.set_line(&"town", "Everyone's holding still: hold the shutter on them for a few seconds")
 	# After the last guest's own lines (they start in the same frame as calmed).
 	await get_tree().process_frame
 	while DialogueManager.is_playing:

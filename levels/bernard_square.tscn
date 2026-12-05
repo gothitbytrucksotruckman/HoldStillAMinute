@@ -1170,7 +1170,7 @@ texture = ExtResource("tex_margot")
 [node name="ChapterDirector" type="Node" parent="." unique_id=762338632 node_paths=PackedStringArray("end_scene")]
 script = ExtResource("12_director")
 clients = Array[StringName]([&"bernard", &"babette", &"newlyweds"])
-quest_title = "Find three clients to test out the magic box"
+quest_title = "Find three locals who want their picture drawn"
 done_title = "Day One done! The exhibition is in two days."
 intro_key = "arrive"
 next_area = &"market"
@@ -1183,11 +1183,11 @@ script = ExtResource("12_director")
 chapter = 3
 clients = Array[StringName]([&"mayor", &"ondine", &"town"])
 dialogue_file = "res://data/dialogue/chapter3.json"
-quest_title = "Find three last clients at the festival"
+quest_title = "Find the last three pictures at the festival"
 intro_key = "arrive"
 only_via_scene_flow = true
 hidden_client = &"town"
-hidden_text = "The whole town: one photo of everyone in the festival square"
+hidden_text = "The whole town: one picture of everyone in the festival square"
 
 [node name="Festival" type="Node3D" parent="." node_paths=PackedStringArray("sun", "world_environment")]
 script = ExtResource("fe_script")

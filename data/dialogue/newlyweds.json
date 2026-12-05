@@ -1,39 +1,49 @@
 {
 	"intro": [
-		{ "speaker": "jules", "mood": "hand_out", "text": "Um... excuse me, sir? Sorry. Are you the man with the picture box?" },
-		{ "speaker": "amelie", "text": "We were married this morning! We want a portrait, a real one, to hang over the fireplace!" },
-		{ "speaker": "jules", "text": "Amélie, darling... I think you have to stand still for it." },
+		{ "speaker": "jules", "mood": "hand_out", "text": "Amélie, you okay? You're not upset, right?" },
+		{ "speaker": "amelie", "text": "What? No! I'm very happy, it's just, I'm just too happy that I can't stop thinking about our future, hehe..." },
+		{ "speaker": "jules", "text": "Ah, hello, sir. Sorry, we were just enjoying the time together, were we bothering you?" },
+		{ "speaker": "gaston", "mood": "idle", "text": "Totally not, I was just wondering why she is shaking..." },
+		{ "speaker": "amelie", "text": "We were married this morning, y-you know? A little time spent together isn't going to hurt, right?" },
+		{ "speaker": "jules", "text": "Say, what is that thing you're carrying? It looks like you could put on a special show." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "It's a box that draws anything in seconds, by itself." },
+		{ "speaker": "jules", "text": "Huh, impressive... Never heard of such a thing before." },
+		{ "speaker": "jules", "mood": "hand_out", "text": "Do you mind using that box on us? I would like a picture of both of us together." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Of course not, just be still, you two, this thing smudges anything that is moving." },
+		{ "speaker": "jules", "mood": "hand_out", "text": "Amélie, darling... I think you have to stand still for it." },
 		{ "speaker": "amelie", "text": "I AM standing still! I'm just... very happy! Oh, look, a pigeon!" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Hmm. Jules is a rock. Amélie is a hummingbird." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "These two really are polar opposites, maybe there's a way to calm her down first?" }
 	],
 	"hint": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She keeps looking around the garden. Maybe there's something here that would make her stop and smile..." },
-		{ "speaker": "jules", "mood": "hand_out", "text": "She, um... she does love flowers. I saw one growing by the fence, near the garden wall." }
+		{ "speaker": "jules", "mood": "hand_out", "text": "She, um... she does love flowers. I saw one growing by the fence, maybe you can pluck one out." },
+		{ "speaker": "amelie", "text": "Blue flower, especially... They are... They are beautiful." }
 	],
 	"given": [
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "For me? Oh... it's beautiful." },
-		{ "speaker": "jules", "mood": "smiling", "text": "Look at that. Not a single wiggle." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Quick, before the hummingbird comes back. Hold still!" }
+		{ "speaker": "jules", "mood": "smiling", "text": "Well? This is your chance, sir." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Right, just hold that pose!" }
 	],
 	"happy": [
-		{ "speaker": "amelie", "mood": "holding_flower", "text": "That's us! That's really us! Jules, we're FOREVER!" },
-		{ "speaker": "jules", "mood": "smiling", "text": "Thank you, sir. Really. We'll hang it over the fireplace. Above the clock." }
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "I-it's actually us, it's beautiful. Jules, this is beautiful." },
+		{ "speaker": "jules", "mood": "smiling", "text": "I can see that, Amélie." },
+		{ "speaker": "jules", "mood": "smiling", "text": "Thank you for your time, sir, we definitely loved it." }
 	],
 	"after": [
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "Monsieur! We keep looking at it. Jules has looked at it nine times." },
-		{ "speaker": "jules", "mood": "smiling", "text": "Ten. Sorry. It's just... we look so calm. We've never looked calm in our lives." },
+		{ "speaker": "jules", "mood": "smiling", "text": "Make it ten, I'm just focused on how calm we are here... We've never looked calm in our lives." },
 		{ "speaker": "amelie", "mood": "holding_flower", "text": "When we're old and wrinkly, we'll still have this morning. Thank you." }
 	],
 	"unhappy": [
-		{ "speaker": "jules", "text": "It's... almost us. Sorry. Could we try again?" }
+		{ "speaker": "jules", "text": "It's... almost us. S-sorry, could we try again?" }
 	],
 	"unhappy_amelie_missing": [
 		{ "speaker": "amelie", "text": "Where am I?! I'm just a smudge next to Jules!" },
 		{ "speaker": "jules", "mood": "smiling", "text": "A very happy smudge, darling." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She has to stop wiggling first. Something to hold her attention, maybe." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She has to stop wiggling first. Something to hold her attention, maybe..." }
 	],
 	"unhappy_jules_missing": [
-		{ "speaker": "amelie", "text": "Jules! You moved! You NEVER move!" }
+		{ "speaker": "amelie", "text": "I have a bad feeling if my husband's not in the frame with me..." }
 	],
 	"unhappy_too_dark": [
 		{ "speaker": "jules", "text": "Is it night in the picture? We were married in the morning." },

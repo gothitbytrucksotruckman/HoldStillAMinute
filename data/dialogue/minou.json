@@ -1,44 +1,50 @@
 {
 	"intro": [
-		{ "speaker": "minou", "text": "Gaston! Gaston, darling! Have you seen my Biscuit? Of course you have, everyone has, she's magnificent." },
-		{ "speaker": "minou", "text": "Margot says your box makes pictures. I want one of Biscuit. Biscuit alone. Biscuit, nice and clear!" },
-		{ "speaker": "minou", "text": "None of these market people in it, mind. They'd only spoil her." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Biscuit never sits still. In the box she'll be a little cloud again..." }
+		{ "speaker": "minou", "text": "Gaston! Gaston, darling! Is that really you? You haven't come down to the market in ages!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Minou. Good to see you're still as loud as ever." },
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Loud? I'm cheerful, darling. There's a difference." },
+		{ "speaker": "minou", "text": "Now, Margot told the whole market about your box. He says it draws pictures all by itself!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "That kid really did tell everyone..." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Well, it's true. It draws anything I point it at." },
+		{ "speaker": "minou", "text": "Then point it at my Biscuit! I want a picture of her, nice and clear." },
+		{ "speaker": "minou", "text": "Just her, mind you. None of these market people walking about, they'd only spoil it." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Biscuit, huh?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Last time she came out as a little haze on my windowsill. That cat never sits still for anyone." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit only stops for one thing: food. The fish stall has a fish on its crate." },
-		{ "speaker": "gaston", "mood": "thinking", "text": "If I put it down on the street near Auntie Minou, Biscuit should sit and eat. Then a long shot, so the crowd smears away." }
+		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit only stops for one thing: food. I saw a fish on a crate at the fish stall." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "If I put it down on the street near Minou, she should sit and eat. Then I keep the box open long enough for the crowd to turn into haze." }
 	],
 	"happy": [
-		{ "speaker": "minou", "text": "Oh! OH! Look at her whiskers! Every single one!" },
-		{ "speaker": "minou", "text": "Biscuit, darling, you're going to be in an EXHIBITION." }
+		{ "speaker": "minou", "text": "Oh! OH! Gaston, look at her whiskers! I can count every single one!" },
+		{ "speaker": "minou", "text": "Biscuit, darling, you're going to be in an exhibition!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "She's quite the model when there's fish involved." }
 	],
 	"after": [
-		{ "speaker": "minou", "text": "Gaston, darling! I've shown Biscuit's picture to the baker, the fishmonger and the priest." },
-		{ "speaker": "minou", "mood": "head_scratch", "text": "Biscuit pretended not to care. But she's been sitting by it all morning. Admiring herself." },
-		{ "speaker": "minou", "text": "You've made a cat very vain, Gaston. Thank you!" }
+		{ "speaker": "minou", "text": "Gaston, darling! I've already shown Biscuit's picture to half the market." },
+		{ "speaker": "minou", "mood": "head_scratch", "text": "She pretends she doesn't care, but she keeps sitting right next to it. Thank you, really." }
 	],
 	"unhappy": [
-		{ "speaker": "minou", "mood": "head_scratch", "text": "Hmm. That isn't Biscuit's best side. She has only best sides. Try again." }
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Hmm... that isn't Biscuit's best side. Could you try again, darling?" }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "minou", "mood": "head_scratch", "text": "Why is it night? Biscuit doesn't go out at night. Well. She does. But not in pictures." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Why is it so dark? Did you draw her at night?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs more time." }
 	],
 	"unhappy_washed_out": [
-		{ "speaker": "minou", "text": "She's all washed out! Biscuit is not a cloud, Gaston. She is a CAT." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Not quite so long." }
+		{ "speaker": "minou", "text": "She's all white! Biscuit isn't a cloud, Gaston, she's a cat!" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Too long. I need to let go quicker." }
 	],
 	"unhappy_market_crowd_visible": [
-		{ "speaker": "minou", "mood": "head_scratch", "text": "Who is that person? Why are they standing in Biscuit's picture?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still in the crowd. A little longer and they'd have faded." }
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Who's that standing next to Biscuit? I didn't ask for strangers in my picture." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still in the crowd. I need to hold it longer, or maybe change the angle." }
 	],
 	"unhappy_biscuit_missing": [
-		{ "speaker": "minou", "text": "Lovely cobbles. Where is my cat?" },
+		{ "speaker": "minou", "text": "Lovely street, darling. But where's my cat?" },
 		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit wandered off. She needs a reason to stay put." }
 	],
 	"funny": [
-		{ "speaker": "minou", "text": "Biscuit is a GHOST! Gaston, what did you do to her?!" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She moved. She needs a reason to sit still. Something to eat, maybe." }
+		{ "speaker": "minou", "text": "Biscuit's see-through! Gaston, what did you do to my baby?!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She kept moving, just like the first time... Something to eat might keep her still." }
 	]
 }

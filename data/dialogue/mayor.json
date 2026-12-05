@@ -1,46 +1,48 @@
 {
 	"intro": [
 		{ "speaker": "mayor", "text": "Ahem. AHEM. Citizens! Friends! Voters!" },
-		{ "speaker": "gaston", "mood": "idle", "text": "Mayor Bouffant? Margot said you wanted a portrait." },
-		{ "speaker": "mayor", "text": "Ah, the box man. Yes! Me, at the height of my speech, the festival glowing behind me." },
-		{ "speaker": "mayor", "text": "Only me. Nobody in front. Not one head, not one hat. I will not be upstaged by a hat." },
-		{ "speaker": "mayor", "text": "I shall hold my speech pose. I have practised it. For years." },
-		{ "speaker": "gaston", "mood": "thinking", "text": "He'll hold still up there. The crowd won't. And it's getting dark..." }
+		{ "speaker": "gaston", "mood": "idle", "text": "Mayor Bouffant? Margot told me you wanted a picture." },
+		{ "speaker": "mayor", "text": "Ah, you must be the box man! Yes, yes! The whole town has been talking about you." },
+		{ "speaker": "mayor", "text": "I want a picture of me at the height of my speech, with the festival glowing behind me." },
+		{ "speaker": "mayor", "text": "Only me, mind you. Nobody in front. Not one head, not one hat. I will not be upstaged by a hat." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "A hat?" },
+		{ "speaker": "mayor", "text": "A HAT." },
+		{ "speaker": "mayor", "text": "Don't worry about me, I shall hold my speech pose. I've practised it for years." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "He'll stay still up there, but the crowd won't... and it's getting dark too." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "People keep walking between me and the stage. If they keep moving, a long exposure should wash them out." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "It's dusk, too. The box will want more time than it did in daylight." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "People keep walking between me and the stage. If they keep moving, holding the box open longer should turn them into haze." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "It's getting dark too. The box will need more time than it did in daylight." }
 	],
 	"happy": [
-		{ "speaker": "mayor", "text": "Splendid! Me, the stage, the lights. Not a single hat. This goes in the town hall." },
-		{ "speaker": "mayor", "text": "Bigger than the bronze fellow's, of course." }
+		{ "speaker": "mayor", "text": "Splendid! Me, the stage, the lights, and not a single hat!" },
+		{ "speaker": "mayor", "text": "This is going straight into the town hall. Bigger than the bronze fellow's, of course." }
 	],
 	"after": [
-		{ "speaker": "mayor", "text": "Ah! The box man! The town's finest artist, after me!" },
-		{ "speaker": "mayor", "text": "I have shown the portrait to the whole council. Twice. Some of them twice more." },
-		{ "speaker": "mayor", "text": "I'll put your name on a little plaque under it. Very small letters. My name, very big." }
+		{ "speaker": "mayor", "text": "Ah, the box man! The finest artist in town, after me, of course!" },
+		{ "speaker": "mayor", "text": "I've shown the picture to the whole council. Twice. Thank you, Monsieur Gaston, truly." }
 	],
 	"unhappy": [
-		{ "speaker": "mayor", "text": "No, no. This won't do. A mayor deserves better. Again!" }
+		{ "speaker": "mayor", "text": "No, no, this won't do. A mayor deserves better. Again!" }
 	],
 	"unhappy_too_dark": [
 		{ "speaker": "mayor", "text": "Is that me, or a chimney at midnight?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick for this light. The evening needs a longer exposure." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick for this light. The evening needs more time." }
 	],
 	"unhappy_washed_out": [
-		{ "speaker": "mayor", "text": "I'm all... white. Like a ghost at noon. Do I look ill to you?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Even at dusk the plate can drown." }
+		{ "speaker": "mayor", "text": "I'm all white! Do I look ill to you?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Too long. Even at night, the box can take in too much." }
 	],
 	"unhappy_festival_crowd_visible": [
-		{ "speaker": "mayor", "text": "Who is THAT standing in front of me? Upstaged! In my own speech!" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stopped right in the shot. They have to keep walking for the plate to lose them." }
+		{ "speaker": "mayor", "text": "Who is THAT standing in front of me? Upstaged! At my own speech!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stopped right in the frame. They need to keep walking, or maybe I can change the angle." }
 	],
 	"unhappy_mayor_missing": [
-		{ "speaker": "mayor", "text": "A fine stage. A fine crowd. And where, precisely, is the Mayor?" }
+		{ "speaker": "mayor", "text": "A fine stage. A fine crowd. And where, exactly, is the Mayor?" }
 	],
 	"funny": [
 		{ "speaker": "mayor", "text": "Why am I see-through?! People will say I have no substance!" },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you wave at someone, mid-speech?" },
-		{ "speaker": "mayor", "text": "...A voter. One must wave at voters." }
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you wave at someone in the middle of your speech?" },
+		{ "speaker": "mayor", "text": "...A voter. One must always wave at voters." }
 	]
 }

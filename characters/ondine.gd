@@ -11,9 +11,9 @@ extends "res://characters/client.gd"
 const TUTORIAL := [
 	["res://art/tutorial/double_1.png", "Ondine wants to be in one picture twice. The box can do it: two moments on the same plate."],
 	["res://art/tutorial/double_2.png", "Raise the box and hold left-click while she holds her first pose. Let go as soon as she starts to twirl."],
-	["res://art/tutorial/double_3.png", "Now the plate waits for more (\"E  Develop  (left-click adds more)\"). Don't press E yet, and keep the box raised: lowering it develops the plate too."],
-	["res://art/tutorial/double_4.png", "When she stops in her second pose, hold left-click again. Both holds add up on one plate, so aim for \"good\" in total."],
-	["res://art/tutorial/double_5.png", "Then press E to develop and peek. Two Ondines, one plate: hand it to her with F."],
+	["res://art/tutorial/double_3.png", "Once that's done, don't press E yet, and keep the box raised: lowering it develops the plate too."],
+	["res://art/tutorial/double_4.png", "When she stops in her second pose, hold left-click again."],
+	["res://art/tutorial/double_5.png", "When you're done, press E to develop and peek, and see the result."],
 ]
 
 enum Step { POSE_ONE, TO_TWO, POSE_TWO, TO_ONE }
