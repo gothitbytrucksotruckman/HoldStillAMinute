@@ -43,7 +43,7 @@ func _ready() -> void:
 	var vs := get_viewport_rect().size # this Control isn't laid out yet in _ready
 	var k := vs.y / 1080.0
 	_text = Label.new()
-	_text.text = credits_text()
+	_text.text = credits_text("Thank You For Playing!")
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.add_theme_color_override("font_color", PAPER)
@@ -104,19 +104,21 @@ func _input(event: InputEvent) -> void:
 		SceneFlow.go_to_scene(ProjectSettings.get_setting("application/run/main_scene"))
 
 
-## CREDITS.md as plain lines: "# " is the title, "## " a heading; ends with the thanks.
-static func credits_text() -> String:
+## CREDITS.md as plain lines: "# " becomes `title`, "## " a heading, "### " a name; ends with the thanks.
+static func credits_text(title: String) -> String:
 	var out := PackedStringArray()
 	var f := FileAccess.open(SOURCE, FileAccess.READ)
 	if f:
 		for raw in f.get_as_text().split("\n"):
 			var l := raw.strip_edges()
 			if l.begins_with("# "):
-				out.append(l.substr(2).replace("CREDITS — ", "").replace("CREDITS - ", "").to_upper())
+				out.append(title)
 				out.append("")
 			elif l.begins_with("## "):
 				out.append("")
 				out.append(l.substr(3).to_upper())
+			elif l.begins_with("### "):
+				out.append(l.substr(4))
 			else:
 				out.append(l)
 	out.append_array(["", "", "", "Thanks for playing!"])

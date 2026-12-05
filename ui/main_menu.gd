@@ -311,7 +311,7 @@ func _build_ui() -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	credits.add_child(scroll)
 	var text := Label.new()
-	text.text = Credits.credits_text()
+	text.text = Credits.credits_text("CREDITS")
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size.x = 310

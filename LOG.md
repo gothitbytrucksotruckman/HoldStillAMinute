@@ -2,6 +2,26 @@
 
 Newest entry first.
 
+## 2026-12-05 — Credits: team roles on top; new titles [Asher]
+- CREDITS.md: team credits added at the very top, before the 3D models: Project Leader (Rangga); Programmer (Rangga, Asher, ReymonT); 2D Assets Illustrator (Rangga); Audio Assets (Yuristan); Tester (Asher, ReymonT, Salman); Video Clipper (Salman); Itch.io Page Builder (Asher, ReymonT, Salman). Written as "## Role" / "### Name", as the user gave them.
+- ui/credits.gd: credits_text(title) takes the title shown in place of CREDITS.md's "# " line; "### " lines show as plain names. The end credits scene passes "Thank You For Playing!" (was the game title). It still ends on "Thanks for playing!".
+- ui/main_menu.gd: the title screen's Credits page passes "CREDITS".
+- Checked by screenshots: title screen Credits page, and the end credits scrolling (title, then the roles, then the rest).
+- Test (the user's 17:48 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS (credits scroll to the end, ends on thanks). Web export rebuilt (new credits in the pck checked), both zips rebuilt.
+
+## 2026-12-05 — Credits: 3D models as names and websites only [Asher]
+- Asked: the credits' 3D section should list just the names and websites (Quaternius, Kenney).
+- CREDITS.md (also what the credits screen scrolls): 3D models now Quaternius - https://quaternius.com, Kenney - https://www.kenney.nl, CreativeTrio - https://poly.pizza, Poly by Google - https://poly.pizza (Scarecrow, CC BY 3.0, license link).
+- The scarecrow keeps its title and license: CC BY 3.0 requires attribution with the license. The others are CC0 (no attribution needed).
+- The full list it replaced, kept here as the record of which models came from where:
+  - Quaternius (CC0) - https://quaternius.com
+  - Kenney (CC0) - https://www.kenney.nl (Retro Fantasy Kit, Retro Textures Fantasy)
+  - Cottage by CreativeTrio (CC0) - Poly Pizza, https://poly.pizza/m/YDGLLT0emC
+  - Scarecrow by Poly by Google (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/) - Poly Pizza, https://poly.pizza/m/7qFs_DjjuVp
+  - Quaternius models via Poly Pizza (CC0): Barn, Market Stand (x2), Silo House, Pumpkin, Bush with Flowers, Flower Bushes, Pebble Round (x2), Dock
+  - Stairs by Kenney (CC0) - Poly Pizza, https://poly.pizza/m/lZFtRSTeKR
+- Test (the user's 17:48 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s (credits scroll to the end, ends on thanks). Web export rebuilt (CREDITS.md in the pck checked), both zips rebuilt.
+
 ## 2026-12-05 — Festival: brighter lamps by the item crates [Asher]
 - Asked: the croissant and cupcake crates are too dark at the festival; the user moved two lamps up front (levels/bernard_square.tscn: Props/Lamp_6 -> (11.3, 0, 29.1), Props/Lamp_8 -> (11.0, 0, 40.1)) and wants them clearly lit.
 - levels/festival_only.gd: new exports item_lamps, item_lamp_energy 10.0, item_lamp_range 6.0. Lamps in item_lamps get that light instead of the street lamps' 2.6 / 7 m (also lit if not in `lamps`).

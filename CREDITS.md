@@ -1,12 +1,37 @@
 # CREDITS — Hold Still A Minute!
 
+## Project Leader
+### Rangga
+
+## Programmer
+### Rangga
+### Asher
+### ReymonT
+
+## 2D Assets Illustrator
+### Rangga
+
+## Audio Assets
+### Yuristan
+
+## Tester
+### Asher
+### ReymonT
+### Salman
+
+## Video Clipper
+### Salman
+
+## Itch.io Page Builder
+### Asher
+### ReymonT
+### Salman
+
 ## 3D models
-Quaternius (CC0) - https://quaternius.com
-Kenney (CC0) - https://www.kenney.nl (Retro Fantasy Kit, Retro Textures Fantasy)
-Cottage by CreativeTrio (CC0) - Poly Pizza, https://poly.pizza/m/YDGLLT0emC
-Scarecrow by Poly by Google (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/) - Poly Pizza, https://poly.pizza/m/7qFs_DjjuVp
-Quaternius models via Poly Pizza (CC0): Barn, Market Stand (x2), Silo House, Pumpkin, Bush with Flowers, Flower Bushes, Pebble Round (x2), Dock
-Stairs by Kenney (CC0) - Poly Pizza, https://poly.pizza/m/lZFtRSTeKR
+Quaternius - https://quaternius.com
+Kenney - https://www.kenney.nl
+CreativeTrio - https://poly.pizza
+Poly by Google - https://poly.pizza (Scarecrow, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/)
 
 ## Wind Audio
 https://freesound.org/people/Borgory/sounds/751473/
