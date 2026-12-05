@@ -17,6 +17,7 @@ var _player: Node3D
 var _cam: Node
 var _fails := 0
 var _tag := "CH1"
+var _sounds_checked := false
 
 
 func _ready() -> void:
@@ -682,9 +683,13 @@ func _photo(seconds: float) -> void:
 	_cam.set_raised(true)
 	await _frames(25)
 	_cam._open_shutter()
+	var ticking: bool = _cam._tick.playing
 	while _cam.accumulator.open_time < seconds:
 		await get_tree().process_frame
 	_cam._close_shutter()
+	if not _sounds_checked: # the oven timer ticks (looping) while open; the shutter clicks on close
+		_sounds_checked = true
+		_check("box sounds", ticking and not _cam._tick.playing and _cam._shutter.playing and (_cam._tick.stream as AudioStreamMP3).loop, "")
 	await _frames(4)
 	_cam.set_raised(false)
 	await _frames(25)

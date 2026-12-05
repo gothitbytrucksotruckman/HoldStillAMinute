@@ -23,6 +23,8 @@ signal peek_opened
 @export var view_camera: Camera3D # the player's eye; zooms in slightly while raised
 @export var raise_time := 0.2 # seconds for the hole to close in/open out
 @export var raised_fov_scale := 0.87 # looking from inside the box sits a little further back: ~75° -> ~65°
+@export var tick_db := 6.0 # the oven timer is quiet (RMS -50 dB): this puts it level with the footsteps
+@export var shutter_db := -8.0 # the click, a bit above the footsteps (player.tscn plays those at -16 dB)
 
 var raised := false
 var exposing := false
@@ -40,6 +42,9 @@ var waiting := false # double exposure: a plate exposed but not developed yet
 const DOUBLE_EXPOSURE_CHAPTER := 3
 const PEEK_LABEL := "Peek at the photo"
 const WAIT_LABEL := "Develop  (left-click adds more)"
+const TICK := preload("res://audio/Oven Timer.mp3") # the team's sounds: ticks while the shutter is open (loops on import)
+const SHUTTER := preload("res://audio/Shutter Camera.mp3") # and clicks when it closes, the picture taken
+const SHUTTER_START := 0.27 # the file has ~0.28 s of silence before the click
 
 @onready var photo_view: SubViewport = $PhotoView
 @onready var accumulator: SubViewport = $Accumulator
@@ -54,6 +59,8 @@ const WAIT_LABEL := "Develop  (left-click adds more)"
 var _developing := false # the one frame between closing the shutter and the photo being copied out
 var _normal_fov := 75.0
 var _tween: Tween
+var _tick: AudioStreamPlayer
+var _shutter: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -65,6 +72,8 @@ func _ready() -> void:
 	if band == null:
 		band = ExposureBand.new()
 	_peek.closed.connect(_on_peek_closed)
+	_tick = _sfx(TICK, tick_db)
+	_shutter = _sfx(SHUTTER, shutter_db)
 	_normal_fov = view_camera.fov
 	_viewfinder.visible = false
 	_viewfinder.raise_t = 0.0
@@ -166,6 +175,7 @@ func _open_shutter() -> void:
 		scorer.begin()
 	_viewfinder.exposing = true
 	_viewfinder.open_time = accumulator.open_time
+	_tick.play()
 	exposure_started.emit()
 
 
@@ -175,6 +185,8 @@ func _close_shutter() -> void:
 	scorer.stop()
 	last_scores = scorer.results()
 	_viewfinder.exposing = false
+	_tick.stop()
+	_shutter.play(SHUTTER_START)
 	exposure_finished.emit(accumulator.open_time)
 	if GameState.current_chapter >= DOUBLE_EXPOSURE_CHAPTER:
 		waiting = true
@@ -182,6 +194,15 @@ func _close_shutter() -> void:
 		_prompt.pending = true
 		return
 	develop(accumulator.open_time)
+
+
+func _sfx(stream: AudioStream, db: float) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = db
+	p.bus = &"SFX"
+	add_child(p)
+	return p
 
 
 ## Develops a waiting double-exposure plate (E, or lowering the box).

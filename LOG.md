@@ -2,6 +2,16 @@
 
 Newest entry first.
 
+## 2026-12-05 — Box sounds: oven timer while exposing, shutter click on the photo [Asher]
+- The team added audio/Oven Timer.mp3 (6.24 s steady ticking, no ring at the end) and audio/Shutter Camera.mp3 (0.81 s, the click starts ~0.28 s in).
+- Oven Timer.mp3.import: loop=true, so it ticks for as long as the shutter is held.
+- camera/photo_camera.gd: two players on the SFX bus. _open_shutter starts the tick; _close_shutter stops it and plays the click from 0.27 s (skips the silence, so it clicks the moment the picture is taken). Double exposure: each open ticks, each close clicks. Lowering the box mid-exposure also clicks.
+- Levels (measured RMS): oven timer -50 dB, so tick_db +6 puts it level with the footsteps (-28 dB files at -16 dB); shutter_db -8, a bit above the footsteps.
+- ui/main_menu.gd: its own empty shutter_sound slot (waiting for this sound) removed; the title intro's long exposure now ticks and clicks through the box itself.
+- game/chapter1_check.gd: new check "box sounds" (ticking while open, looping; stopped and clicked on close).
+- Test (the user's 17:48 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter2 PASS 79.5 s, chapter3 PASS 110.1 s; title intro runs. Web export rebuilt, both zips rebuilt.
+- Not done: CREDITS.md audio sections are the team's; the two new sounds aren't listed there yet.
+
 ## 2026-12-05 — Credits: team roles on top; new titles [Asher]
 - CREDITS.md: team credits added at the very top, before the 3D models: Project Leader (Rangga); Programmer (Rangga, Asher, ReymonT); 2D Assets Illustrator (Rangga); Audio Assets (Yuristan); Tester (Asher, ReymonT, Salman); Video Clipper (Salman); Itch.io Page Builder (Asher, ReymonT, Salman). Written as "## Role" / "### Name", as the user gave them.
 - ui/credits.gd: credits_text(title) takes the title shown in place of CREDITS.md's "# " line; "### " lines show as plain names. The end credits scene passes "Thank You For Playing!" (was the game title). It still ends on "Thanks for playing!".

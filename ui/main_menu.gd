@@ -39,8 +39,6 @@ const CHAPTERS := [
 @export var drift_speed := 2.0
 @export var exposure_time := 4.0 # inside the default band (2-6 s): a well-exposed photo
 @export var photo_hold := 2.5 # seconds the developed photo and title stay before the live scene returns
-@export var shutter_sound: AudioStream # empty until the team adds a shutter click (Asher: no stand-in)
-
 static var _intro_played := false # the title intro plays once per launch
 
 var _skipped := false
@@ -48,7 +46,6 @@ var _crane_tween: Tween
 var _photo_cam: Node
 var _overlay: TextureRect
 var _title: Label
-var _click: AudioStreamPlayer
 
 var _rest: Transform3D
 var _drift := Vector2.ZERO
@@ -126,10 +123,6 @@ func _intro() -> void:
 	_photo_cam.view_camera = camera
 	add_child(_photo_cam)
 	_photo_cam.get_node("HUD").visible = false # only its renderer is used
-	_click = AudioStreamPlayer.new()
-	_click.stream = shutter_sound
-	_click.bus = &"SFX"
-	add_child(_click)
 	# 1. From high above, looking down at the box, down to the rest spot.
 	var start := Transform3D(Basis(), _rest.origin + Vector3.UP * crane_height)
 	start = start.looking_at(box_position, Vector3.FORWARD) # straight down, "up" toward the forest
@@ -138,14 +131,12 @@ func _intro() -> void:
 	await _crane_tween.finished
 	# 2. The long exposure.
 	if not _skipped:
-		_shutter_click()
-		_photo_cam._open_shutter()
+		_photo_cam._open_shutter() # the box ticks while open and clicks when it closes (photo_camera.gd)
 		# The plate's own open time, not the clock: a slow frame rate (the web) would under-expose it.
 		while not _skipped and _photo_cam.accumulator.open_time < exposure_time:
 			await get_tree().process_frame
 	if not _skipped:
 		_photo_cam._close_shutter()
-		_shutter_click()
 		if _photo_cam.waiting: # a Day Three save: the box keeps plates waiting (double exposure)
 			_photo_cam.finish_plate()
 		var got: Array = await _photo_cam.photo_kept
@@ -175,11 +166,6 @@ func _wait(seconds: float) -> void:
 	var end := Time.get_ticks_msec() + int(seconds * 1000.0)
 	while not _skipped and Time.get_ticks_msec() < end:
 		await get_tree().process_frame
-
-
-func _shutter_click() -> void:
-	if _click.stream:
-		_click.play()
 
 
 func _process(delta: float) -> void:
