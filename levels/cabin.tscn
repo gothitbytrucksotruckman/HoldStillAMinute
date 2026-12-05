@@ -1040,8 +1040,8 @@ walk_max = 600.0
 start_offset = 0.1
 
 [node name="Sprite3D" type="Sprite3D" parent="Biscuit" unique_id=399706867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.211, 0)
-pixel_size = 0.0003597
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.246, 0)
+pixel_size = 0.000375
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("6_biscuit")

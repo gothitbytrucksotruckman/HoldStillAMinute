@@ -75,11 +75,15 @@
 	},
 	"ondine": {
 		"name": "Ondine",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/ondine/idle.png"
+		}
 	},
 	"mayor": {
 		"name": "Mayor Bouffant",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/mayor/idle.png"
+		}
 	},
 	"bernard": {
 		"name": "Bernard the Bronze",

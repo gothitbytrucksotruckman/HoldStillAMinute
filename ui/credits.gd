@@ -8,12 +8,15 @@ extends Control
 
 const SOURCE := "res://CREDITS.md"
 const PAPER := Color("#E7E7E7")
+const MUSIC := preload("res://audio/GameplayProbsAudio.mp3") # the team's credits track (Asher)
 
 static var photo: Texture2D # set by the finale before the fade
 
 @export var photo_time := 4.0 # seconds the photo shows alone
 @export var dim_to := 0.3
 @export var scroll_speed := 70.0 # pixels a second at 1080p
+@export var music_db := -2.0 # measured 2.2 dB louder (RMS) than the menu track, which plays at 0 dB
+@export var music_fade := 2.0
 
 var done := false # read by tests
 
@@ -70,11 +73,25 @@ func _play() -> void:
 	var k := vs.y / 1080.0
 	var line := _text.get_line_height()
 	var end_y := vs.y * 0.5 - _text.size.y + line # "Thanks for playing!" stops in the middle
+	_start_music()
 	var t := create_tween()
 	t.tween_property(_text, "position:y", end_y, (_text.position.y - end_y) / (scroll_speed * k))
 	await t.finished
 	done = true
 	_again.show()
+
+
+## The credits track fades in as the text starts to roll, on the Music bus like the menu track.
+func _start_music() -> void:
+	var track: AudioStreamMP3 = MUSIC.duplicate()
+	track.loop = true # in case the credits outlast it
+	var music := AudioStreamPlayer.new()
+	music.stream = track
+	music.bus = &"Music"
+	music.volume_db = -80.0
+	add_child(music)
+	music.play()
+	create_tween().tween_property(music, "volume_db", music_db, music_fade)
 
 
 func _input(event: InputEvent) -> void:

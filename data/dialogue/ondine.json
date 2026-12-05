@@ -1,11 +1,11 @@
 {
 	"intro": [
-		{ "speaker": "ondine", "text": "La la la... oh! Hello there! Are you here for the dancing?" },
+		{ "speaker": "ondine", "text": "You're staring. If you came for the dancing, it starts when it starts." },
 		{ "speaker": "gaston", "mood": "idle", "text": "Not really, I'm here to draw pictures with this box." },
-		{ "speaker": "ondine", "text": "A box that draws pictures? Oh, how lovely! Then draw me!" },
-		{ "speaker": "ondine", "text": "No, wait... draw me TWICE! In one picture!" },
+		{ "speaker": "ondine", "text": "A box that draws pictures. Hm. Then draw me." },
+		{ "speaker": "ondine", "text": "Twice. In one picture." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Twice?" },
-		{ "speaker": "ondine", "text": "My first pose here, my second pose over there. And all the twirling in between... nobody needs to see that part." },
+		{ "speaker": "ondine", "text": "First pose here. Second pose over there. The twirling in between is just getting there. Nobody needs to see it." },
 		{ "speaker": "gaston", "mood": "thinking", "text": "She holds still in each pose, then spins across... Maybe the box can wait for both of them." }
 	],
 	"hint": [
@@ -13,34 +13,35 @@
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "If I keep it open through the twirl, it's all gonna turn into a smudge." }
 	],
 	"happy": [
-		{ "speaker": "ondine", "text": "Two of me! Look at us, we're a duet!" },
-		{ "speaker": "ondine", "text": "I'll dance at your exhibition tomorrow. Both of me will!" }
+		{ "speaker": "ondine", "text": "Two of me. ...A duet. Good." },
+		{ "speaker": "ondine", "text": "I'll dance at your exhibition tomorrow. Don't be late." }
 	],
 	"after": [
-		{ "speaker": "ondine", "text": "La la la... oh, it's the box man!" },
-		{ "speaker": "ondine", "text": "I keep looking at the picture, and I still can't believe there are two of me in it. Thank you, really!" }
+		{ "speaker": "ondine", "text": "The box man." },
+		{ "speaker": "ondine", "text": "I looked at the picture again. Eleven times. That's a normal number." },
+		{ "speaker": "ondine", "text": "...Thank you." }
 	],
 	"unhappy": [
-		{ "speaker": "ondine", "text": "Hmm, no. That's not the dance I danced. Again!" }
+		{ "speaker": "ondine", "text": "No. That's not the dance I danced. Again." }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "ondine", "text": "Am I dancing in a cupboard? It's so dark!" },
+		{ "speaker": "ondine", "text": "It's black. I don't dance in cupboards." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. Both poses together need more time." }
 	],
 	"unhappy_washed_out": [
-		{ "speaker": "ondine", "text": "Everything's white! Did I dance into a cloud?" },
+		{ "speaker": "ondine", "text": "It's all white. I'm not a cloud." },
 		{ "speaker": "gaston", "mood": "thinking", "text": "Too long. I should only open the box while she holds a pose." }
 	],
 	"unhappy_ondine_pose1_missing": [
-		{ "speaker": "ondine", "text": "Only once? Where's my first pose? The pretty one, at the start!" }
+		{ "speaker": "ondine", "text": "Only once. Where's my first pose? It was the better one." }
 	],
 	"unhappy_ondine_pose2_missing": [
-		{ "speaker": "ondine", "text": "Only once? I said TWICE! Where's my second pose?" },
+		{ "speaker": "ondine", "text": "Only once. I said twice." },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Right. Let go while she twirls, then hold again when she stops." }
 	],
 	"funny": [
-		{ "speaker": "ondine", "text": "Why am I see-through?! I'm a ghost! A dancing ghost!" },
-		{ "speaker": "ondine", "text": "...Actually, that's kind of lovely. But no. Again!" },
+		{ "speaker": "ondine", "text": "I'm see-through. A dancing ghost." },
+		{ "speaker": "ondine", "text": "...I'd keep it. Quietly. But no. Again." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "The twirl got into the picture. Only the poses, not the spinning." }
 	]
 }

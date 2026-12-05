@@ -1,10 +1,8 @@
 # All game text
 
 Every tutorial card, dialogue line and quest log line in the game, in story order (title screen and credits left out).
-Generated from the source files; edit the files listed under each heading, not this list. 394 tutorial and dialogue lines.
+Generated from the source files; edit the files listed under each heading, not this list. 395 tutorial and dialogue lines.
 Format: **Speaker** *(mood)*: text. No mood = the speaker's first portrait. ⚠ = something to look at.
-
-⚠ Mayor Bouffant and Ondine have no portrait art in speakers.json yet, so all their lines show without a picture.
 
 ## 1. Tutorial cards
 
@@ -570,12 +568,12 @@ Client keys: intro → hint → (given) → happy / unhappy_* / funny on hand-ov
 ### Ondine (`data/dialogue/ondine.json`)
 
 #### `intro` — first talk, starts the job
-- **Ondine**: La la la... oh! Hello there! Are you here for the dancing?
+- **Ondine**: You're staring. If you came for the dancing, it starts when it starts.
 - **Gaston** *(idle)*: Not really, I'm here to draw pictures with this box.
-- **Ondine**: A box that draws pictures? Oh, how lovely! Then draw me!
-- **Ondine**: No, wait... draw me TWICE! In one picture!
+- **Ondine**: A box that draws pictures. Hm. Then draw me.
+- **Ondine**: Twice. In one picture.
 - **Gaston** *(hands_crossed)*: Twice?
-- **Ondine**: My first pose here, my second pose over there. And all the twirling in between... nobody needs to see that part.
+- **Ondine**: First pose here. Second pose over there. The twirling in between is just getting there. Nobody needs to see it.
 - **Gaston** *(thinking)*: She holds still in each pose, then spins across... Maybe the box can wait for both of them.
 
 #### `hint` — talking again before the photo is right
@@ -583,34 +581,35 @@ Client keys: intro → hint → (given) → happy / unhappy_* / funny on hand-ov
 - **Gaston** *(hands_crossed)*: If I keep it open through the twirl, it's all gonna turn into a smudge.
 
 #### `happy` — hand-over: good photo
-- **Ondine**: Two of me! Look at us, we're a duet!
-- **Ondine**: I'll dance at your exhibition tomorrow. Both of me will!
+- **Ondine**: Two of me. ...A duet. Good.
+- **Ondine**: I'll dance at your exhibition tomorrow. Don't be late.
 
 #### `after` — talking again after the good photo
-- **Ondine**: La la la... oh, it's the box man!
-- **Ondine**: I keep looking at the picture, and I still can't believe there are two of me in it. Thank you, really!
+- **Ondine**: The box man.
+- **Ondine**: I looked at the picture again. Eleven times. That's a normal number.
+- **Ondine**: ...Thank you.
 
 #### `unhappy` — hand-over: bad photo (generic)
-- **Ondine**: Hmm, no. That's not the dance I danced. Again!
+- **Ondine**: No. That's not the dance I danced. Again.
 
 #### `unhappy_too_dark` — hand-over: photo too dark
-- **Ondine**: Am I dancing in a cupboard? It's so dark!
+- **Ondine**: It's black. I don't dance in cupboards.
 - **Gaston** *(hands_crossed)*: Too quick. Both poses together need more time.
 
 #### `unhappy_washed_out` — hand-over: photo washed out
-- **Ondine**: Everything's white! Did I dance into a cloud?
+- **Ondine**: It's all white. I'm not a cloud.
 - **Gaston** *(thinking)*: Too long. I should only open the box while she holds a pose.
 
 #### `unhappy_ondine_pose1_missing` — hand-over: ondine_pose1 not in the photo
-- **Ondine**: Only once? Where's my first pose? The pretty one, at the start!
+- **Ondine**: Only once. Where's my first pose? It was the better one.
 
 #### `unhappy_ondine_pose2_missing` — hand-over: ondine_pose2 not in the photo
-- **Ondine**: Only once? I said TWICE! Where's my second pose?
+- **Ondine**: Only once. I said twice.
 - **Gaston** *(hands_out)*: Right. Let go while she twirls, then hold again when she stops.
 
 #### `funny` — hand-over: subject came out see-through
-- **Ondine**: Why am I see-through?! I'm a ghost! A dancing ghost!
-- **Ondine**: ...Actually, that's kind of lovely. But no. Again!
+- **Ondine**: I'm see-through. A dancing ghost.
+- **Ondine**: ...I'd keep it. Quietly. But no. Again.
 - **Gaston** *(hands_crossed)*: The twirl got into the picture. Only the poses, not the spinning.
 
 ### Finale guests (`data/dialogue/finale.json`)
@@ -716,14 +715,14 @@ Per guest: `<name>` while fidgeting, `<name>_calm` the moment they calm down, `<
 - **Mayor Bouffant**: Frozen mid-word. Like a true leader.
 
 #### `ondine` — fidgeting
-- **Ondine**: Music, lights, a crowd... I can't stop twirling!
+- **Ondine**: Music. Lights. A crowd. I'm not twirling. My feet are.
 
 #### `ondine_calm` — just calmed
 - **Gaston** *(hands_out)*: Your second pose, Ondine. Hold it for me?
-- **Ondine**: For you, monsieur? Just this once.
+- **Ondine**: For you. Once.
 
 #### `ondine_still` — talking again once calm
-- **Ondine**: Holding... beautifully.
+- **Ondine**: Holding. ...Beautifully, if you were wondering.
 
 ## 3. Quest log
 

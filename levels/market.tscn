@@ -774,8 +774,8 @@ lure_items = Array[StringName]([&"fish"])
 eat_time = 12.0
 
 [node name="Sprite3D" type="Sprite3D" parent="Biscuit" unique_id=1848630057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.211, 0)
-pixel_size = 0.0003597
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.246, 0)
+pixel_size = 0.000375
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_44")

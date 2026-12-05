@@ -2,6 +2,47 @@
 
 Newest entry first.
 
+## 2026-12-05 — Tutorial pictures re-rendered with the finished sprites [Asher]
+- Asked: the tutorial pictures still show the unfinished sprites; renew them.
+- Opening (art/tutorial/raise.png, photo.png, peek.png): showed the old sketch Biscuit. The script that made them was a throwaway, so there is now tools/render_opening_tutorial.gd (cabin, box picked up, raised at the dresser with Biscuit beside the cactus, a 4 s photo, the peek with the box lowered). photo.png keeps its frame and arrow; only the two pictures inside are replaced.
+- Double exposure (art/tutorial/double_1..5.png): showed Ondine as the pink crowd placeholder. Re-ran tools/render_double_exposure_tutorial.gd, as its header asked once her art was in.
+- Both renderers report PASS (box picked up, the cactus photo good; Ondine's job started, her plate HAPPY). All 8 pictures looked over. Old pictures backed up in the session scratchpad.
+- The user's 12:34 save was moved aside for the renders, then restored and md5-verified.
+- Web build re-exported; zips rebuilt.
+
+## 2026-12-05 — Credits music: GameplayProbsAudio [Asher]
+- Asked: play audio/GameplayProbsAudio.mp3 when the credits start rolling.
+- ui/credits.gd: _start_music() runs as the text starts to scroll (after the photo shows and dims). The track fades in over 2 s to -2 dB on the Music bus, so the music volume setting applies, and loops in case the credits outlast its 173 s.
+- Volume: measured in Godot, the track is 2.2 dB louder (RMS -24.6 dB) than the menu track (-26.8 dB, played at 0 dB), hence -2 dB.
+- game/chapter1_check.gd: new check "credits track plays" (one AudioStreamPlayer, playing, Music bus, looping).
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter3 PASS 94.2 s, the new check included.
+- Web build re-exported; zips rebuilt. Not listened to in-game.
+
+## 2026-12-05 — Farm ambience: Audio Farm Complete [Asher]
+- Asked: replace the bird ambience in the farm with audio/Audio Farm Complete.mp3, at the same loudness as the birds so it doesn't jump out.
+- Measured both files in Godot (decoded with AudioStreamPlayback.mix_audio): birds RMS -40.6 dB, farm track RMS -27.4 dB, so the farm track is 13.2 dB louder.
+- levels/farm.tscn: LevelAudio ambience is now the farm track, with volume_db = -27.2 (the default -14 minus 13.2). Other levels keep the birds at -14.
+- audio/Audio Farm Complete.mp3.import: loop=true (it was false, and the ambience bed must loop).
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter2 PASS 80.3 s.
+- Web build re-exported; zips rebuilt. Not listened to in-game.
+
+## 2026-12-05 — New sprites: Mayor, Ondine, Biscuit, Duchess [Asher]
+- Asked: hook up the new art (characters/mayor.png, ondine.png, duchess.png, the redrawn biscuit.png, art/portraits/mayor/idle.png, art/portraits/ondine/idle.png). Biscuit and Duchess: one sprite each, no poses.
+- World sprites: Mayor and Ondine (festival client + finale guest, levels/bernard_square.tscn) now use their own art instead of tinted crowd.png, sized 1.7 m like the others (pixel_size = 1.7 / opaque height; sprite_center_y puts the feet on the ground). Tints removed.
+- Duchess (levels/farm.tscn, finale guest) now uses duchess.png instead of a tinted biscuit.png, kept at her old 0.9 m.
+- Biscuit's redrawn art is a little shorter on the canvas, so pixel_size / height were re-fit to keep her 0.45 m (cabin.tscn, market.tscn, finale guest, ui/main_menu.gd).
+- Portraits: speakers.json gives Mayor and Ondine an idle portrait. TEXTS.md's "no portrait" warning removed (also from the generator).
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.9 s, chapter2 PASS 80.3 s, chapter3 PASS 94.2 s.
+- Web build re-exported; zips rebuilt. Not yet looked at in-game by eye.
+
+## 2026-12-05 — Ondine's lines made cold and flat [Asher]
+- Asked: Ondine's portrait has a straight face, so her lines should be cold and expressionless, but still quietly happy underneath.
+- data/dialogue/ondine.json: every Ondine line rewritten short and flat (no exclamation marks, no "La la la"); the warmth leaks out in small admissions ("Eleven times. That's a normal number." / "...Thank you." / "I'd keep it. Quietly."). `after` gained one line. Gaston's lines unchanged.
+- data/dialogue/finale.json: her three finale lines (ondine, ondine_calm, ondine_still) rewritten the same way.
+- TEXTS.md regenerated from the game files (395 lines); only Ondine's lines changed.
+- Test (user's 12:34 save backed up to a new copy, restored, md5-verified): chapter3 PASS 94.6 s.
+- Web build re-exported; zips rebuilt.
+
 ## 2026-12-05 — Text pass applied to the game [Asher]
 - Asked: apply every change in TEXTS.md (tutorial, dialogue, quest log) to the game.
 - Tutorial: levels/opening_director.gd INTRO_PAGES (3) and METER_TEXT; characters/ondine.gd TUTORIAL (5).

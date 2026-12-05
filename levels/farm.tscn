@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" path="res://characters/bastien.png" id="tex_bastien"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
-[ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
+[ext_resource type="AudioStream" path="res://audio/Audio Farm Complete.mp3" id="la_farm"]
 [ext_resource type="AudioStream" path="res://audio/Crowd Audio take 4.mp3" id="la_crowd"]
 [ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
@@ -62,7 +62,7 @@
 [ext_resource type="PackedScene" path="res://levels/assets/nature/trees_bushes_rocks/Grass_Short.fbx" id="d_33"]
 [ext_resource type="Script" path="res://levels/pen_gate.gd" id="g_0"]
 [ext_resource type="Script" path="res://characters/duchess.gd" id="g_1"]
-[ext_resource type="Texture2D" path="res://characters/biscuit.png" id="g_2"]
+[ext_resource type="Texture2D" path="res://characters/duchess.png" id="g_2"]
 [ext_resource type="Script" path="res://scoring/photo_subject.gd" id="g_3"]
 [ext_resource type="PackedScene" path="res://characters/client.tscn" id="g_4"]
 [ext_resource type="Resource" path="res://jobs/bastien.tres" id="g_5"]
@@ -780,9 +780,8 @@ gate_out = NodePath("../Spots/GateOut")
 roam = NodePath("../Spots/DuchessRoam")
 
 [node name="Sprite3D" type="Sprite3D" parent="Duchess"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-modulate = Color(0.95, 0.92, 0.85, 1)
-pixel_size = 0.00072
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.519, 0)
+pixel_size = 0.000707
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("g_2")
@@ -2251,6 +2250,7 @@ texture = ExtResource("tex_margot")
 
 [node name="LevelAudio" type="Node3D" parent="." node_paths=PackedStringArray("stepping_stones")]
 script = ExtResource("la_script")
-ambience = ExtResource("la_birds")
+ambience = ExtResource("la_farm")
+volume_db = -27.2
 surface = &"grass"
 stepping_stones = NodePath("../Path")

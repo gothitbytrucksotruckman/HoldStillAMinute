@@ -475,6 +475,8 @@ func _run3() -> void:
 	var cr := get_tree().current_scene
 	_check("credits show the final photo", cr._photo.texture == shot[0], "")
 	_check("credits scroll to the end", await _until(func(): return cr.done, FRAME_LIMIT * 2), "")
+	var music: Array = cr.get_children().filter(func(c): return c is AudioStreamPlayer)
+	_check("credits track plays", music.size() == 1 and music[0].playing and music[0].bus == &"Music" and (music[0].stream as AudioStreamMP3).loop, "")
 	_check("ends on thanks", cr._text.text.ends_with("Thanks for playing!"), "")
 	_finish()
 

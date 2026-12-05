@@ -98,13 +98,13 @@
 		{ "speaker": "mayor", "text": "Frozen mid-word. Like a true leader." }
 	],
 	"ondine": [
-		{ "speaker": "ondine", "text": "Music, lights, a crowd... I can't stop twirling!" }
+		{ "speaker": "ondine", "text": "Music. Lights. A crowd. I'm not twirling. My feet are." }
 	],
 	"ondine_calm": [
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Your second pose, Ondine. Hold it for me?" },
-		{ "speaker": "ondine", "text": "For you, monsieur? Just this once." }
+		{ "speaker": "ondine", "text": "For you. Once." }
 	],
 	"ondine_still": [
-		{ "speaker": "ondine", "text": "Holding... beautifully." }
+		{ "speaker": "ondine", "text": "Holding. ...Beautifully, if you were wondering." }
 	]
 }
