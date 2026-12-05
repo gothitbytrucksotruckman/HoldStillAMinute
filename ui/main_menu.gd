@@ -15,6 +15,7 @@ const SettingsPage := preload("res://ui/settings_page.gd")
 const AlbumPage := preload("res://ui/album_page.gd")
 const MUSIC := preload("res://audio/MenuAudioRealOne.mp3") # the team's menu track (Asher, T-370)
 const PHOTO_CAMERA := preload("res://camera/photo_camera.tscn") # the game's own exposure renderer
+const LOGO := preload("res://art/game-logo-title.png") # the team's logo (art/game-logo.png trimmed, 720 px wide)
 const WALKER := preload("res://characters/walker.gd")
 const BISCUIT := preload("res://characters/biscuit.png")
 ## The cabin's playable parts, left out of the backdrop.
@@ -52,6 +53,7 @@ var _drift := Vector2.ZERO
 var _settling := false
 var _panel: Control
 var _pages := {} # page name -> VBoxContainer
+var _logo: Control # shown over the main page only; the taller pages need the room
 
 @onready var camera: Camera3D = $Camera3D
 
@@ -249,10 +251,28 @@ func _build_ui() -> void:
 	_panel.anchor_right = 1.0
 	_panel.anchor_bottom = 1.0
 	for side in ["left", "right", "top", "bottom"]:
-		_panel.add_theme_constant_override("margin_" + side, 48 if side != "left" else 0)
+		_panel.add_theme_constant_override("margin_" + side, {"left": 0, "right": 48}.get(side, 16))
 	layer.add_child(_panel)
+	# The team's logo right above the menu card, as wide as the card; it takes the height the card leaves free,
+	# so it shrinks on the taller pages (Settings, Credits) and sits on the card's top edge.
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	column.add_theme_constant_override("separation", 10)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER # centres the card when the logo is hidden
+	_panel.add_child(column)
+	var logo_box := AspectRatioContainer.new()
+	logo_box.ratio = float(LOGO.get_width()) / LOGO.get_height()
+	logo_box.alignment_vertical = AspectRatioContainer.ALIGNMENT_END
+	logo_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(logo_box)
+	_logo = logo_box
+	var logo := TextureRect.new()
+	logo.texture = LOGO
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS # a big drawing shown small: keep lines smooth
+	logo_box.add_child(logo)
 	var center := CenterContainer.new()
-	_panel.add_child(center)
+	column.add_child(center)
 	var card := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = PauseMenu.PAPER
@@ -265,7 +285,8 @@ func _build_ui() -> void:
 	var stack := VBoxContainer.new()
 	card.add_child(stack)
 
-	var main := _page(stack, "main", "Hold Still A Minute!", 34)
+	var main := _page(stack, "main", "", 34) # the logo above says the name
+	main.get_child(0).hide()
 	if can_continue():
 		PauseMenu.make_button(main, "Continue", continue_game)
 	PauseMenu.make_button(main, "New game", _show.bind("confirm") if SaveSystem.has_save() else new_game)
@@ -349,3 +370,4 @@ func _page(parent: Control, page: String, title: String, size: int) -> VBoxConta
 func _show(page: String) -> void:
 	for p in _pages:
 		_pages[p].visible = p == page
+	_logo.visible = page == "main"

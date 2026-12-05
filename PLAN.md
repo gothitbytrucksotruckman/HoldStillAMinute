@@ -11,9 +11,9 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 | 2. Client loop | done (2026-11-29) |
 | 3a. Opening + Chapter 1 | done (2026-12-02; art T-312/T-313 carried into 3b) |
 | 3b. Chapter 2 | done (2026-12-02, RaymonT's call; art T-331 carried into 3c) |
-| 3c. Chapter 3 | **CURRENT** |
-| 4. Finale and wrap-up | todo |
-| 5. Release | todo |
+| 3c. Chapter 3 | done (2026-12-05, Rangga's call; new-player playtest T-363 carried into 5) |
+| 4. Finale and wrap-up | done (2026-12-05, Rangga's call; built alongside 3c) |
+| 5. Release | **CURRENT** |
 
 ---
 
@@ -72,7 +72,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
   - [x] All 3 staging puzzles are solvable.
   - [x] Testers understand them from dialogue hints. (RaymonT's playtest; bugs fixed; not re-tested by new players)
 
-## Phase 3c — Chapter 3 (CURRENT)
+## Phase 3c — Chapter 3 (done)
 
 > Design change (2026-12-02, RaymonT): Day Three starts in the town. The festival is held there (SceneFlow area "festival" = levels/bernard_square.tscn as chapter 3), not in a new area.
 
@@ -84,19 +84,19 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 - **Goal:** crowds, blocking and double exposure; the review puzzle (the finale crowd photo).
 - **Deliverables:** festival; Mayor; Ondine (double exposure); the finale crowd photo in the festival square (every earlier client needs their old trick).
 - **Done when:**
-  - [ ] All 3 jobs are solvable.
-  - [ ] **Feature freeze at end of day 7.**
+  - [x] All 3 jobs are solvable. (Chapter 3 self-check PASS on desktop and web, 2026-12-05)
+  - [x] **Feature freeze at end of day 7.** (from 2026-12-05 only polish, fixes and release work)
 
-## Phase 4 — Finale and wrap-up
+## Phase 4 — Finale and wrap-up (done)
 
 - **Target days:** 8–9
 - **Goal:** the full game, start to every ending.
 - **Deliverables:** (the final photo and credits were built in 3c, T-367/T-368: one ending, not judged); title screen intro (T-372); main menu, chapter select, settings, album (done 2026-12-04, T-369–T-371); audio pass; tuning; bug fixing; settings menu grows out of the Esc pause card added in Phase 3a (ui/pause_menu.gd); cozy look pass (glow/bloom, brightness and warm colour adjustments, screen-space sun rays; live view only, photos unchanged; see LOG 2026-11-30).
 - **Done when:**
-  - [ ] Full playthrough to the credits.
-  - [ ] No blocking bugs.
+  - [x] Full playthrough to the credits. (self-checks: the opening through Chapter 3's final photo and the credits, 2026-12-05; a new-player run is T-363)
+  - [x] No blocking bugs. (none known)
 
-## Phase 5 — Release
+## Phase 5 — Release (CURRENT)
 
 > Done early (2026-12-02, Rangga's call): unused 3D assets deleted from levels/assets and the rest sorted into readable folders; web index.pck 104 → 62 MB (see LOG). Any further size trim stays here.
 

@@ -2,7 +2,87 @@
 
 Newest entry first.
 
-## 2026-12-05 — Box sounds: oven timer while exposing, shutter click on the photo [Asher]
+## 2026-12-05 [Rangga] T-377 final checks on the release builds (done)
+- Builds: the 20:05 exports (web and Windows), with the T-375 logo and icon.
+- Windows exe (build/windows/HoldStillAMinute.exe, --log-file, -- --check=chapterN): CH1 PASS 68.5 s, CH2 PASS 79.2 s, CH3 PASS 110.5 s. The user's save was backed up, the tests ran fresh, and the save was restored and checked by md5.
+- Web (browser pane, localhost:8060, pane visible, 1061x957): ?check=chapter1 PASS 82.3 s; chapter2 PASS 87.9 s, every job happy on the first try, 60 FPS on all four views; chapter3 PASS 107.9 s, Mayor and Ondine happy on the first try, 60 FPS at the stage and the finale crowd, the final photo and the credits to the end.
+- Web frame rate at full HD: chapter2 again with the tab emulated at 1920x1080 (canvas 1920x1080): PASS 80.8 s, 60 FPS on all four views (draw calls: market street 1820, green 902, farm entry 2429, pen 2071), with sun shadows and MSAA 4x on. Measured on this PC only; a slower PC is untested.
+- Zips: build/web.zip (9 files, 43.8 MB; upload this one to itch.io as the HTML5 build), build/windows.zip (the exe, 72.6 MB), build.zip (43.8 MB). Tested intact, and every file matches the tested builds (CRC).
+- The web checks used the browser pane's own storage on localhost and delete their save at the end; nothing in the user's own browser was touched.
+
+## 2026-12-05 [Rangga] T-375 game icon and title-screen logo (done)
+- The team's logo (art/game-logo.png, 1791x2537) is left as is. Two resized copies, no other edits: art/game-logo-title.png (trimmed to the drawing, 720x650, mipmaps on) and icon.png (256x256, centred on a clear square).
+- project.godot config/icon = res://icon.png. Checked: the web build's favicon (build/web/index.icon.png) and the Windows exe's icon both show the logo.
+- export_presets.cfg (Web and Windows): art/game-logo.png excluded, so the full-size original stays out of the builds.
+- ui/main_menu.gd: the logo sits right above the menu card, as wide as the card, on the main page only (Settings, Credits and the other pages need the height). The card's heading "Hold Still A Minute!" is gone from the main page, since the logo says the name. The panel's top and bottom margins went from 48 to 16.
+- Checks: CH1/CH2/CH3 PASS (68.6 / 79.6 / 110.1 s); the user's save was backed up and restored. Web and Windows re-exported; zips rebuilt: web.zip 43.8 MB, windows.zip 72.6 MB, build.zip 43.8 MB.
+
+## 2026-12-05 — T-378 screenshots handed to the team [Rangga]
+- Asked: the itch.io screenshots are the team members' job; tick it off. TASK.md: T-378 checked, owner team, noted as handed over (not taken by Claude).
+
+## 2026-12-05 — T-376 Windows build [Rangga]
+- Asked: start T-376. Only a web export existed; the Windows export templates for 4.7.2 were already installed.
+- Did: export_presets.cfg: new preset.1 "Windows" (platform "Windows Desktop"), same include filter as web (*.json, CREDITS.md) and exclude build/*, export to build/windows/HoldStillAMinute.exe; options: embed_pck (one file, the game inside the exe), x86_64, S3TC/BPTC textures (desktop), product name and file description "Hold Still A Minute!".
+- Result: build/windows/HoldStillAMinute.exe, 162 MB (the engine plus the game; the web pck is 53 MB). Ran the exe itself with each check (--log-file, -- --check=chapterN): chapter1 PASS 69.3 s, chapter2 PASS 80.4 s, chapter3 PASS 110.2 s. The user's 17:48 save backed up, tests ran fresh, save restored and checked by md5.
+- Zips: new build/windows.zip (HoldStillAMinute/HoldStillAMinute.exe); build/web.zip as before; build.zip kept as the web build only (skips build/windows and the zips).
+- Not done: the exe still has Godot's icon (T-375 needs the team's art). Editor note: export_presets.cfg changed while the editor was open; reload the project before opening the Export dialog.
+- Next: T-377 (final checks on both builds, release zips) once the icon is in, or T-378 screenshots.
+
+## 2026-12-05 — T-374 Loading screen without the Godot logo [Rangga]
+- Asked: start T-374. The game showed Godot's logo while loading (default boot splash), on desktop and as the web page's loading screen.
+- Did: project.godot: application/boot_splash/show_image false, bg_color #E7E7E7 (the paper colour of the menu cards and credits text). Names checked against Godot's own project settings list first.
+- Result: web export: the loading page is plain paper with the browser's progress bar, no logo (checked in the browser pane by showing the exported page's loading overlay; the real load is too quick on localhost to catch). The menu still starts on desktop. Web export rebuilt, both zips rebuilt. Test run used a fresh save (the user's 17:48 save backed up, restored and checked by md5).
+- Later: if the team draws a loading picture, set application/boot_splash/image to it and show_image back to true.
+- Next: T-375 (icon: needs the team's art) or T-376 (Windows build).
+
+## 2026-12-05 — T-373 Game name "Hold Still A Minute!", saves stay put [Rangga]
+- Asked: start T-373. The window and browser tab said "holdstillaminute" (project.godot config/name).
+- Problem: Godot names the save folder after the game, so renaming alone would move saves to a new folder (players would lose saves and settings). Found where they live now: Windows %APPDATA%/Godot/app_userdata/holdstillaminute; web (browser IndexedDB "/userfs") /userfs/godot/app_userdata/holdstillaminute, lowercase "godot".
+- Did: project.godot: config/name "Hold Still A Minute!", config/use_custom_user_dir true, config/custom_user_dir_name "godot/app_userdata/holdstillaminute". On Windows a custom dir sits right under %APPDATA%, so that's the same folder (Windows ignores upper/lower case); on the web it's the same /userfs path.
+- Result: tried first in a throwaway copy of project.godot. Desktop: user dir prints .../AppData/Roaming/godot/app_userdata/holdstillaminute; a read-only script sees the user's real save (has_save true, loads: area festival, chapter 3, settings) and the save is unchanged (md5). Web (browser pane, localhost): changed a setting in the old build, exported the new one (tab title "Hold Still A Minute!", fresh index.pck 200): the setting was still there, a new change was written to the same path, no new folder. chapter1 PASS (the user's 17:48 save backed up, test ran fresh, save restored and checked by md5). Web export rebuilt, both zips rebuilt.
+- Note: a Linux or macOS build would put the custom dir somewhere else; only web and Windows are planned.
+- Next: T-374 (loading screen).
+
+## 2026-12-05 — Phases 3c and 4 closed → Phase 5 (Release) CURRENT [Rangga]
+- Decision: start the final phase, polish and export ("the final phase"). Phase 4 (menu, settings, album, title intro, credits, audio and look passes) was built alongside 3c, so both close now.
+- Result: Phase 3c "Done when": all 3 jobs solvable: PASS (Chapter 3 self-check on desktop and web; today's runs all PASS). Feature freeze: on from today. Phase 4 "Done when": full playthrough to the credits: PASS by self-checks (opening through the final photo and the credits); no blocking bugs known. Not done: T-363, the new-player playtest, carried into Phase 5.
+- Did: PLAN.md: 3c and 4 done, 5 CURRENT, "Done when" boxes ticked with notes. TASK.md rewritten for Phase 5: T-373 name + pinned save folder, T-374 loading screen, T-375 icon (team art), T-376 Windows build, T-377 final checks and zips, T-363 playtest (carried), T-378 screenshots, T-379 itch.io page, T-380 video, T-381 credits for the new box sounds, T-382 submit. Removed the stale "no shutter click yet" note.
+- Phase 3c / 4 task list as it closed:
+  ### Area
+  - [x] T-351 | Festival in the town: decide with RaymonT where in the town (Market Square or Statue Plaza), then dress it from the packs (lamps, bunting/crates/barrels, food stalls); place the wooden stage (T-338) for the band; flood-fill check; keep Day One's look for area "square" | Asher | done (Statue Plaza: stage on the west side facing the plaza, two food stalls east, lamps/barrels/crates/pumpkins; benches and Tree_68 leave on Day Three; node "Festival" in bernard_square.tscn, levels/festival_only.gd)
+  - [x] T-352 | Festival time of day: evening/night look for area "festival" only (Day One unchanged); check browser FPS (shadows double draw calls) | Asher | done
+  - [x] T-353 | Festival crowd: walkers that cross in front of the Mayor's spot and mill round the square (PhotoSubject "festival_crowd") | Asher | done (7 walkers in Festival/Crowd; the Mayor speaks on the stage)
+  ### Clients
+  - [x] T-354 | Mayor Bouffant: holds his speech pose; the crowd walking in front must be erased (long exposure); job data + dialogue | Asher | done (jobs/mayor.tres, data/dialogue/mayor.json, Festival/Mayor on the stage)
+  - [x] T-355 | Double exposure redesign for unlimited photos (PRD section 4 still talks about plates): how a second exposure is added to the same photo and when it's finished | Asher | done (from Chapter 3: the plate waits after release; click adds, E or lowering develops; tutorial card)
+  - [x] T-356 | Ondine: twirls, pauses in two poses; "dancing twice in one picture" via double exposure; job data + dialogue | Asher | done (characters/ondine.gd/.tscn, jobs/ondine.tres, data/dialogue/ondine.json, Festival/Ondine)
+  - [x] T-357 | The Tambourines, phase 1 (backstage): meet Lucien, Tito, Noël, Mimi & Momo; learn their habits; place Tito's snack and a prop so Noël can't hide | Asher | cut 2026-12-04 (code removed by T-364; was Festival/Band north of the stage: levels/band.gd, characters/band_member.gd/.tscn, data/dialogue/band.json; croissant and cupcake at the stalls, stool backstage; Babette runs the food stall)
+  - [x] T-358 | The Tambourines, phase 2 (live show): no talking; band loop with Lucien's long note on a cymbal cue (code-triggered, PRD section 6); one band photo judged on all members | Asher | cut 2026-12-04 (code removed by T-364; was a silent 120 BPM beat clock in levels/band.gd, jobs/band.tres)
+  - [x] T-364 | Cut the band: remove Festival/Band, levels/band.gd, characters/band_member.gd/.tscn, data/dialogue/band.json, jobs/band.tres, the stool; reword any line naming the Tambourines; checks still pass | Asher | done (the festival croissant and cupcake stay: Babette's and the twins' finale tricks, T-366; quest id "band" left for T-365)
+  - [x] T-365 | Quest: the third slot reads "???" until the Mayor and Ondine are done, then names the whole town (client id "town" instead of "band") | Asher | done (ChapterDirector hidden_client / hidden_text; QuestLog keeps a "last" line at the bottom; the game ends at the final photo, so "town" is never marked satisfied)
+  - [x] T-366 | Finale gathering: every earlier client stands in the festival square and fidgets until given their old trick (PRD `finale_trick`) | Asher | done (Festival/Finale, levels/finale.gd, characters/finale_guest.gd/.tscn, data/dialogue/finale.json; pets come too: Asher, 2026-12-04; Duchess has her own sprite since 2026-12-05)
+  - [x] T-367 | Finale crowd photo: not judged (Asher, 2026-12-04); once everyone is calm, Gaston's "Hold still a minute!", then a 3 s shutter hold takes it and fades to the credits | Asher | done (levels/finale.gd)
+  ### Story
+  - [x] T-359 | Chapter 3 dialogue and end beat: Vermillon taunts before the crowd photo, Margot after; leads into the ending sequence | Asher | done (chapter3.json gather / vermillon / after_photo; levels/finale.gd plays them)
+  - [x] T-368 | Ending: the final photo, then scrolling credits from CREDITS.md, "Thanks for playing!", click to play again | Asher | done (ui/credits.gd/.tscn; Great / Okay / Bad, the retry and the exhibition screens dropped 2026-12-04)
+  ### Art and audio (team; placeholders OK until drawn)
+  - [x] T-360 | Chapter 3 art: Mayor Bouffant, Ondine (world sprites + portraits; Ondine's poses) | team | done 2026-12-05 (one sprite and one idle portrait each; Ondine's poses use the one sprite; Lucien, Tito, Noël cut 2026-12-04)
+  - [x] T-361 | ~~Band audio: instrumental loop, cymbal hit, Lucien's "laaa"~~ | team | cancelled 2026-12-04 (band cut)
+    - Brief (Asher, 2026-12-03): upbeat French guinguette / swing-folk (guitar, drums, tambourine; no vocals in the loop), 120 BPM 4/4, seamless ~60 s (32 bars) OGG loop; a separate crash cymbal; a separate ~4 s held "laaa". The code cues them every 8 bars (cymbal at 11.5 s, note 12–16 s of each 16 s cycle), so any 120 BPM loop fits. CC0/CC-BY, credited in CREDITS.md, no AI audio. Drop them into Festival/Band's band_loop, cymbal, long_note.
+  - [x] T-312 | (carried from 3a) Biscuit (walk + sitting), Margot (portrait), Vermillon (world sprite) | team | done 2026-12-05 (Margot 2026-12-03, Vermillon 2026-12-04 + grumpy face; Biscuit redrawn as one sprite, no walk/sitting poses: Asher)
+  - [x] T-313 | (carried from 3a) Babette, Jules & Amélie (world sprites + portraits), the calming item | team | done 2026-12-04 (the calming item stays the flower model already in the square)
+  - [x] T-331 | (carried from 3b) Auntie Minou, Farmer Bastien, Duchess, Mimi & Momo (world sprites + portraits); Biscuit and Duchess eating poses | team | done 2026-12-05 (Minou, Bastien, Mimi & Momo 2026-12-04; Duchess one sprite; no eating poses for Biscuit or Duchess: Asher)
+  ### Close
+  - [x] T-362 | Self-check: Chapter 3 start to the ending on desktop and web (extend game/chapter1_check.gd) | Asher | done (`--check=chapter3` / `?check=chapter3`: everything passes on desktop and web except the Mayor on the first try; see Blocked / questions)
+  - [ ] T-363 | Playtest: new players finish Chapter 3 | Asher | todo (the last open task, 2026-12-05; also look at the new Mayor/Ondine sprite sizes, the farm ambience volume and the credits music, which only the self-checks have covered)
+  ### Phase 4, started early (Asher, 2026-12-04)
+  - [x] T-369 | Main menu: live 3D backdrop (the cabin's forest clearing, the box on a mossy log), crane-down camera on the first show after launch, camera drifts toward the cursor; menu on the right: Continue, New game, Chapters, Credits, Quit (not on web); the project's main scene | Asher | done (ui/main_menu.gd/.tscn; pause card's "Restart" became "Main menu")
+  - [x] T-370 | Settings: master / music / SFX volume, mouse sensitivity, exposure mode (hold, or click to start and stop); from the main menu and the pause card; kept across new games | Asher | done (ui/settings_page.gd, default_bus_layout.tres, user://settings.json; Music = the menu track MenuAudioRealOne + ambience, Asher)
+  - [x] T-371 | Album: best accepted photo per client, from the main menu | Asher | done (ui/album_page.gd: 8 clients in story order, empty frames for the rest, click a photo to see it full size; the cactus photo is never kept, so not listed)
+  - [x] T-372 | Title intro: the long exposure (PRD section 5) before the menu | Asher | done
+- Next: T-373 (game name, save folder pinned).
+
+## 2026-12-05 — Box sounds: oven timer while exposing, shutter click on the photo [Rangga]
 - The team added audio/Oven Timer.mp3 (6.24 s steady ticking, no ring at the end) and audio/Shutter Camera.mp3 (0.81 s, the click starts ~0.28 s in).
 - Oven Timer.mp3.import: loop=true, so it ticks for as long as the shutter is held.
 - camera/photo_camera.gd: two players on the SFX bus. _open_shutter starts the tick; _close_shutter stops it and plays the click from 0.27 s (skips the silence, so it clicks the moment the picture is taken). Double exposure: each open ticks, each close clicks. Lowering the box mid-exposure also clicks.
@@ -12,14 +92,14 @@ Newest entry first.
 - Test (the user's 17:48 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter2 PASS 79.5 s, chapter3 PASS 110.1 s; title intro runs. Web export rebuilt, both zips rebuilt.
 - Not done: CREDITS.md audio sections are the team's; the two new sounds aren't listed there yet.
 
-## 2026-12-05 — Credits: team roles on top; new titles [Asher]
+## 2026-12-05 — Credits: team roles on top; new titles [Rangga]
 - CREDITS.md: team credits added at the very top, before the 3D models: Project Leader (Rangga); Programmer (Rangga, Asher, ReymonT); 2D Assets Illustrator (Rangga); Audio Assets (Yuristan); Tester (Asher, ReymonT, Salman); Video Clipper (Salman); Itch.io Page Builder (Asher, ReymonT, Salman). Written as "## Role" / "### Name", as the user gave them.
 - ui/credits.gd: credits_text(title) takes the title shown in place of CREDITS.md's "# " line; "### " lines show as plain names. The end credits scene passes "Thank You For Playing!" (was the game title). It still ends on "Thanks for playing!".
 - ui/main_menu.gd: the title screen's Credits page passes "CREDITS".
 - Checked by screenshots: title screen Credits page, and the end credits scrolling (title, then the roles, then the rest).
 - Test (the user's 17:48 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS (credits scroll to the end, ends on thanks). Web export rebuilt (new credits in the pck checked), both zips rebuilt.
 
-## 2026-12-05 — Credits: 3D models as names and websites only [Asher]
+## 2026-12-05 — Credits: 3D models as names and websites only [Rangga]
 - Asked: the credits' 3D section should list just the names and websites (Quaternius, Kenney).
 - CREDITS.md (also what the credits screen scrolls): 3D models now Quaternius - https://quaternius.com, Kenney - https://www.kenney.nl, CreativeTrio - https://poly.pizza, Poly by Google - https://poly.pizza (Scarecrow, CC BY 3.0, license link).
 - The scarecrow keeps its title and license: CC BY 3.0 requires attribution with the license. The others are CC0 (no attribution needed).
@@ -32,7 +112,7 @@ Newest entry first.
   - Stairs by Kenney (CC0) - Poly Pizza, https://poly.pizza/m/lZFtRSTeKR
 - Test (the user's 17:48 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s (credits scroll to the end, ends on thanks). Web export rebuilt (CREDITS.md in the pck checked), both zips rebuilt.
 
-## 2026-12-05 — Festival: brighter lamps by the item crates [Asher]
+## 2026-12-05 — Festival: brighter lamps by the item crates [Rangga]
 - Asked: the croissant and cupcake crates are too dark at the festival; the user moved two lamps up front (levels/bernard_square.tscn: Props/Lamp_6 -> (11.3, 0, 29.1), Props/Lamp_8 -> (11.0, 0, 40.1)) and wants them clearly lit.
 - levels/festival_only.gd: new exports item_lamps, item_lamp_energy 10.0, item_lamp_range 6.0. Lamps in item_lamps get that light instead of the street lamps' 2.6 / 7 m (also lit if not in `lamps`).
 - levels/bernard_square.tscn: Festival.item_lamps = Props/Lamp_6, Props/Lamp_8 (both were already in `lamps`).
@@ -40,12 +120,12 @@ Newest entry first.
 - Lamp_6 and Lamp_8 are Day One props too, so they also stand in the new spots on Day One (unlit by day).
 - Test (the user's 17:48 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter3 PASS 93.4 s. Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — Anti-aliasing raised to MSAA 4x [Asher]
+## 2026-12-05 — Anti-aliasing raised to MSAA 4x [Rangga]
 - Asked about 8x. Tested 2x/4x/8x full size: 4x a bit smoother than 2x, 8x barely different from 4x; GPU time on this PC within noise (square 4.6/4.4/4.2 ms, market 6.2/4.8/4.6, farm 4.0/3.9/5.0). 8x skipped: many browsers' WebGL only allow up to 4x, and it costs more at fullscreen sizes. Team chose 4x.
 - game/save_system.gd: apply_settings uses MSAA_4X when anti_aliasing is on. Comments in game/game_state.gd and the check in game/chapter1_check.gd updated to 4x.
 - Test (the user's 16:55 save backed up, test ran fresh, save restored and checked by md5): chapter1 PASS (anti-aliasing toggle 4x -> off -> 4x). Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — Anti-aliasing: MSAA 2x, on by default, toggle in Settings [Asher]
+## 2026-12-05 — Anti-aliasing: MSAA 2x, on by default, toggle in Settings [Rangga]
 - Asked: is anti-aliasing possible? Tested in the Compatibility renderer: MSAA works (smooth roof, lamp and barn edges at 2x and 4x); FXAA doesn't ("Screen-space AA is only available when using the Forward+ or Mobile renderer"); TAA is Forward+ only.
 - Cost on this PC (GPU ms per frame, off / 2x / 4x): square 3.9/5.5/4.6, market 3.6/5.5/5.9, farm 3.4/4.3/4.3. Web on weak laptops not measured. Team chose 2x with a toggle.
 - game/game_state.gd: new setting anti_aliasing (default true), saved in user://settings.json with the others.
@@ -55,13 +135,13 @@ Newest entry first.
 - game/chapter1_check.gd: new check "anti-aliasing toggle" (on by default, the button turns it off and on).
 - Test (the user's 16:55 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.4 s (with the new check), chapter2 PASS 79.7 s, chapter3 PASS 93.3 s. Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — New coloured hands UI [Asher]
+## 2026-12-05 — New coloured hands UI [Rangga]
 - The user rendered characters/hands-ui.png in colour (wooden box, skin tones). Same 1791x2537 canvas and same drawn area (284,1127)-(1791,2536) as before, so camera/hands_ui.gd's region still fits.
 - Already imported at half size (process/size_limit=1269 since the half-size pass): no resize, no code change. Reimported.
 - Tutorial pictures re-rendered with tools/render_opening_tutorial.gd and render_double_exposure_tutorial.gd (both SHOTS PASS), so they show the new hands and today's sky and shadows.
 - Test (the user's 16:55 save backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.4 s. Web export rebuilt (pck 52.9 MB), both zips 43.3 MB.
 
-## 2026-12-05 — One day look everywhere: blue sky, sun shadows, light haze, no day glow [Asher]
+## 2026-12-05 — One day look everywhere: blue sky, sun shadows, light haze, no day glow [Rangga]
 - Asked: bring the shadows back, keep the clear blue sky, fix the washed-out sky in the cabin and title screen, add a slight fog and look, in every area.
 - Cause of the white sky: the cabin's glow (Compatibility renderer blooms the whole bright sky). The title screen reuses the cabin, so it had it too.
 - levels/cabin.tscn (cabin, forest, title screen): sky Color(0.5, 0.72, 0.95); glow removed (desk lamp keeps its glowing bulb and light, only the bloom halo goes); haze added. Sun, ambient and contrast unchanged.
@@ -71,26 +151,26 @@ Newest entry first.
 - Draw calls: title 553 settled; forest 1308/1742; square 1871/1499, market 1801/1283, farm 2423/2185; festival 1907/645/892. Web FPS not measured.
 - Test (the user's save from 16:55 backed up, tests ran fresh, save restored and checked by md5): chapter1 PASS 68.5 s, chapter2 PASS 79.5 s, chapter3 PASS 93.3 s. Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — Day sun reverted; clear blue sky instead [Asher]
+## 2026-12-05 — Day sun reverted; clear blue sky instead [Rangga]
 - Asked: the sky looked blown-out white with the stronger sun; go back to the old sun and just make the sky clear blue.
 - Reverted the two entries below in levels/bernard_square.tscn, market.tscn, farm.tscn (sun colour/energy, shadows, ambient, tone mapping, adjustments) and the shadow line in levels/festival_only.gd. The day lighting is as it was before today.
 - Day sky (background colour, same three scenes) Color(0.75, 0.8, 0.85) grey -> Color(0.5, 0.72, 0.95) clear blue. Festival evening keeps its own dusk sky.
 - Draw calls back to square 1527/1031, market 1337/899, farm 1879/877.
 - Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.4 s, chapter2 PASS 79.7 s, chapter3 PASS 93.2 s. Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — Sun shadows on: town (Day One), market, farm [Asher]
+## 2026-12-05 — Sun shadows on: town (Day One), market, farm [Rangga]
 - Team chose the cheap shadow option from the test below.
 - levels/bernard_square.tscn, market.tscn, farm.tscn: Sun shadow_enabled, directional_shadow_mode 0 (orthogonal, one pass), directional_shadow_max_distance 25 m around the player.
 - levels/festival_only.gd: _evening turns the sun's shadows off again, so Day Three (festival night) is as before.
 - Draw calls: square 1871/1499, market 1801/1283, farm 2423/2185 (were 1527/1031, 1337/899, 1879/877). Web FPS not measured.
 - Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.5 s, chapter2 PASS 79.2 s, chapter3 PASS 93.2 s. Web export rebuilt, both zips rebuilt.
 
-## 2026-12-05 — Sun shadow test: town, market, farm [Asher]
+## 2026-12-05 — Sun shadow test: town, market, farm [Rangga]
 - Test only, scenes unchanged: the Sun got shadows at run time (scratch dayshots script), same six views as the sun pass.
 - Draw calls (no shadows / orthogonal 25 m / 2 splits 40 m / 4 splits 100 m): square 1527/1871/2211/4245 and 1031/1499/1787/2521; market 1337/1801/2087/3895 and 899/1283/1623/2277; farm 1879/2423/2909/5691 and 877/2185/2489/4645.
 - Orthogonal 25 m costs about +20-50% in town and market, up to 2.5x looking at the farm's trees; the 4-split default (what T-335 measured) is 2.5-5x. Shadows make the sunlight read clearly (street and building shadows). Waiting on the team's choice.
 
-## 2026-12-05 — Stronger day sun: town (Day One), market, farm [Asher]
+## 2026-12-05 — Stronger day sun: town (Day One), market, farm [Rangga]
 - Asked: the sun doesn't show in the Day One town and the rest of Chapter 2; make it shine stronger.
 - Cause: white sun at energy 1.0 against a white ambient at 0.6, so lit and shaded faces came out nearly the same.
 - levels/bernard_square.tscn, market.tscn, farm.tscn: Sun warm Color(1, 0.93, 0.8) at energy 1.7; ambient a cool Color(0.9, 0.92, 1) at 0.45 (fill, lower); filmic tone mapping (exposure 1.0), contrast 1.08, saturation 1.1. Sunlit faces now brighter and warmer, shaded sides darker.
@@ -99,7 +179,7 @@ Newest entry first.
 - The festival (Day Three) sets its own evening values in festival_only.gd, so it's unchanged.
 - Test (save folder empty, tests ran fresh and left it empty): chapter1 PASS 68.8 s, chapter2 PASS 79.7 s, chapter3 PASS 93.2 s. Web export rebuilt (pck 52.8 MB), build/web.zip and build.zip 43.1 MB each.
 
-## 2026-12-05 — Cozy lighting look test: cabin and festival [Asher]
+## 2026-12-05 — Cozy lighting look test: cabin and festival [Rangga]
 - Asked: better graphics, cozy lighting with bloom. Agreed: a look test on the cabin (day) and the festival (night) first, then the market and farm.
 - Probe first (Compatibility renderer, 4.7.2): glow, tone mapping, adjustments, depth fog and SSAO all change the picture; volumetric fog doesn't (Forward+ only).
 - New levels/glow_parts.gd (class GlowParts): makes named material slots of a model emissive and puts a warm OmniLight3D (no shadows) just under them; as a node (target) or GlowParts.light_up() from code.
@@ -109,7 +189,7 @@ Newest entry first.
 - Test (save folder was empty since 16:07, the user's; tests ran fresh and left it empty): chapter1 PASS 68.2 s, chapter3 PASS 93.1 s. Web FPS with glow not measured yet.
 - Web build re-exported; zips rebuilt.
 
-## 2026-12-05 — Character sprites and portraits imported at half size [Asher]
+## 2026-12-05 — Character sprites and portraits imported at half size [Rangga]
 - Asked: import the character sprites and portraits at half size to shrink the web build.
 - All 47 images (characters/*.png, art/portraits/*/*.png; all one 1791x2537 canvas) get process/size_limit=1269 in their .import: they import at 895x1269. Source PNGs unchanged.
 - A Sprite3D's world size is texture pixels x pixel_size, so every pixel_size for these textures grew by 2537/1269 (x1.99921): 53 values in bernard_square, cabin, farm, market, newlyweds and twins .tscn; the defaults in client.gd and finale_guest.gd (0.000789 -> 0.0015774); main_menu.gd's Biscuit. Runtime texture swaps (calm poses, grumpy Vermillon) use the same canvas, so they match. camera/hands_ui.gd's region (source pixels) halved to match. Portraits fit their box by themselves (no change).
@@ -117,7 +197,7 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 68.2 s, chapter2 PASS 79.2 s, chapter3 PASS 93.0 s.
 - Web build re-exported: index.pck 111.7 -> 52.8 MB; zips rebuilt (62.3 -> 43.1 MB).
 
-## 2026-12-05 — Cleanup: unused assets, zips, test scenes, unused features, debug readout [Asher]
+## 2026-12-05 — Cleanup: unused assets, zips, test scenes, unused features, debug readout [Rangga]
 - Asked: delete unused assets and zip files, the debug and unused features. Kept (Asher): build.zip / build/web.zip and the self-checks (chapter1_check.gd, phase2_check.gd).
 - Deleted (backups in the session scratchpad): Papernotes Bold/Sketch .otf/.ttf and Papernotes.otf (+ .import; the .woff/.woff2 and Papernotes.ttf stay); the three asset zips (origami-ui-glyphs, Dock, Stairs; the empty levels/assets/UI folder too); the test scenes test_exposure.tscn, test_import.tscn, test_billboard.tscn and test_exposure.gd, test_preview.gd.
 - Unused features removed: the `retry` dialogue (bernard, babette, newlyweds .json; unplayed since T-317); ClientJob.request_text and .sketch (the note card is gone; request_text was never shown) from client_job.gd, client.gd and every jobs/*.tres; GameState.current_job (set, never read; set_client keeps its second argument, unused).
@@ -126,7 +206,7 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.7 s, chapter2 PASS 80.6 s, chapter3 PASS 94.0 s. Both tutorial renderers parse clean (--check-only).
 - Web build re-exported (index.pck 113 -> 111.7 MB); zips rebuilt (62.3 MB). What's left: the imported character sprites (~64 MB, about 6 MB each at full 1791x2537), level models (~40 MB), portraits (~24 MB), audio (~10 MB).
 
-## 2026-12-05 — Wake-up cutscene: the colored animation; unused frames deleted [Asher]
+## 2026-12-05 — Wake-up cutscene: the colored animation; unused frames deleted [Rangga]
 - Asked: use the fully colored wake-up animation in art/cutscenes/opening/gaston_wake/new-rendered, and delete the unused frames.
 - The new render is 158 frames ("Timeline 1_0001..0158.png") of 7 distinct drawings (pixel-compared): frames 1, 42, 55, 71, 133, 145, 149, held 41, 13, 16, 62, 12, 4, 10. The old line art's first two drawings (1-38, 39-41) are one drawing now.
 - levels/opening_wake.gd: FRAME points at new-rendered, KEYS = the 7 drawings and holds, rustle_key 5 -> 4 (still frame 133, where Gaston starts getting up).
@@ -134,13 +214,13 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.8 s. In-game screenshots of all 7 drawings over the bedroom looked over.
 - Web build re-exported (index.pck 134 -> 113 MB); zips rebuilt (85 -> 63.5 MB).
 
-## 2026-12-05 — TASK.md: art tasks closed, the playtest left [Asher]
+## 2026-12-05 — TASK.md: art tasks closed, the playtest left [Rangga]
 - Asked: update TASK.md now that the art is in.
 - T-360 (Mayor, Ondine), T-312 (Biscuit, Margot, Vermillon) and T-331 (Minou, Bastien, Duchess, Mimi & Momo) marked done: Asher's call that Biscuit and Duchess need one sprite each, no walk/sitting/eating poses. T-366's note no longer says Duchess uses the Biscuit placeholder.
 - T-363 (new players finish Chapter 3) is the last open task; its note adds what only the self-checks have covered (new sprite sizes, farm ambience volume, credits music).
 - Blocked / questions: web index.pck now 134 MB (check the load time); the plain crowd figures and the missing shutter click listed as the remaining placeholders.
 
-## 2026-12-05 — Tutorial pictures re-rendered with the finished sprites [Asher]
+## 2026-12-05 — Tutorial pictures re-rendered with the finished sprites [Rangga]
 - Asked: the tutorial pictures still show the unfinished sprites; renew them.
 - Opening (art/tutorial/raise.png, photo.png, peek.png): showed the old sketch Biscuit. The script that made them was a throwaway, so there is now tools/render_opening_tutorial.gd (cabin, box picked up, raised at the dresser with Biscuit beside the cactus, a 4 s photo, the peek with the box lowered). photo.png keeps its frame and arrow; only the two pictures inside are replaced.
 - Double exposure (art/tutorial/double_1..5.png): showed Ondine as the pink crowd placeholder. Re-ran tools/render_double_exposure_tutorial.gd, as its header asked once her art was in.
@@ -148,7 +228,7 @@ Newest entry first.
 - The user's 12:34 save was moved aside for the renders, then restored and md5-verified.
 - Web build re-exported; zips rebuilt.
 
-## 2026-12-05 — Credits music: GameplayProbsAudio [Asher]
+## 2026-12-05 — Credits music: GameplayProbsAudio [Rangga]
 - Asked: play audio/GameplayProbsAudio.mp3 when the credits start rolling.
 - ui/credits.gd: _start_music() runs as the text starts to scroll (after the photo shows and dims). The track fades in over 2 s to -2 dB on the Music bus, so the music volume setting applies, and loops in case the credits outlast its 173 s.
 - Volume: measured in Godot, the track is 2.2 dB louder (RMS -24.6 dB) than the menu track (-26.8 dB, played at 0 dB), hence -2 dB.
@@ -156,7 +236,7 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter3 PASS 94.2 s, the new check included.
 - Web build re-exported; zips rebuilt. Not listened to in-game.
 
-## 2026-12-05 — Farm ambience: Audio Farm Complete [Asher]
+## 2026-12-05 — Farm ambience: Audio Farm Complete [Rangga]
 - Asked: replace the bird ambience in the farm with audio/Audio Farm Complete.mp3, at the same loudness as the birds so it doesn't jump out.
 - Measured both files in Godot (decoded with AudioStreamPlayback.mix_audio): birds RMS -40.6 dB, farm track RMS -27.4 dB, so the farm track is 13.2 dB louder.
 - levels/farm.tscn: LevelAudio ambience is now the farm track, with volume_db = -27.2 (the default -14 minus 13.2). Other levels keep the birds at -14.
@@ -164,7 +244,7 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter2 PASS 80.3 s.
 - Web build re-exported; zips rebuilt. Not listened to in-game.
 
-## 2026-12-05 — New sprites: Mayor, Ondine, Biscuit, Duchess [Asher]
+## 2026-12-05 — New sprites: Mayor, Ondine, Biscuit, Duchess [Rangga]
 - Asked: hook up the new art (characters/mayor.png, ondine.png, duchess.png, the redrawn biscuit.png, art/portraits/mayor/idle.png, art/portraits/ondine/idle.png). Biscuit and Duchess: one sprite each, no poses.
 - World sprites: Mayor and Ondine (festival client + finale guest, levels/bernard_square.tscn) now use their own art instead of tinted crowd.png, sized 1.7 m like the others (pixel_size = 1.7 / opaque height; sprite_center_y puts the feet on the ground). Tints removed.
 - Duchess (levels/farm.tscn, finale guest) now uses duchess.png instead of a tinted biscuit.png, kept at her old 0.9 m.
@@ -173,7 +253,7 @@ Newest entry first.
 - Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.9 s, chapter2 PASS 80.3 s, chapter3 PASS 94.2 s.
 - Web build re-exported; zips rebuilt. Not yet looked at in-game by eye.
 
-## 2026-12-05 — Ondine's lines made cold and flat [Asher]
+## 2026-12-05 — Ondine's lines made cold and flat [Rangga]
 - Asked: Ondine's portrait has a straight face, so her lines should be cold and expressionless, but still quietly happy underneath.
 - data/dialogue/ondine.json: every Ondine line rewritten short and flat (no exclamation marks, no "La la la"); the warmth leaks out in small admissions ("Eleven times. That's a normal number." / "...Thank you." / "I'd keep it. Quietly."). `after` gained one line. Gaston's lines unchanged.
 - data/dialogue/finale.json: her three finale lines (ondine, ondine_calm, ondine_still) rewritten the same way.
@@ -181,7 +261,7 @@ Newest entry first.
 - Test (user's 12:34 save backed up to a new copy, restored, md5-verified): chapter3 PASS 94.6 s.
 - Web build re-exported; zips rebuilt.
 
-## 2026-12-05 — Text pass applied to the game [Asher]
+## 2026-12-05 — Text pass applied to the game [Rangga]
 - Asked: apply every change in TEXTS.md (tutorial, dialogue, quest log) to the game.
 - Tutorial: levels/opening_director.gd INTRO_PAGES (3) and METER_TEXT; characters/ondine.gd TUTORIAL (5).
 - Dialogue: all 13 data/dialogue/*.json rewritten from TEXTS.md (same keys; 385 lines, up from 301; speaker names mapped back to ids via speakers.json).
@@ -190,35 +270,35 @@ Newest entry first.
 - Test (user's 00:32 save moved aside, restored, md5-verified): chapter1 PASS 71.1 s, chapter2 PASS 80.7 s, chapter3 PASS 94.0 s (its Margot check now reads the first after_photo line from chapter3.json instead of a copied string).
 - Web build re-exported; zips rebuilt.
 
-## 2026-12-05 — TEXTS.md: newlyweds' thank-you line to Jules [Asher]
+## 2026-12-05 — TEXTS.md: newlyweds' thank-you line to Jules [Rangga]
 - Newlyweds "happy": "Thank you for your time, sir, we definitely loved it." now spoken by Jules (smiling) instead of Gaston (hands_out).
 
-## 2026-12-05 — Margot is a boy [Asher]
+## 2026-12-05 — Margot is a boy [Rangga]
 - Asked: Asher confirmed Margot is a boy (matches his portrait); the PRD said "grandkid" and one "she".
 - TEXTS.md: Minou's "She says it draws" → "He", Bastien's "Thought she made it up" → "he". PRD opening step 5: "grandkid" → "grandson", "She decides" → "He decides". game/chapter1_check.gd comment "turn to her" → "him". No game dialogue referred to Margot as she.
 
-## 2026-12-05 — TEXTS.md: typo fixes in Asher's part [Asher]
+## 2026-12-05 — TEXTS.md: typo fixes in Asher's part [Rangga]
 - Asked: fix the typos in Asher's rewritten section (tutorial cards through the Chapter 2 story).
 - Spelling and plain grammar slips only (e.g. "lonng", "a not under my bed", "Thank your", "Granpa", "unbelivable", "didn't drew", "People needs", "haven't came", "Did you spilled"); voice and slang kept ("I guess bro...", "gramp gramp", "Yuh uh"). A stray blank line in the Chapter 2 arrival removed. Lines left as written: Margot called "he" in the Chapter 2 arrival, and the newlyweds' "Thank you for your time, sir, we definitely loved it" spoken by Gaston.
 - Still only TEXTS.md; game files wait until Asher says the file is done.
 
-## 2026-12-05 — TEXTS.md: rewrite from Auntie Minou on, in Asher's style [Asher]
+## 2026-12-05 — TEXTS.md: rewrite from Auntie Minou on, in Asher's style [Rangga]
 - Asked: Asher rewrote TEXTS.md up to the end of the Chapter 2 story; copy that style for the rest (Minou, Bastien, the twins, Chapter 3 story, Mayor, Ondine, finale guests, quest log).
 - Style copied: casual modern voice; clients greet Gaston, notice the box, he explains it ("draws anything I point it at"), then they ask; "picture"/"draw" over "photo"; "..." beats; Gaston's old-man jokes and "kiddo"; Margot's "gramps"; failed hand-overs end on a short tip ("or maybe change the angle"); thank-you lines short and sincere.
 - Only TEXTS.md changed (Asher's part untouched, checked against the snapshot); the game files are not updated until Asher says the file is done. Same 137 sections, every speaker and mood exists in speakers.json.
 - Quest log: "photo" → "picture", "about 3 seconds" → "a few seconds" (matching Asher's tutorial edit); request_text lines rewritten too, still not shown in game.
 
-## 2026-12-05 — TEXTS.md: quest log lines [Asher]
+## 2026-12-05 — TEXTS.md: quest log lines [Rangga]
 - Asked: add the quest log lines to TEXTS.md.
 - New section 3: opening goals and lines in play order (opening_director.gd), chapter goals / done titles / the hidden "whole town" line (ChapterDirector exports in bernard_square, market, farm .tscn), the finale's "Everyone's still" line (finale.gd), and each client's "name: quest_text" (jobs/*.tres).
 - Flagged: request_text in each job is never shown (client.gd only falls back to it when quest_text is empty); listed under each client for reference.
 
-## 2026-12-05 — TEXTS.md: every tutorial and dialogue line [Asher]
+## 2026-12-05 — TEXTS.md: every tutorial and dialogue line [Rangga]
 - Asked: list all game text (tutorial cards, dialogue with names and moods), title screen and credits left out, ahead of a writing pass.
 - TEXTS.md (new, project root): 310 lines in story order. Tutorial cards from opening_director.gd (INTRO_PAGES, METER_TEXT) and ondine.gd (TUTORIAL); dialogue from data/dialogue/*.json with speaker names from speakers.json, moods, and when each key plays. Generated by a scratch script; the source files stay the ones to edit.
 - Flagged: "retry" keys in bernard/babette/newlyweds.json are unused since T-317; Mayor and Ondine have no portrait art.
 
-## 2026-12-05 — Client lines after the hand-over [Asher]
+## 2026-12-05 — Client lines after the hand-over [Rangga]
 - Asked: talking to a client after their photo is handed over replayed the hand-over ("happy") lines; give each client their own thanks, about the photo, in character.
 - data/dialogue/{babette,bastien,bernard,mayor,minou,newlyweds,ondine,twins}.json: new "after" key, 3 lines each (Babette's photo keeps the window mysterious, Bastien's goat ate a corner, Bernard holds still in spirit, the Mayor's plaque, Biscuit grows vain, the newlyweds' calm, Ondine's three-times dance, the twins' Maman cried).
 - characters/client.gd: once satisfied, F plays "after" (falls back to "happy" if a file has none).
