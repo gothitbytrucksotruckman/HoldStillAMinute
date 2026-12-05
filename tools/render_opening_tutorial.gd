@@ -85,7 +85,6 @@ func _init() -> void:
 	var cam: Node = player.get_node("PhotoCamera")
 	check("box picked up", cam.process_mode != Node.PROCESS_MODE_DISABLED)
 	root.get_node("QuestLog").hide() # keep the pictures about the box
-	cam.get_node("HUD/Peek").debug_readout = false
 	await _aim(player, EYE, AT)
 	cam.set_raised(true)
 	for i in 30:

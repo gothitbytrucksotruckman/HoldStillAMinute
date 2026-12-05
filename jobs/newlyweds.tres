@@ -21,7 +21,6 @@ subject_id = &"amelie"
 script = ExtResource("3_vw1wk")
 id = &"newlyweds"
 display_name = "Jules & Amélie"
-request_text = "A picture of both of us together."
 quest_text = "a picture of both of them together, nice and clear"
 rules = Array[ExtResource("2_b8xf3")]([SubResource("Resource_7n1cp"), SubResource("Resource_ugk2s")])
 band = SubResource("Resource_hs3vl")

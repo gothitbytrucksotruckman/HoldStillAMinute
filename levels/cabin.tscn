@@ -1041,7 +1041,7 @@ start_offset = 0.1
 
 [node name="Sprite3D" type="Sprite3D" parent="Biscuit" unique_id=399706867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.246, 0)
-pixel_size = 0.000375
+pixel_size = 0.0007497
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("6_biscuit")
@@ -1123,7 +1123,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.6)
 
 [node name="Sprite3D" type="Sprite3D" parent="Margot" unique_id=554603839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
-pixel_size = 0.00052
+pixel_size = 0.0010396
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")

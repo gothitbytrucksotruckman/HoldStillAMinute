@@ -1,16 +1,17 @@
 extends Node3D
 ## Opening shot: Gaston wakes up. 2D hand-drawn frames over a live 3D bedroom (bed behind him).
-## The artist's 158 frames are 8 drawings on holds, so only those 8 are loaded, each with its hold length.
+## The artist's 158 frames (colored, 2026-12-05) are 7 drawings on holds: only those 7 are kept and loaded,
+## each with its hold length.
 
-const FRAME := "res://art/cutscenes/opening/gaston_wake/scene_1/gaston_wake_%04d.png"
+const FRAME := "res://art/cutscenes/opening/gaston_wake/new-rendered/Timeline 1_%04d.png"
 ## [first frame number, hold in frames] for each distinct drawing.
-const KEYS := [[1, 38], [39, 3], [42, 13], [55, 16], [71, 62], [133, 12], [145, 4], [149, 10]]
+const KEYS := [[1, 41], [42, 13], [55, 16], [71, 62], [133, 12], [145, 4], [149, 10]]
 
 @export var fps := 24.0
 @export var next_area: StringName = &"cabin"
 @export var birds: AudioStream = preload("res://audio/Bird Ambient audio.mp3")
 @export var rustle: AudioStream = preload("res://audio/Clothes audio.mp3")
-@export var rustle_key := 5 # the drawing (index into KEYS) where Gaston starts getting up: frame 133
+@export var rustle_key := 4 # the drawing (index into KEYS) where Gaston starts getting up: frame 133
 @export var birds_db := -14.0
 @export var rustle_db := -6.0
 

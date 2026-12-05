@@ -5,7 +5,7 @@ extends RefCounted
 ## speakers.json:  { "<speaker>": { "name": "Gaston", "portraits": { "<mood>": "res://...png" } } }
 ## <client>.json:  { "<key>": [ { "speaker": "bernard", "mood": "idle", "text": "..." }, ... ], ... }
 ##
-## Keys per client job: intro, hint, happy, unhappy, funny, retry. Optional reason keys such as
+## Keys per client job: intro, hint, happy, unhappy, funny. Optional reason keys such as
 ## "unhappy_too_dark" or "unhappy_passersby_visible" (reasons from ClientJob.judge) are used when present.
 ## "mood" is optional: missing or unknown -> the speaker's first portrait, or none.
 

@@ -57,9 +57,5 @@
 		{ "speaker": "amelie", "text": "Why am I see-through?! Am I a ghost bride?!" },
 		{ "speaker": "jules", "mood": "smiling", "text": "A beautiful ghost bride." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Half wiggle, half still. Almost there." }
-	],
-	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. I'll fetch more." },
-		{ "speaker": "amelie", "text": "We'll wait! We have the rest of our lives!" }
 	]
 }

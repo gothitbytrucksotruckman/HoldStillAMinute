@@ -110,7 +110,7 @@ func _add_biscuit() -> void:
 	var sprite := Sprite3D.new()
 	sprite.name = "Sprite3D"
 	sprite.texture = BISCUIT
-	sprite.pixel_size = 0.000375 # as in the cabin
+	sprite.pixel_size = 0.0007497 # as in the cabin
 	sprite.position.y = 0.246
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD

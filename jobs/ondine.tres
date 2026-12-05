@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ClientJob" format=3]
+[gd_resource type="Resource" script_class="ClientJob" format=3 uid="uid://s8e5cd048er2"]
 
 [ext_resource type="Script" uid="uid://dxnbmpp5gufny" path="res://camera/exposure_band.gd" id="1_band"]
 [ext_resource type="Script" uid="uid://duwp12j3xcmf4" path="res://jobs/job_rule.gd" id="2_rule"]
@@ -23,7 +23,6 @@ value = 0.35
 script = ExtResource("3_job")
 id = &"ondine"
 display_name = "Ondine"
-request_text = "Draw me dancing twice in one picture!"
 quest_text = "one picture with both of her poses in it"
 rules = Array[ExtResource("2_rule")]([SubResource("Rule_pose1"), SubResource("Rule_pose2")])
 band = SubResource("Band_ondine")

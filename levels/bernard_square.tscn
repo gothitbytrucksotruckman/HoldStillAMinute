@@ -962,7 +962,7 @@ transform = Transform3D(-0.35665217, 0, 2.1708982, 0, 2.2, 0, -2.1708982, 0, -0.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 33.5)
 job = ExtResource("3_job")
 texture = ExtResource("4_bernard_tex")
-pixel_size = 0.000768
+pixel_size = 0.0015354
 sprite_center_y = 0.895
 
 [node name="Passersby" type="Node3D" parent="." unique_id=2102687281]
@@ -977,7 +977,7 @@ start_offset = 0.2
 
 [node name="Sprite3D" type="Sprite3D" parent="Passersby/Walker1" unique_id=910490131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -996,7 +996,7 @@ start_offset = 0.75
 
 [node name="Sprite3D" type="Sprite3D" parent="Passersby/Walker2" unique_id=2030934856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1015,7 +1015,7 @@ start_offset = 0.5
 
 [node name="Sprite3D" type="Sprite3D" parent="Passersby/Walker3" unique_id=1364589563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1033,7 +1033,7 @@ start_offset = 0.1
 
 [node name="Sprite3D" type="Sprite3D" parent="Passersby/Walker4" unique_id=1485202160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1063,7 +1063,7 @@ id = &"shop_sign"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 3.6)
 job = ExtResource("14_babette_job")
 texture = ExtResource("tex_babette")
-pixel_size = 0.000733
+pixel_size = 0.0014654
 sprite_center_y = 0.905
 
 [node name="Newlyweds" parent="." unique_id=1783414759 instance=ExtResource("15_newlyweds")]
@@ -1087,7 +1087,7 @@ enters_at_start = true
 
 [node name="Sprite3D" type="Sprite3D" parent="Customers/Customer1" unique_id=455344175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1107,7 +1107,7 @@ enters_at_start = true
 
 [node name="Sprite3D" type="Sprite3D" parent="Customers/Customer2" unique_id=538131760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1127,7 +1127,7 @@ enters_at_start = true
 
 [node name="Sprite3D" type="Sprite3D" parent="Customers/Customer3" unique_id=2068462383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1156,7 +1156,7 @@ script = ExtResource("19_vscene")
 
 [node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Vermillon" unique_id=719991262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907, 0)
-pixel_size = 0.000729
+pixel_size = 0.0014574
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_vermillon")
@@ -1165,7 +1165,7 @@ texture = ExtResource("tex_vermillon")
 
 [node name="Sprite3D" type="Sprite3D" parent="VermillonScene/Margot" unique_id=458637510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
-pixel_size = 0.00052
+pixel_size = 0.0010396
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")
@@ -1256,14 +1256,14 @@ transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -4.0, 0.0, 40.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 1.34, 35)
 job = ExtResource("my_job")
 texture = ExtResource("fn_mayor")
-pixel_size = 0.000697
+pixel_size = 0.0013935
 sprite_center_y = 0.872
 
 [node name="Ondine" parent="Festival" instance=ExtResource("on_scene")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 31.5)
 job = ExtResource("on_job")
 texture = ExtResource("fn_ondine")
-pixel_size = 0.000701
+pixel_size = 0.0014014
 sprite_center_y = 0.879
 
 [node name="Spots" type="Node3D" parent="Festival"]
@@ -1301,7 +1301,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 34.0)
 subject_id = &"bernard"
 key = "bernard"
 texture = ExtResource("4_bernard_tex")
-pixel_size = 0.000768
+pixel_size = 0.0015354
 sprite_center_y = 0.895
 
 [node name="Mayor" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
@@ -1309,7 +1309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 35.0)
 subject_id = &"mayor"
 key = "mayor"
 texture = ExtResource("fn_mayor")
-pixel_size = 0.000697
+pixel_size = 0.0013935
 sprite_center_y = 0.872
 
 [node name="Babette" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
@@ -1317,7 +1317,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 36.0)
 subject_id = &"babette"
 key = "babette"
 texture = ExtResource("tex_babette")
-pixel_size = 0.000733
+pixel_size = 0.0014654
 sprite_center_y = 0.905
 wants_item = &"croissant"
 
@@ -1326,7 +1326,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.34, 37.0)
 subject_id = &"ondine"
 key = "ondine"
 texture = ExtResource("fn_ondine")
-pixel_size = 0.000701
+pixel_size = 0.0014014
 sprite_center_y = 0.879
 
 [node name="Minou" parent="Festival/Finale/Guests" instance=ExtResource("fn_guest")]
@@ -1334,7 +1334,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 33.4)
 subject_id = &"minou"
 key = "minou"
 texture = ExtResource("fn_minou")
-pixel_size = 0.000721
+pixel_size = 0.0014414
 sprite_center_y = 0.879
 wants_item = &"fish"
 
@@ -1343,7 +1343,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 32.7)
 subject_id = &"biscuit"
 key = "biscuit"
 texture = ExtResource("fn_biscuit")
-pixel_size = 0.000375
+pixel_size = 0.0007497
 sprite_center_y = 0.246
 calm_with = NodePath("../Minou")
 lap_offset = Vector3(0.25, 0.42, 0)
@@ -1354,7 +1354,7 @@ subject_id = &"mimi"
 key = "mimi"
 texture = ExtResource("fn_mimi")
 calm_texture = ExtResource("fn_mimi_cake")
-pixel_size = 0.000517
+pixel_size = 0.0010336
 sprite_center_y = 0.608
 wants_item = &"cupcake"
 
@@ -1364,7 +1364,7 @@ subject_id = &"momo"
 key = "momo"
 texture = ExtResource("fn_momo")
 calm_texture = ExtResource("fn_momo_cake")
-pixel_size = 0.000498
+pixel_size = 0.0009956
 sprite_center_y = 0.592
 wants_item = &"cupcake"
 
@@ -1374,7 +1374,7 @@ subject_id = &"amelie"
 key = "amelie"
 texture = ExtResource("fn_amelie")
 calm_texture = ExtResource("fn_amelie_flower")
-pixel_size = 0.000702
+pixel_size = 0.0014034
 sprite_center_y = 0.862
 wants_item = &"flower"
 
@@ -1383,7 +1383,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 36.5)
 subject_id = &"jules"
 key = "jules"
 texture = ExtResource("fn_jules")
-pixel_size = 0.00072
+pixel_size = 0.0014394
 sprite_center_y = 0.878
 calm_with = NodePath("../Amelie")
 
@@ -1392,7 +1392,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 37.4)
 subject_id = &"duchess"
 key = "duchess"
 texture = ExtResource("fn_duchess")
-pixel_size = 0.000707
+pixel_size = 0.0014134
 sprite_center_y = 0.519
 wants_item = &"ribbon"
 
@@ -1401,7 +1401,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 38.0)
 subject_id = &"bastien"
 key = "bastien"
 texture = ExtResource("fn_bastien")
-pixel_size = 0.000709
+pixel_size = 0.0014174
 sprite_center_y = 0.887
 gives_item = &"ribbon"
 gives_name = "Duchess's ribbon"
@@ -1437,7 +1437,7 @@ start_offset = 0.3
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1456,7 +1456,7 @@ start_offset = 0.8
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1475,7 +1475,7 @@ start_offset = 0.55
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Crosser3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1494,7 +1494,7 @@ start_offset = 0.4
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1513,7 +1513,7 @@ start_offset = 0.7
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1532,7 +1532,7 @@ start_offset = 0.2
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")
@@ -1551,7 +1551,7 @@ start_offset = 0.9
 
 [node name="Sprite3D" type="Sprite3D" parent="Festival/Crowd/Miller4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("5_crowd")

@@ -1,7 +1,7 @@
 # All game text
 
 Every tutorial card, dialogue line and quest log line in the game, in story order (title screen and credits left out).
-Generated from the source files; edit the files listed under each heading, not this list. 395 tutorial and dialogue lines.
+Generated from the source files; edit the files listed under each heading, not this list. 389 tutorial and dialogue lines.
 Format: **Speaker** *(mood)*: text. No mood = the speaker's first portrait. ⚠ = something to look at.
 
 ## 1. Tutorial cards
@@ -175,10 +175,6 @@ Client keys: intro → hint → (given) → happy / unhappy_* / funny on hand-ov
 - **Gaston** *(hands_out)*: Did you... scratch your nose?
 - **Bernard the Bronze**: ...It was itchy, but SILENCE, do your work, box man.
 
-#### `retry` — ⚠ UNUSED (old plate limit, removed in T-317)
-- **Gaston** *(hands_out)*: Out of plates. Back to the cabin for fresh ones...
-- **Bernard the Bronze**: I will wait. Waiting is my art.
-
 ### Babette (`data/dialogue/babette.json`)
 
 #### `intro` — first talk, starts the job
@@ -223,10 +219,6 @@ Client keys: intro → hint → (given) → happy / unhappy_* / funny on hand-ov
 
 #### `unhappy_shop_sign_missing` — hand-over: shop_sign not in the photo
 - **Babette**: Ah, what a lovely sky! I hope you didn't forget my task.
-
-#### `retry` — ⚠ UNUSED (old plate limit, removed in T-317)
-- **Gaston** *(hands_out)*: Out of plates again. Back for fresh ones.
-- **Babette** *(giving_croissant)*: Take a pastry for the road!
 
 ### Jules and Amélie (`data/dialogue/newlyweds.json`)
 
@@ -288,10 +280,6 @@ Client keys: intro → hint → (given) → happy / unhappy_* / funny on hand-ov
 - **Amélie**: Why am I see-through?! Am I a ghost bride?!
 - **Jules** *(smiling)*: A beautiful ghost bride.
 - **Gaston** *(hands_crossed)*: Half wiggle, half still. Almost there.
-
-#### `retry` — ⚠ UNUSED (old plate limit, removed in T-317)
-- **Gaston** *(hands_out)*: Out of plates. I'll fetch more.
-- **Amélie**: We'll wait! We have the rest of our lives!
 
 ## Chapter 2 — the market
 
@@ -753,21 +741,13 @@ The goal shows with a counter, e.g. "… (1/3)"; the done title replaces it when
 
 ### Client lines (`jobs/<client>.tres`)
 
-Shown as "display_name: quest_text" once you've met the client. request_text is only shown if quest_text is empty, so today it is never shown.
+Shown as "display_name: quest_text" once you've met the client.
 
 - **Bernard the Bronze**: a picture of him with nobody else in the frame
-  - *(request_text, not shown: Capture my art! Only me in the frame!)*
 - **Babette**: a picture of her shop and its sign, with no customers in it
-  - *(request_text, not shown: My shop and its sign, without any people in the frame.)*
 - **Jules & Amélie**: a picture of both of them together, nice and clear
-  - *(request_text, not shown: A picture of both of us together.)*
 - **Auntie Minou**: a picture of Biscuit, nice and clear, with no market crowd
-  - *(request_text, not shown: Biscuit, nice and clear, darling!)*
 - **Farmer Bastien**: a picture of Duchess for the fair, nice and clear
-  - *(request_text, not shown: A picture of Duchess. If your box can manage it.)*
 - **Mimi & Momo**: a family picture of both twins, nice and clear
-  - *(request_text, not shown: A family picture! Both of us! Right now!)*
 - **Mayor Bouffant**: his speech picture with nobody in front of him
-  - *(request_text, not shown: Only me, the festival behind me, nobody in front!)*
 - **Ondine**: one picture with both of her poses in it
-  - *(request_text, not shown: Draw me dancing twice in one picture!)*

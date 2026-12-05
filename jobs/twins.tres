@@ -21,7 +21,6 @@ subject_id = &"momo"
 script = ExtResource("3_job")
 id = &"twins"
 display_name = "Mimi & Momo"
-request_text = "A family picture! Both of us! Right now!"
 quest_text = "a family picture of both twins, nice and clear"
 rules = Array[ExtResource("2_rule")]([SubResource("rule_mimi"), SubResource("rule_momo")])
 band = SubResource("band")

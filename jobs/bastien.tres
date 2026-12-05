@@ -17,7 +17,6 @@ subject_id = &"duchess"
 script = ExtResource("3_job")
 id = &"bastien"
 display_name = "Farmer Bastien"
-request_text = "A picture of Duchess. If your box can manage it."
 quest_text = "a picture of Duchess for the fair, nice and clear"
 rules = Array[ExtResource("2_rule")]([SubResource("rule_duchess")])
 band = SubResource("band")

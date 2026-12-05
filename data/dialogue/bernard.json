@@ -51,9 +51,5 @@
 		{ "speaker": "bernard", "text": "Why am I see-through?! I am BRONZE, not glass!" },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you... scratch your nose?" },
 		{ "speaker": "bernard", "text": "...It was itchy, but SILENCE, do your work, box man." }
-	],
-	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. Back to the cabin for fresh ones..." },
-		{ "speaker": "bernard", "text": "I will wait. Waiting is my art." }
 	]
 }

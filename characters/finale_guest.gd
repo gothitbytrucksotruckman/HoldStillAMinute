@@ -14,7 +14,7 @@ signal calmed
 @export var key := "" # dialogue key
 @export var texture: Texture2D
 @export var calm_texture: Texture2D # optional pose once calm (Amélie with the flower, twins with cupcakes)
-@export var pixel_size := 0.000789
+@export var pixel_size := 0.0015774
 @export var sprite_center_y := 0.849
 @export var tint := Color.WHITE
 @export var wants_item: StringName = &""

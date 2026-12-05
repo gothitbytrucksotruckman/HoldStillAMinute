@@ -17,7 +17,7 @@ signal item_given(item_id: StringName)
 		texture = v
 		if is_node_ready():
 			$Sprite3D.texture = v
-@export var pixel_size := 0.000789 # crowd.png: 2154 px figure = 1.7 m (art/STYLE.md: one value for all)
+@export var pixel_size := 0.0015774 # crowd.png: 2154 px figure = 1.7 m, imported at half size (size_limit 1269)
 @export var sprite_center_y := 0.849 # lifts the sprite so its feet touch the ground
 
 var started := false
@@ -120,7 +120,7 @@ func _store_in_album(v: Dictionary) -> void:
 
 ## This client's line in the quest list (T-319): name + what they want, ticked once they're happy.
 func _quest_line() -> void:
-	QuestLog.set_line(job.id, "%s: %s" % [job.display_name, job.quest_text if job.quest_text != "" else job.request_text], satisfied)
+	QuestLog.set_line(job.id, "%s: %s" % [job.display_name, job.quest_text], satisfied)
 
 
 ## Takes the wanted item from the player's hands (staging).

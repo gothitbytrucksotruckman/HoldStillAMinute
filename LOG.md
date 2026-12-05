@@ -2,6 +2,37 @@
 
 Newest entry first.
 
+## 2026-12-05 — Character sprites and portraits imported at half size [Asher]
+- Asked: import the character sprites and portraits at half size to shrink the web build.
+- All 47 images (characters/*.png, art/portraits/*/*.png; all one 1791x2537 canvas) get process/size_limit=1269 in their .import: they import at 895x1269. Source PNGs unchanged.
+- A Sprite3D's world size is texture pixels x pixel_size, so every pixel_size for these textures grew by 2537/1269 (x1.99921): 53 values in bernard_square, cabin, farm, market, newlyweds and twins .tscn; the defaults in client.gd and finale_guest.gd (0.000789 -> 0.0015774); main_menu.gd's Biscuit. Runtime texture swaps (calm poses, grumpy Vermillon) use the same canvas, so they match. camera/hands_ui.gd's region (source pixels) halved to match. Portraits fit their box by themselves (no change).
+- Check: the tutorial renderers re-run (both PASS) and compared side by side with the full-size renders: sprite sizes, positions and the hands overlay match. The tutorial pictures in art/tutorial are now these renders.
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 68.2 s, chapter2 PASS 79.2 s, chapter3 PASS 93.0 s.
+- Web build re-exported: index.pck 111.7 -> 52.8 MB; zips rebuilt (62.3 -> 43.1 MB).
+
+## 2026-12-05 — Cleanup: unused assets, zips, test scenes, unused features, debug readout [Asher]
+- Asked: delete unused assets and zip files, the debug and unused features. Kept (Asher): build.zip / build/web.zip and the self-checks (chapter1_check.gd, phase2_check.gd).
+- Deleted (backups in the session scratchpad): Papernotes Bold/Sketch .otf/.ttf and Papernotes.otf (+ .import; the .woff/.woff2 and Papernotes.ttf stay); the three asset zips (origami-ui-glyphs, Dock, Stairs; the empty levels/assets/UI folder too); the test scenes test_exposure.tscn, test_import.tscn, test_billboard.tscn and test_exposure.gd, test_preview.gd.
+- Unused features removed: the `retry` dialogue (bernard, babette, newlyweds .json; unplayed since T-317); ClientJob.request_text and .sketch (the note card is gone; request_text was never shown) from client_job.gd, client.gd and every jobs/*.tres; GameState.current_job (set, never read; set_client keeps its second argument, unused).
+- Debug removed: the peek screen's developer readout (debug_readout, _draw_debug; PeekScreen.open no longer takes scores) and ExposureScorer.last_frame, which only fed it; the two tutorial renderers no longer switch it off.
+- TEXTS.md regenerated (389 lines, the retry and request_text lines gone); the generator updated.
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.7 s, chapter2 PASS 80.6 s, chapter3 PASS 94.0 s. Both tutorial renderers parse clean (--check-only).
+- Web build re-exported (index.pck 113 -> 111.7 MB); zips rebuilt (62.3 MB). What's left: the imported character sprites (~64 MB, about 6 MB each at full 1791x2537), level models (~40 MB), portraits (~24 MB), audio (~10 MB).
+
+## 2026-12-05 — Wake-up cutscene: the colored animation; unused frames deleted [Asher]
+- Asked: use the fully colored wake-up animation in art/cutscenes/opening/gaston_wake/new-rendered, and delete the unused frames.
+- The new render is 158 frames ("Timeline 1_0001..0158.png") of 7 distinct drawings (pixel-compared): frames 1, 42, 55, 71, 133, 145, 149, held 41, 13, 16, 62, 12, 4, 10. The old line art's first two drawings (1-38, 39-41) are one drawing now.
+- levels/opening_wake.gd: FRAME points at new-rendered, KEYS = the 7 drawings and holds, rustle_key 5 -> 4 (still frame 133, where Gaston starts getting up).
+- Deleted: the 151 repeated frames in new-rendered (the 7 drawings kept), and the whole old scene_1 folder (158 line-art frames + .import, in git; plus 158 untracked files, about 45 MB, most likely a second copy of the colored render; not in git). new-rendered as delivered (all 158) is backed up in the session scratchpad.
+- Test (user's 12:34 save moved aside, restored, md5-verified): chapter1 PASS 69.8 s. In-game screenshots of all 7 drawings over the bedroom looked over.
+- Web build re-exported (index.pck 134 -> 113 MB); zips rebuilt (85 -> 63.5 MB).
+
+## 2026-12-05 — TASK.md: art tasks closed, the playtest left [Asher]
+- Asked: update TASK.md now that the art is in.
+- T-360 (Mayor, Ondine), T-312 (Biscuit, Margot, Vermillon) and T-331 (Minou, Bastien, Duchess, Mimi & Momo) marked done: Asher's call that Biscuit and Duchess need one sprite each, no walk/sitting/eating poses. T-366's note no longer says Duchess uses the Biscuit placeholder.
+- T-363 (new players finish Chapter 3) is the last open task; its note adds what only the self-checks have covered (new sprite sizes, farm ambience volume, credits music).
+- Blocked / questions: web index.pck now 134 MB (check the load time); the plain crowd figures and the missing shutter click listed as the remaining placeholders.
+
 ## 2026-12-05 — Tutorial pictures re-rendered with the finished sprites [Asher]
 - Asked: the tutorial pictures still show the unfinished sprites; renew them.
 - Opening (art/tutorial/raise.png, photo.png, peek.png): showed the old sketch Biscuit. The script that made them was a throwaway, so there is now tools/render_opening_tutorial.gd (cabin, box picked up, raised at the dresser with Biscuit beside the cactus, a 4 s photo, the peek with the box lowered). photo.png keeps its frame and arrow; only the two pictures inside are replaced.

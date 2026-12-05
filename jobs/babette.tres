@@ -24,7 +24,6 @@ value = 0.25
 script = ExtResource("3_631l3")
 id = &"babette"
 display_name = "Babette"
-request_text = "My shop and its sign, without any people in the frame."
 quest_text = "a picture of her shop and its sign, with no customers in it"
 rules = Array[ExtResource("2_6fyfa")]([SubResource("Resource_xuuyx"), SubResource("Resource_0t5lb")])
 band = SubResource("Resource_lves0")

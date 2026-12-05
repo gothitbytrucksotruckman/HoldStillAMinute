@@ -41,9 +41,5 @@
 	],
 	"unhappy_shop_sign_missing": [
 		{ "speaker": "babette", "text": "Ah, what a lovely sky! I hope you didn't forget my task." }
-	],
-	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates again. Back for fresh ones." },
-		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a pastry for the road!" }
 	]
 }

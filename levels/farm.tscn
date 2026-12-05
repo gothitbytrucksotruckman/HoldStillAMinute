@@ -725,7 +725,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, 7.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10.8)
 job = ExtResource("g_5")
 texture = ExtResource("tex_bastien")
-pixel_size = 0.000709
+pixel_size = 0.0014174
 sprite_center_y = 0.887
 
 [node name="CarrotItem" parent="." instance=ExtResource("g_7")]
@@ -752,7 +752,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10.2)
 
 [node name="Sprite3D" type="Sprite3D" parent="GateSabotage/Vermillon"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907, 0)
-pixel_size = 0.000729
+pixel_size = 0.0014574
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_vermillon")
@@ -781,7 +781,7 @@ roam = NodePath("../Spots/DuchessRoam")
 
 [node name="Sprite3D" type="Sprite3D" parent="Duchess"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.519, 0)
-pixel_size = 0.000707
+pixel_size = 0.0014134
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("g_2")
@@ -2243,7 +2243,7 @@ dialogue_file = "res://data/dialogue/chapter2.json"
 
 [node name="Sprite3D" type="Sprite3D" parent="EndScene/Margot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
-pixel_size = 0.00052
+pixel_size = 0.0010396
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")

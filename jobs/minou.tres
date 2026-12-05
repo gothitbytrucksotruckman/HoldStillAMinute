@@ -24,7 +24,6 @@ value = 0.3
 script = ExtResource("3_job")
 id = &"minou"
 display_name = "Auntie Minou"
-request_text = "Biscuit, nice and clear, darling!"
 quest_text = "a picture of Biscuit, nice and clear, with no market crowd"
 rules = Array[ExtResource("2_rule")]([SubResource("rule_biscuit"), SubResource("rule_crowd")])
 band = SubResource("band")

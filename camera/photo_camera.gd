@@ -98,7 +98,7 @@ func peek() -> void:
 	if _developing or kept_photo == null:
 		return
 	_prompt.hide() # it showed through the peek screen's backdrop
-	_peek.open(kept_photo, band, kept_open_time, kept_scores)
+	_peek.open(kept_photo, band, kept_open_time)
 	peek_opened.emit()
 
 

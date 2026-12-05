@@ -12,8 +12,6 @@ var active := false
 var open_time := 0.0
 var still_time := {} # subject instance id (int) -> seconds visible and still
 
-## Last frame's per-subject result, for the debug readout: id -> {in_frame, blocked, still}
-var last_frame := {}
 
 
 func begin() -> void:
@@ -49,7 +47,6 @@ func _physics_process(delta: float) -> void:
 	if not active or camera == null:
 		return
 	open_time += delta
-	last_frame.clear()
 	# shortcut: one ray to each subject's center; a subject half-hidden counts as fully visible or fully
 	# blocked. Upgrade to a few sample points (head/feet) if playtests find it unfair.
 	var space := camera.get_world_3d().direct_space_state
@@ -69,7 +66,6 @@ func _physics_process(delta: float) -> void:
 			# Hitting the subject's own body (an ancestor of the marker) doesn't count as blocked.
 			blocked = not hit.is_empty() and not (hit.collider is Node and (hit.collider as Node).is_ancestor_of(s))
 		var still := s.is_still()
-		last_frame[s.id] = {"in_frame": in_frame, "blocked": blocked, "still": still}
 		if in_frame and not blocked and still:
 			var key := s.get_instance_id()
 			still_time[key] = still_time.get(key, 0.0) + delta

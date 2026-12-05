@@ -102,7 +102,6 @@ func _init() -> void:
 	# from here Bernard's statue is out of the circle and both poses are in it
 	await _aim(player, Vector3(1, 0, 36.5), Vector3(9, 1, 34.5))
 	root.get_node("QuestLog").hide() # keep the pictures about the box
-	player.get_node("PhotoCamera/HUD/Peek").debug_readout = false
 	cam.set_raised(true)
 	for i in 30:
 		await process_frame

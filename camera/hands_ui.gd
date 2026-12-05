@@ -3,7 +3,7 @@ extends Control
 ## Slides down out of view as the box is raised (then the view is from inside the box).
 
 @export var texture: Texture2D
-@export var region := Rect2(284, 1127, 1507, 1410) # the drawn part of the canvas; the rest is transparent
+@export var region := Rect2(142.0559716, 563.7221127, 753.7970043, 705.2778873) # the drawn part of the canvas (imported at half size); the rest is transparent
 @export var height_share := 0.45 # drawn part's height as a share of the screen height
 
 var hide_t := 0.0: # 0 = shown, 1 = slid fully below the screen
