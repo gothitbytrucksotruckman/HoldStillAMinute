@@ -12,6 +12,12 @@ signal got_up
 @export var sit_time := 20.0
 @export var settle_speed := 2.5 # m/s running in to sit down
 
+## [running, with the cupcake] per twin; same canvas and scale, so only the texture changes.
+const POSES := {
+	&"Mimi": [preload("res://characters/mimi-running.png"), preload("res://characters/mimi-looking-at-cupcake.png")],
+	&"Momo": [preload("res://characters/momo-running.png"), preload("res://characters/momo-holding-cupcake.png")],
+}
+
 var sitting := false
 
 var _angle := 0.0
@@ -23,7 +29,7 @@ var _seat := {} # twin -> local seat position
 
 func _ready() -> void:
 	super()
-	_seat = {_twins[0]: Vector3(-0.35, 0, 0), _twins[1]: Vector3(0.35, 0, 0)}
+	_seat = {_twins[0]: Vector3(0.35, 0, 0), _twins[1]: Vector3(-0.35, 0, 0)} # seen from the market path: Momo left, Mimi right
 	item_given.connect(func(_id): _sit())
 	if satisfied: # loaded from a save: they're calm, the job is done
 		sitting = true
@@ -63,3 +69,5 @@ func _process(delta: float) -> void:
 			var goal := Vector3(cos(a) * r, 0, sin(a) * r)
 			_twins[i].position = _twins[i].position.move_toward(goal, settle_speed * delta)
 	interactable.position = _twins[0].position # talk to whoever you catch first: Mimi
+	for t in _twins:
+		t.get_node("Sprite3D").texture = POSES[t.name][1 if sitting else 0]

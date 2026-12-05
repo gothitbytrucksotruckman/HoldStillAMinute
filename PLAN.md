@@ -78,9 +78,11 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 > Started early (2026-12-02, Asher's call): the band's wooden stage is built now as a stand-alone scene (levels/props/wooden_stage.tscn, T-338 in Phase 3b's TASK.md), not placed in any area yet (T-351 places it).
 
+> Design change (2026-12-04, Asher): The Tambourines are cut (too much art: Lucien, Tito, Noël). Chapter 3's third job is the finale crowd photo, taken in the festival square; the quest shows it as "???" until the Mayor and Ondine are done. The exhibition night becomes the ending sequence (no playable area).
+
 - **Target days:** 6–7
-- **Goal:** crowds, blocking and double exposure; the review puzzle.
-- **Deliverables:** festival; Mayor; Ondine (double exposure); The Tambourines (briefing + live show with cymbal cue).
+- **Goal:** crowds, blocking and double exposure; the review puzzle (the finale crowd photo).
+- **Deliverables:** festival; Mayor; Ondine (double exposure); the finale crowd photo in the festival square (every earlier client needs their old trick).
 - **Done when:**
   - [ ] All 3 jobs are solvable.
   - [ ] **Feature freeze at end of day 7.**
@@ -89,9 +91,9 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 
 - **Target days:** 8–9
 - **Goal:** the full game, start to every ending.
-- **Deliverables:** finale crowd shot; 3 endings; title screen intro; main menu; chapter select; settings; audio pass; tuning; bug fixing; settings menu grows out of the Esc pause card added in Phase 3a (ui/pause_menu.gd); cozy look pass (glow/bloom, brightness and warm colour adjustments, screen-space sun rays; live view only, photos unchanged; see LOG 2026-11-30).
+- **Deliverables:** (the final photo and credits were built in 3c, T-367/T-368: one ending, not judged); title screen intro (T-372); main menu, chapter select, settings, album (done 2026-12-04, T-369–T-371); audio pass; tuning; bug fixing; settings menu grows out of the Esc pause card added in Phase 3a (ui/pause_menu.gd); cozy look pass (glow/bloom, brightness and warm colour adjustments, screen-space sun rays; live view only, photos unchanged; see LOG 2026-11-30).
 - **Done when:**
-  - [ ] Full playthrough with each ending reached at least once.
+  - [ ] Full playthrough to the credits.
   - [ ] No blocking bugs.
 
 ## Phase 5 — Release
@@ -112,7 +114,7 @@ Pinned engine: **Godot 4.7.2.stable** (whole team, whole project).
 2. Chapter select (keep Continue)
 3. "Okay" ending (keep Great and Bad)
 4. Ondine's double exposure (replace with a simpler timing job)
-5. The Tambourines' backstage phase (use hints from a band manager instead)
+5. ~~The Tambourines' backstage phase~~ (whole band cut 2026-12-04)
 
 Never cut: the exposure renderer, the opening's first photo, the finale.
 

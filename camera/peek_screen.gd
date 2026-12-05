@@ -11,11 +11,6 @@ const DARK_ZONE := Color("#5C3F2A") # palette: dark brown
 const GOOD_ZONE := Color("#77A15A") # palette: fresh green
 const WASH_ZONE := Color("#E7E7E7") # palette: paper
 
-## Dev-only numbers (top left): open time, band, exposure values, per-subject visibility.
-## On in the editor and debug exports, off in release exports (OS.is_debug_build).
-@export var debug_readout := OS.is_debug_build()
-
-var _scores := {}
 var _photo: Texture2D
 var _band: ExposureBand
 var _open_time := 0.0
@@ -27,9 +22,8 @@ func _ready() -> void:
 	hide()
 
 
-func open(photo: Texture2D, band: ExposureBand, open_time: float, scores := {}) -> void:
+func open(photo: Texture2D, band: ExposureBand, open_time: float) -> void:
 	_photo = photo
-	_scores = scores
 	_band = band
 	_open_time = open_time
 	_mouse_before = Input.mouse_mode
@@ -106,25 +100,3 @@ func _draw() -> void:
 	var cw := font.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x
 	draw_string(font, Vector2(bar.get_center().x - cw / 2.0, bar.end.y + 90.0 * k), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, Color(PAPER, 0.6))
 
-	if debug_readout:
-		_draw_debug(font, int(20.0 * k), k)
-
-
-func _draw_debug(font: Font, fs: int, k: float) -> void:
-	var lines: Array[String] = [
-		"DEBUG",
-		"open %.2f s   band %.1f-%.1f s   %s" % [_open_time, _band.min_time, _band.max_time,
-			ExposureBand.Rating.keys()[_band.rate(_open_time)]],
-		"brightness %.2f   wash %.2f" % [_band.brightness(_open_time), _band.wash(_open_time)],
-		"visibility (still + in frame + unblocked):",
-	]
-	var ids := _scores.keys()
-	ids.sort()
-	for id in ids:
-		lines.append("  %s  %s" % [id, ", ".join(_scores[id].map(func(v): return "%.2f" % v))])
-	if ids.is_empty():
-		lines.append("  (no subjects)")
-	var y := 30.0 * k
-	for line in lines:
-		draw_string(font, Vector2(16.0 * k, y), line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.85, 0.3))
-		y += fs * 1.3

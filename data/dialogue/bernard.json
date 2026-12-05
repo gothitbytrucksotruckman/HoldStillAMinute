@@ -1,45 +1,55 @@
 {
 	"intro": [
 		{ "speaker": "bernard", "text": "..." },
-		{ "speaker": "gaston", "mood": "idle", "text": "Excuse me, sir? Are you... alive?" },
-		{ "speaker": "bernard", "text": "Alive? I am ART. Bernard the Bronze. I have not moved since Tuesday." },
-		{ "speaker": "bernard", "text": "Your little box. Margot says it catches what holds still. Then catch my art!" },
-		{ "speaker": "bernard", "text": "Only me. No pigeons, no gawkers. They ruin everything by existing." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Hold still, then. Pigeons never do. Maybe that's the trick..." }
+		{ "speaker": "gaston", "mood": "idle", "text": "..." },
+		{ "speaker": "bernard", "text": "..." },
+		{ "speaker": "gaston", "mood": "idle", "text": "The statue seemed odd... am I too old for this?" },
+		{ "speaker": "bernard", "text": "Excuse me?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Gah!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Sorry, thought you were... you know? not alive..." },
+		{ "speaker": "bernard", "text": "Alive? I. Am. ART. Being a statue man is full dedication." },
+		{ "speaker": "bernard", "text": "I haven't moved since yesterday." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "I don't think I need to know that..." },
+		{ "speaker": "bernard", "text": "At last, why are you carrying that scrappy box? You're not the type of person who goes out so often." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Ah, it's a box that can draw anything I point it at." },
+		{ "speaker": "bernard", "text": "Draw, eh? Then capture my art! Draw me with that box!" },
+		{ "speaker": "bernard", "text": "If it's possible, only me in the frame!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Alright, we can try that, just hold still then." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Bernard stays put. Everyone else wanders. If I keep the box open long enough, maybe the wanderers fade away." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "But not too long, or the plate turns to milk." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Bernard stays put while everyone else is moving by, I can use that cat and cactus trick from before, it should work." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "But I can't open it for too long or too short... it's gonna ruin the way it looks." }
 	],
 	"happy": [
-		{ "speaker": "bernard", "text": "Magnificent. Not a single pigeon. Just me, and my perfect stillness." },
-		{ "speaker": "bernard", "text": "Hang it somewhere tall. People should look UP at it." }
+		{ "speaker": "bernard", "text": "Magnificent. It looks... realistic!" },
+		{ "speaker": "bernard", "text": "You are the true definition of an artist." }
+	],
+	"after": [
+		{ "speaker": "bernard", "text": "..." },
+		{ "speaker": "bernard", "text": "I'm grateful for your effort to draw a picture of me." },
+		{ "speaker": "bernard", "text": "But I am still a bronze statue. Bernard the Bronze." }
 	],
 	"unhappy": [
 		{ "speaker": "bernard", "text": "No, no, no. This is not art. Try again, box man." }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "bernard", "text": "Is this a photograph of the night? Where is my glorious bronze?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs more time to drink the light." }
+		{ "speaker": "bernard", "text": "Eh, why is it so dark? I don't think it's nighttime already." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs more time." }
 	],
 	"unhappy_washed_out": [
-		{ "speaker": "bernard", "text": "It's... a fog. A blank, milky fog. Am I a ghost of fog?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. The light flooded the plate." }
+		{ "speaker": "bernard", "text": "Did you spill milk on it?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Too long. The light flooded the plate." }
 	],
 	"unhappy_passersby_visible": [
 		{ "speaker": "bernard", "text": "Who is THAT? Some fool is standing in my masterpiece!" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone held still too. I need people moving, or out of the shot." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone held still too. I need people moving, or maybe I can change the angle." }
 	],
 	"unhappy_bernard_missing": [
-		{ "speaker": "bernard", "text": "A lovely photo of the square. Where. Is. Bernard." }
+		{ "speaker": "bernard", "text": "Ah yeah, I don't remember asking you to take a picture of everything but me." }
 	],
 	"funny": [
 		{ "speaker": "bernard", "text": "Why am I see-through?! I am BRONZE, not glass!" },
 		{ "speaker": "gaston", "mood": "hands_out", "text": "Did you... scratch your nose?" },
-		{ "speaker": "bernard", "text": "...Perhaps a small scratch. Once. Silence." }
-	],
-	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates. Back to the cabin for fresh ones..." },
-		{ "speaker": "bernard", "text": "I will wait. Waiting is my art." }
+		{ "speaker": "bernard", "text": "...It was itchy, but SILENCE, do your work, box man." }
 	]
 }

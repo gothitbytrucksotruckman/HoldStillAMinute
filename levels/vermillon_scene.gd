@@ -19,7 +19,10 @@ func _ready() -> void:
 	margot.hide()
 
 
-func play() -> void:
+## file: another dialogue file with the same keys (Chapter 3's festival taunt, levels/finale.gd);
+## with_margot false: Vermillon only.
+func play(file := "", with_margot := true) -> void:
+	var lines_file := file if file != "" else dialogue_file
 	var player: Node3D = get_tree().get_first_node_in_group(&"player")
 	get_tree().paused = true # freeze walking/looking during the camera moves
 	# The last client can be anywhere in town, so the actors appear around the player: the first spot in
@@ -29,12 +32,13 @@ func play() -> void:
 		vermillon.global_position = _free_spot(player, [-55, -30, -85, -120, 30, 85, 150, 180], [4.0, 3.0, 2.0])
 		vermillon.show()
 		await _look_at(player, vermillon.global_position + Vector3.UP * 1.1)
-		await _play_with_face(DialogueData.lines(dialogue_file, "vermillon"))
+		await _play_with_face(DialogueData.lines(lines_file, "vermillon"))
 		vermillon.hide() # he sweeps off
-	margot.show()
-	await _look_at(player, margot.global_position + Vector3.UP * 0.9)
-	await DialogueManager.play(DialogueData.lines(dialogue_file, "end"))
-	margot.hide()
+	if with_margot:
+		margot.show()
+		await _look_at(player, margot.global_position + Vector3.UP * 0.9)
+		await DialogueManager.play(DialogueData.lines(lines_file, "end"))
+		margot.hide()
 	get_tree().paused = false
 
 

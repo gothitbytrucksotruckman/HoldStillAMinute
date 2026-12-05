@@ -5,6 +5,16 @@ extends "res://characters/client.gd"
 ## she holds that pose. Her job wants both; one long exposure across a twirl is too long (washed out) or
 ## too thin (see-through), so the player exposes one pose, lets go during the twirl, and adds the other
 ## (double exposure, T-355).
+## Double exposure tutorial (2026-12-04, Asher: new players got stuck here): after her intro, and again
+## after Gaston's hint each time she's asked, a 5-page card with in-game screenshots (art/tutorial/double_*.png).
+
+const TUTORIAL := [
+	["res://art/tutorial/double_1.png", "Ondine wants to be in one picture twice. The box can do it: two moments on the same plate."],
+	["res://art/tutorial/double_2.png", "Raise the box and hold left-click while she holds her first pose. Let go as soon as she starts to twirl."],
+	["res://art/tutorial/double_3.png", "Once that's done, don't press E yet, and keep the box raised: lowering it develops the plate too."],
+	["res://art/tutorial/double_4.png", "When she stops in her second pose, hold left-click again."],
+	["res://art/tutorial/double_5.png", "When you're done, press E to develop and peek, and see the result."],
+]
 
 enum Step { POSE_ONE, TO_TWO, POSE_TWO, TO_ONE }
 
@@ -41,6 +51,21 @@ func _process(delta: float) -> void:
 		var to := _home + pose_two_offset if step == Step.TO_TWO else _home
 		position = from.lerp(to, k)
 		_sprite.flip_h = int(_t / spin_flips) % 2 == 0
+
+
+## The intro or the hint, then the tutorial card (not after a hand-over).
+func _on_interacted(by: Node) -> void:
+	var explain := not satisfied and not _can_give() and not _can_hand_over()
+	await super(by)
+	if explain:
+		await TutorialCard.show_pages(tutorial_pages())
+
+
+static func tutorial_pages() -> Array:
+	var pages := []
+	for p in TUTORIAL:
+		pages.append({"image": load(p[0]) if ResourceLoader.exists(p[0]) else null, "text": p[1]})
+	return pages
 
 
 func _set_step(s: Step) -> void:

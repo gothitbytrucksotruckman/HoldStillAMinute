@@ -1,18 +1,39 @@
 {
 	"arrive": [
-		{ "speaker": "gaston", "mood": "idle", "text": "I need to take some test photos of the locals." }
+		{ "speaker": "gaston", "mood": "idle", "text": "Well... it's been a while since I visited the town." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Let's see... maybe it's been one week... two weeks? Yeah, don't care, I'm too old to remember." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Now, about that picture, let's see who we can deal with..." }
 	],
 	"vermillon": [
-		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston and his little wooden box. Everyone, come and look!" },
-		{ "speaker": "vermillon", "mood": "idle", "text": "A grey smudge on a plate. THAT is your art? I paint kings, monsieur." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Your kings had to sit for six weeks. Mine sat for five seconds." },
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "Well, well! Old Gaston, it's been a while, eh? You haven't come out of your small cabin in a while." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Vermillon..." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "Why the long face, hm? And what is that weird box you're carrying?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Uuh, this box can draw a picture on its own as long as I point its hole towards the object." },
+		{ "speaker": "vermillon", "mood": "grumpy", "text": "Draw a picture? On its own? Nonsense!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "I mean, you can go ahead and take a look at these results..." },
+		{ "speaker": "vermillon", "mood": "grumpy_eyes_open", "text": "..." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "Seriously, that's your art? There're white smudges in the picture!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "That's the crowd of people. Anything that moves gets hazy, it's pretty cool." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "You think pictures taken by a machine are good enough?" },
 		{ "speaker": "vermillon", "mood": "grumpy_eyes_open", "text": "A toy for fools! No machine will ever replace the artist's hand. Never. Ha. Ha ha." },
-		{ "speaker": "vermillon", "mood": "grumpy", "text": "I show my paintings that same night, right across the street from your little 'exhibition'. We shall see where the town goes." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "..." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "I guess bro..." },
+		{ "speaker": "vermillon", "mood": "grumpy", "text": "Get this, I will show my painting in the exhibition, and I know you will be stranded all alone." },
 		{ "speaker": "vermillon", "mood": "palms_out", "text": "Ta-ta, box man!" }
 	],
 	"end": [
-		{ "speaker": "margot", "text": "Grandpa! Don't listen to that peacock. Did you see his hands shaking? He's scared of your box!" },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Three photographs, three happy customers. And not one plate turned to milk." },
-		{ "speaker": "margot", "text": "Tomorrow, the market and the farm. Two days left. The exhibition WILL happen, Grandpa. I promise." }
+		{ "speaker": "margot", "text": "Yo gramp! Was that Sir Vermillon?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Yeah, kiddo, it was him..." },
+		{ "speaker": "margot", "text": "And? He seemed to be pointing at your box." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "He doesn't seem to like the box, he thought I was rivaling him or something." },
+		{ "speaker": "margot", "text": "Wait what, seriously?" },
+		{ "speaker": "margot", "text": "Grandpa, you actually have to try harder then! I saw you from the corner of the town, everyone seemed happy with your pictures!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "..." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "You've been spying on me?" },
+		{ "speaker": "margot", "text": "Just in case..." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "But the picture already satisfied some people, this is huge..." },
+		{ "speaker": "gaston", "mood": "idle", "text": "Thanks for the motivation, kiddo. I'll keep exploring then." },
+		{ "speaker": "margot", "text": "Ta-ta, gramps!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Seriously?" }
 	]
 }

@@ -13,11 +13,15 @@ signal loaded
 
 const DIR := "user://save"
 const FILE := DIR + "/save.json"
+## Settings (T-370) live outside the save folder: a new game keeps them.
+const SETTINGS_FILE := "user://settings.json"
+const BUSES := {"Master": "master_volume", "Music": "music_volume", "SFX": "sfx_volume"}
 
 var _save_queued := false
 
 
 func _ready() -> void:
+	load_settings()
 	load_game()
 	GameState.client_satisfied.connect(func(_id): request_save())
 	GameState.album_changed.connect(func(_id): request_save())
@@ -78,6 +82,32 @@ func load_game() -> bool:
 				GameState.album[id].photo = ImageTexture.create_from_image(img)
 	loaded.emit()
 	return true
+
+
+func load_settings() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_FILE)) if FileAccess.file_exists(SETTINGS_FILE) else null
+	if parsed is Dictionary:
+		for k in parsed:
+			if GameState.settings.has(k):
+				GameState.settings[k] = parsed[k]
+	apply_settings()
+
+
+func save_settings() -> void:
+	var f := FileAccess.open(SETTINGS_FILE, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(GameState.settings, "	"))
+
+
+## Bus volumes and anti-aliasing. Mouse sensitivity and exposure mode are read where they're used (player.gd, photo_camera.gd).
+func apply_settings() -> void:
+	get_tree().root.msaa_3d = Viewport.MSAA_4X if GameState.settings.anti_aliasing else Viewport.MSAA_DISABLED
+	for bus in BUSES:
+		var i := AudioServer.get_bus_index(bus)
+		if i >= 0:
+			var v: float = GameState.settings[BUSES[bus]]
+			AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)))
+			AudioServer.set_bus_mute(i, v <= 0.0)
 
 
 ## New game: wipes the save and GameState.

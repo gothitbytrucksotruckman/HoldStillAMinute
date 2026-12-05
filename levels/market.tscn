@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dsw2kja68723u"]
 
+[ext_resource type="Texture2D" path="res://characters/minou.png" id="tex_minou"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
 [ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
@@ -78,10 +79,19 @@ size = Vector2(32, 36)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.75, 0.8, 0.85, 1)
+background_color = Color(0.5, 0.72, 0.95, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.9, 0.92, 1, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.1
+fog_enabled = true
+fog_light_color = Color(0.62, 0.77, 0.95, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.0
 
 [sub_resource type="StandardMaterial3D" id="outer_grass_mat"]
 albedo_texture = ExtResource("m_37")
@@ -135,6 +145,11 @@ mesh = SubResource("grass_mesh")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1413289819]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1819589243]
 environment = SubResource("env")
@@ -147,7 +162,7 @@ script = ExtResource("m_36")
 chapter = 2
 clients = Array[StringName]([&"minou", &"bastien", &"twins"])
 dialogue_file = "res://data/dialogue/chapter2.json"
-quest_title = "Find three more clients for the exhibition"
+quest_title = "Find three more locals to draw for the exhibition"
 done_title = "Day Two done! The exhibition is tomorrow."
 next_area = &"festival"
 next_card = "Day Three"
@@ -597,7 +612,7 @@ speed = 1.11
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker1" unique_id=1089847844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -616,7 +631,7 @@ start_offset = 0.12
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker2" unique_id=78267882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -635,7 +650,7 @@ start_offset = 0.25
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker3" unique_id=152531676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -654,7 +669,7 @@ start_offset = 0.38
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker4" unique_id=338936841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -673,7 +688,7 @@ start_offset = 0.5
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker5" unique_id=1137194193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -692,7 +707,7 @@ start_offset = 0.62
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker6" unique_id=253147726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -711,7 +726,7 @@ start_offset = 0.75
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker7" unique_id=1183339889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -730,7 +745,7 @@ start_offset = 0.88
 
 [node name="Sprite3D" type="Sprite3D" parent="MarketCrowd/Walker8" unique_id=274088933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.849, 0)
-pixel_size = 0.000789
+pixel_size = 0.0015774
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_3")
@@ -755,7 +770,9 @@ accepts = Array[StringName]([&"fish"])
 [node name="Minou" parent="." unique_id=1783247310 instance=ExtResource("m_42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 5)
 job = ExtResource("m_43")
-texture = ExtResource("m_3")
+texture = ExtResource("tex_minou")
+pixel_size = 0.0014414
+sprite_center_y = 0.879
 
 [node name="Biscuit" type="Node3D" parent="." unique_id=1098095861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 8.5)
@@ -771,8 +788,8 @@ lure_items = Array[StringName]([&"fish"])
 eat_time = 12.0
 
 [node name="Sprite3D" type="Sprite3D" parent="Biscuit" unique_id=1848630057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.211, 0)
-pixel_size = 0.0003597
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.246, 0)
+pixel_size = 0.0007497
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("m_44")
@@ -1293,7 +1310,7 @@ dialogue_file = "res://data/dialogue/chapter2.json"
 
 [node name="Sprite3D" type="Sprite3D" parent="EndScene/Margot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
-pixel_size = 0.00052
+pixel_size = 0.0010396
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")

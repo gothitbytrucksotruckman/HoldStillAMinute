@@ -1,38 +1,47 @@
 {
 	"intro": [
-		{ "speaker": "bastien", "text": "Hm. You're the one with the magic box. Margot won't stop talking about it." },
-		{ "speaker": "bastien", "text": "Magic. Pah. A box is for carrots." },
-		{ "speaker": "bastien", "text": "But if it makes pictures, make one of Duchess. Best goat in the valley. She'll win the fair, and the fair wants a photograph." },
+		{ "speaker": "bastien", "text": "..." },
+		{ "speaker": "gaston", "mood": "idle", "text": "Morning, Bastien." },
+		{ "speaker": "bastien", "text": "Hm. Gaston. Didn't think you'd walk all the way up here." },
+		{ "speaker": "bastien", "text": "What's that under your arm? A box?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "It draws a picture of anything I point it at. All by itself." },
+		{ "speaker": "bastien", "text": "Pah. Margot's been shouting about it all morning. Thought he made it up." },
+		{ "speaker": "bastien", "text": "...Fine. If it really draws, draw Duchess. Best goat in the valley. The fair wants a picture of her." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She does seem... busy." },
-		{ "speaker": "bastien", "text": "Busy? She's a goat. Goats don't stand still for anybody." }
+		{ "speaker": "bastien", "text": "She's a goat. Goats don't stand still for anybody." }
 	],
 	"hint": [
-		{ "speaker": "gaston", "mood": "thinking", "text": "First, the gate. With it open, Duchess will be off across the yard. I'll wait till she's back in the pen, then shut it." },
-		{ "speaker": "gaston", "mood": "thinking", "text": "Then something to keep her busy. There are carrots in the vegetable field past the pen... I could lay one just inside the fence." }
+		{ "speaker": "gaston", "mood": "thinking", "text": "Good thing she's shut in the pen, but she won't stop pacing around." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Something to keep her busy... There's a vegetable field past the pen. A carrot by the gate should do it." }
 	],
 	"happy": [
 		{ "speaker": "bastien", "text": "...Hm." },
-		{ "speaker": "bastien", "text": "That's her. Every hair. Look at that beard." },
-		{ "speaker": "bastien", "text": "Don't tell Margot I said so, but that's a fine box." }
+		{ "speaker": "bastien", "text": "That's her. Every hair. Even the beard." },
+		{ "speaker": "bastien", "text": "Don't tell Margot I said so, but... that's a good box." }
+	],
+	"after": [
+		{ "speaker": "bastien", "text": "Still here?" },
+		{ "speaker": "bastien", "text": "...Duchess sniffed the picture this morning, then tried to eat it. Means she likes it." },
+		{ "speaker": "bastien", "text": "Thank you. There, I said it. Don't make me say it again." }
 	],
 	"unhappy": [
-		{ "speaker": "bastien", "text": "That's no prize photo. Again." }
+		{ "speaker": "bastien", "text": "That's no prize picture. Again." }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "bastien", "text": "Is that a goat or a coal sack?" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs longer." }
+		{ "speaker": "bastien", "text": "Is that a goat or a sack of coal?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs more time." }
 	],
 	"unhappy_washed_out": [
 		{ "speaker": "bastien", "text": "She looks like a sheep. A pale, sad sheep." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Not quite so long." }
+		{ "speaker": "gaston", "mood": "thinking", "text": "Too long. I need to let go quicker." }
 	],
 	"unhappy_duchess_missing": [
-		{ "speaker": "bastien", "text": "Very nice fence. Where's my goat?" },
-		{ "speaker": "gaston", "mood": "thinking", "text": "She wandered out of the picture. Shut her in, then give her a reason to stay put." }
+		{ "speaker": "bastien", "text": "Nice fence. Where's my goat?" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "She wandered out of the frame. I need her shut in, and something to keep her there." }
 	],
 	"funny": [
-		{ "speaker": "bastien", "text": "She's see-through! You've made my goat a ghost!" },
-		{ "speaker": "bastien", "text": "...Pah. Magic boxes." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She kept moving. Something to eat would hold her still." }
+		{ "speaker": "bastien", "text": "She's see-through! You turned my goat into a ghost!" },
+		{ "speaker": "bastien", "text": "...Pah. Boxes." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "She kept moving. Something to eat would keep her still." }
 	]
 }

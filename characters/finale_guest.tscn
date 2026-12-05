@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/finale_guest.gd" id="1_guest"]
+[ext_resource type="Script" path="res://characters/fidget.gd" id="2_fidget"]
+[ext_resource type="Script" path="res://scoring/photo_subject.gd" id="3_subject"]
+[ext_resource type="Script" path="res://game/interactable.gd" id="4_interact"]
+
+[sub_resource type="CapsuleShape3D" id="1_talk"]
+radius = 0.35
+height = 1.7
+
+[node name="FinaleGuest" type="Node3D"]
+script = ExtResource("1_guest")
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("2_fidget")
+
+[node name="Sprite3D" type="Sprite3D" parent="Body"]
+billboard = 2
+alpha_cut = 1
+
+[node name="PhotoSubject" type="Node3D" parent="Body"]
+script = ExtResource("3_subject")
+
+[node name="Interactable" type="Area3D" parent="."]
+script = ExtResource("4_interact")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("1_talk")

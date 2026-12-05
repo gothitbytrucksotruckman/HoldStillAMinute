@@ -35,7 +35,8 @@
 		"name": "Jules",
 		"portraits": {
 			"idle": "res://art/portraits/jules/idle.png",
-			"smiling": "res://art/portraits/jules/smiling.png"
+			"smiling": "res://art/portraits/jules/smiling.png",
+			"hand_out": "res://art/portraits/jules/hand-out.png"
 		}
 	},
 	"amelie": {
@@ -47,39 +48,42 @@
 	},
 	"minou": {
 		"name": "Auntie Minou",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/minou/idle.png",
+			"head_scratch": "res://art/portraits/minou/head-scratch.png"
+		}
 	},
 	"bastien": {
 		"name": "Farmer Bastien",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/bastien/idle.png"
+		}
 	},
 	"mimi": {
 		"name": "Mimi",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/mimi/idle.png",
+			"looking_at_cupcake": "res://art/portraits/mimi/looking-at-cupcake.png"
+		}
 	},
 	"momo": {
 		"name": "Momo",
-		"portraits": {}
-	},
-	"lucien": {
-		"name": "Lucien",
-		"portraits": {}
-	},
-	"tito": {
-		"name": "Tito",
-		"portraits": {}
-	},
-	"noel": {
-		"name": "Noël",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/momo/idle-arm-crossed.png",
+			"holding_cupcake": "res://art/portraits/momo/holding-cupcake.png"
+		}
 	},
 	"ondine": {
 		"name": "Ondine",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/ondine/idle.png"
+		}
 	},
 	"mayor": {
 		"name": "Mayor Bouffant",
-		"portraits": {}
+		"portraits": {
+			"idle": "res://art/portraits/mayor/idle.png"
+		}
 	},
 	"bernard": {
 		"name": "Bernard the Bronze",

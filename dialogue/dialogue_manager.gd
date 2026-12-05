@@ -25,6 +25,7 @@ var _rest := "" # text of the current line that didn't fit; shown as the next pa
 var _shown := 0.0
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
 var _was_paused := false
+var _line_shown := false
 
 var _panel: PanelContainer
 var _portrait: TextureRect
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_blip = AudioStreamPlayer.new()
 	_blip.stream = _make_blip()
 	_blip.volume_db = -8.0
+	_blip.bus = &"SFX"
 	add_child(_blip)
 	_panel.hide()
 
@@ -57,6 +59,7 @@ func play(lines: Array) -> void:
 	get_tree().paused = true
 	_mouse_before = Input.mouse_mode
 	_panel.show()
+	_line_shown = false
 	await get_tree().process_frame # let the box lay out once, so the text area has its real size
 	_show_line()
 	await finished
@@ -68,6 +71,7 @@ func _show_line() -> void:
 	_portrait.texture = line.get("portrait")
 	_portrait.visible = _portrait.texture != null
 	_show_page(line.get("text", ""))
+	_line_shown = true
 	line_started.emit(_index)
 
 
@@ -118,6 +122,8 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_playing or PauseMenu.visible: # clicks on the pause card must not advance the line behind it
+		return
+	if not _line_shown: # the frame between play() and the first line: a press there would skip past the end
 		return
 	var advance: bool = event.is_action_pressed("interact") \
 		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)

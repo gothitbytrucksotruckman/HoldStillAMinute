@@ -35,7 +35,7 @@ position = Vector3(-0.4, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="Jules"]
 position = Vector3(0, 0.878, 0)
-pixel_size = 0.00072
+pixel_size = 0.0014394
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_jules")
@@ -51,7 +51,7 @@ script = ExtResource("4_fidget")
 
 [node name="Sprite3D" type="Sprite3D" parent="Amelie"]
 position = Vector3(0, 0.862, 0)
-pixel_size = 0.000702
+pixel_size = 0.0014034
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_amelie")

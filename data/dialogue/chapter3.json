@@ -1,7 +1,28 @@
 {
 	"arrive": [
-		{ "speaker": "gaston", "mood": "idle", "text": "Day three. The festival is tonight, and the exhibition is tomorrow." },
-		{ "speaker": "gaston", "mood": "thinking", "text": "The Mayor wants his portrait with the whole town behind him. Everyone moving about, at night..." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Well, box. One more day. Let's find out who else wants a picture." }
+		{ "speaker": "gaston", "mood": "idle", "text": "Day three already... my legs were not built for this much walking." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "The festival is tonight, and the exhibition is tomorrow. The mayor wanted his picture drawn, right?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Let's go find him before he finds me first." }
+	],
+	"gather": [
+		{ "speaker": "mayor", "text": "Citizens! Friends! Voters! Everyone, to the stage!" },
+		{ "speaker": "mayor", "text": "Monsieur Gaston will now draw one picture of our whole town. Tonight. All at once!" },
+		{ "speaker": "gaston", "mood": "thinking", "text": "...Will I? Everyone I've drawn so far, all in one picture?" }
+	],
+	"vermillon": [
+		{ "speaker": "vermillon", "mood": "palms_out", "text": "The whole town in one picture? With that scrappy box? Oh, this I have to see." },
+		{ "speaker": "vermillon", "mood": "idle", "text": "Look at them, Gaston. Fidgeting, chatting, chasing cats. Not one of them can hold still." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "They held still for me before. Each of them had their own reason to." },
+		{ "speaker": "vermillon", "mood": "grumpy_eyes_open", "text": "Then go ahead. In front of everyone. And when it comes out as one big smudge..." },
+		{ "speaker": "vermillon", "mood": "grumpy", "text": "...tomorrow the whole town will be looking at my paintings instead. Ta-ta, box man." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "..." },
+		{ "speaker": "gaston", "mood": "thinking", "text": "Alright then. Let's prove him wrong." }
+	],
+	"after_photo": [
+		{ "speaker": "margot", "text": "Gramps! You did it! The whole town, and nobody's a smudge!" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Kiddo? You were here the whole time?" },
+		{ "speaker": "margot", "text": "Obviously! I wasn't gonna miss this." },
+		{ "speaker": "margot", "text": "This one's going right in the middle of the exhibition tomorrow. Let's see Sir Vermillon top THAT." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Hm. Not bad for a scrappy box with a hole in it." }
 	]
 }

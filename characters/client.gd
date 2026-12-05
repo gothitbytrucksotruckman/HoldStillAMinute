@@ -3,7 +3,7 @@ extends Node3D
 ## First F: intro dialogue, then the job starts (camera gets the job's exposure band).
 ## With a photo in the box: F hands it over → judged → happy / unhappy / funny dialogue; the photo is used up.
 ## No plate limit (T-317): an unhappy client just waits for a better photo; nothing restarts.
-## Otherwise F: hint dialogue (or the happy lines again once satisfied).
+## Otherwise F: hint dialogue (or the "after" thanks once satisfied, falling back to "happy").
 
 signal job_started(job: ClientJob)
 ## verdict = ClientJob.judge() result plus the photo: {reaction, reasons, photo, rating, open_time, scores}
@@ -17,7 +17,7 @@ signal item_given(item_id: StringName)
 		texture = v
 		if is_node_ready():
 			$Sprite3D.texture = v
-@export var pixel_size := 0.000789 # crowd.png: 2154 px figure = 1.7 m (art/STYLE.md: one value for all)
+@export var pixel_size := 0.0015774 # crowd.png: 2154 px figure = 1.7 m, imported at half size (size_limit 1269)
 @export var sprite_center_y := 0.849 # lifts the sprite so its feet touch the ground
 
 var started := false
@@ -65,7 +65,11 @@ func _on_interacted(by: Node) -> void:
 	elif _can_hand_over():
 		await hand_over()
 	else:
-		await DialogueManager.play(DialogueData.lines(job.dialogue_file, "happy" if satisfied else "hint"))
+		var key := "hint"
+		if satisfied:
+			# Talking again after the hand-over: thanks and praise, not the hand-over lines again.
+			key = "after" if DialogueData.has_key(job.dialogue_file, "after") else "happy"
+		await DialogueManager.play(DialogueData.lines(job.dialogue_file, key))
 
 
 ## Points the player's camera at this job: its exposure band.
@@ -116,7 +120,7 @@ func _store_in_album(v: Dictionary) -> void:
 
 ## This client's line in the quest list (T-319): name + what they want, ticked once they're happy.
 func _quest_line() -> void:
-	QuestLog.set_line(job.id, "%s: %s" % [job.display_name, job.quest_text if job.quest_text != "" else job.request_text], satisfied)
+	QuestLog.set_line(job.id, "%s: %s" % [job.display_name, job.quest_text], satisfied)
 
 
 ## Takes the wanted item from the player's hands (staging).

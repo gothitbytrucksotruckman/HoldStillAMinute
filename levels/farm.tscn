@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://characters/bastien.png" id="tex_bastien"]
 [ext_resource type="Script" path="res://levels/level_audio.gd" id="la_script"]
 [ext_resource type="Script" path="res://levels/sound_zone.gd" id="la_zone"]
-[ext_resource type="AudioStream" path="res://audio/Bird Ambient audio.mp3" id="la_birds"]
+[ext_resource type="AudioStream" path="res://audio/Audio Farm Complete.mp3" id="la_farm"]
 [ext_resource type="AudioStream" path="res://audio/Crowd Audio take 4.mp3" id="la_crowd"]
 [ext_resource type="Texture2D" path="res://characters/sir-vermillon.png" id="tex_vermillon"]
 [ext_resource type="Texture2D" path="res://characters/margot.png" id="tex_margot"]
@@ -61,7 +62,7 @@
 [ext_resource type="PackedScene" path="res://levels/assets/nature/trees_bushes_rocks/Grass_Short.fbx" id="d_33"]
 [ext_resource type="Script" path="res://levels/pen_gate.gd" id="g_0"]
 [ext_resource type="Script" path="res://characters/duchess.gd" id="g_1"]
-[ext_resource type="Texture2D" path="res://characters/biscuit.png" id="g_2"]
+[ext_resource type="Texture2D" path="res://characters/duchess.png" id="g_2"]
 [ext_resource type="Script" path="res://scoring/photo_subject.gd" id="g_3"]
 [ext_resource type="PackedScene" path="res://characters/client.tscn" id="g_4"]
 [ext_resource type="Resource" path="res://jobs/bastien.tres" id="g_5"]
@@ -90,10 +91,19 @@ size = Vector2(100, 100)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.75, 0.8, 0.85, 1)
+background_color = Color(0.5, 0.72, 0.95, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.9, 0.92, 1, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.1
+fog_enabled = true
+fog_light_color = Color(0.62, 0.77, 0.95, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.0
 
 [sub_resource type="StandardMaterial3D" id="soil_mat"]
 albedo_texture = ExtResource("d_0")
@@ -123,6 +133,11 @@ shape = SubResource("floor_shape")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 5, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
@@ -135,7 +150,7 @@ script = ExtResource("f_19")
 chapter = 2
 clients = Array[StringName]([&"minou", &"bastien", &"twins"])
 dialogue_file = "res://data/dialogue/chapter2.json"
-quest_title = "Find three more clients for the exhibition"
+quest_title = "Find three more locals to draw for the exhibition"
 done_title = "Day Two done! The exhibition is tomorrow."
 next_area = &"festival"
 next_card = "Day Three"
@@ -198,7 +213,6 @@ transform = Transform3D(0, 0, 3.33333, 0, 3.33333, 0, -3.33333, 0, 0, 14, 0, 7.3
 
 [node name="PenGate" type="Node3D" parent="."]
 script = ExtResource("g_0")
-open = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.333, 0, 9)
 
 [node name="Leaf" parent="PenGate" instance=ExtResource("f_8")]
@@ -724,7 +738,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, 7.5)
 [node name="Bastien" parent="." instance=ExtResource("g_4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10.8)
 job = ExtResource("g_5")
-texture = ExtResource("g_6")
+texture = ExtResource("tex_bastien")
+pixel_size = 0.0014174
+sprite_center_y = 0.887
 
 [node name="CarrotItem" parent="." instance=ExtResource("g_7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.02, -6.2)
@@ -738,18 +754,19 @@ transform = Transform3D(0, 0.3, 0, -0.3, 0, 0, 0, 0, 0.3, 0, 0.06, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7.3)
 accepts = Array[StringName]([&"carrot"])
 
-[node name="GateSabotage" type="Node3D" parent="." node_paths=PackedStringArray("gate", "duchess", "client")]
+[node name="GateSabotage" type="Node3D" parent="." node_paths=PackedStringArray("gate", "duchess", "client", "carrot_spot")]
 script = ExtResource("g_10")
 gate = NodePath("../PenGate")
 duchess = NodePath("../Duchess")
 client = NodePath("../Bastien")
+carrot_spot = NodePath("../CarrotSpot")
 
 [node name="Vermillon" type="Node3D" parent="GateSabotage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 10.2)
 
 [node name="Sprite3D" type="Sprite3D" parent="GateSabotage/Vermillon"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.907, 0)
-pixel_size = 0.000729
+pixel_size = 0.0014574
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_vermillon")
@@ -777,9 +794,8 @@ gate_out = NodePath("../Spots/GateOut")
 roam = NodePath("../Spots/DuchessRoam")
 
 [node name="Sprite3D" type="Sprite3D" parent="Duchess"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
-modulate = Color(0.95, 0.92, 0.85, 1)
-pixel_size = 0.00072
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.519, 0)
+pixel_size = 0.0014134
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("g_2")
@@ -2241,13 +2257,14 @@ dialogue_file = "res://data/dialogue/chapter2.json"
 
 [node name="Sprite3D" type="Sprite3D" parent="EndScene/Margot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.607, 0)
-pixel_size = 0.00052
+pixel_size = 0.0010396
 billboard = 2
 alpha_cut = 1
 texture = ExtResource("tex_margot")
 
 [node name="LevelAudio" type="Node3D" parent="." node_paths=PackedStringArray("stepping_stones")]
 script = ExtResource("la_script")
-ambience = ExtResource("la_birds")
+ambience = ExtResource("la_farm")
+volume_db = -27.2
 surface = &"grass"
 stepping_stones = NodePath("../Path")

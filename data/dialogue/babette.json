@@ -1,39 +1,45 @@
 {
 	"intro": [
-		{ "speaker": "babette", "mood": "waving", "text": "Oh! Monsieur Gaston! Is that the famous picture box? Margot told everyone!" },
-		{ "speaker": "babette", "text": "Could you make a picture of my shop sign? Just the sign. And the shop. Lovely and empty." },
-		{ "speaker": "babette", "text": "A shop full of people looks so... cheap. Everyone knows the best bakeries are mysterious." },
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Your customers never stop coming and going, Babette." },
-		{ "speaker": "babette", "text": "I know! Isn't it terrible? Oh, a customer! Excuse me!" }
+		{ "speaker": "babette", "mood": "waving", "text": "Oh! Monsieur Gaston! It's been a while, good to see you!" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Babette, it's nice to see you." },
+		{ "speaker": "babette", "text": "What are you carrying, there? Is that a box?" },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "It's a box that can draw a picture of anything I point it at." },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "It works pretty quickly too." },
+		{ "speaker": "babette", "mood": "waving", "text": "Really? That's wonderful!" },
+		{ "speaker": "babette", "text": "Could you maybe draw a picture of my shop? Make sure the sign fits." },
+		{ "speaker": "babette", "text": "I was also wondering if it's possible without any people in the frame." },
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Just like Bernard's, huh? Well, that's possible, your customers never stop coming anyway." },
+		{ "speaker": "babette", "mood": "waving", "text": "I know! Isn't it terrible? Oh, a customer! Excuse me!" }
 	],
 	"hint": [
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "They pop in and out like cuckoo birds. Hold the box open long enough and they'll smear away..." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "...but this sign is pale paint. Too long and it melts into milk. Quicker than with Bernard." }
 	],
 	"happy": [
-		{ "speaker": "babette", "text": "Look at it! Not a soul in sight! It looks so exclusive!" },
-		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a croissant. Take two. Don't tell anyone where you got them." }
+		{ "speaker": "babette", "text": "Look at it! It looks wonderful!" },
+		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a croissant. Or maybe two!" },
+		{ "speaker": "babette", "text": "Don't tell anyone you got it for free~" }
+	],
+	"after": [
+		{ "speaker": "babette", "mood": "waving", "text": "Monsieur Gaston! Thank you for the picture earlier." },
+		{ "speaker": "babette", "text": "I haven't seen my store in such detail in ages." }
 	],
 	"unhappy": [
 		{ "speaker": "babette", "text": "Hmm. Not quite. Try again, dear?" }
 	],
 	"unhappy_too_dark": [
-		{ "speaker": "babette", "text": "Is my bakery closed in this one? It looks closed. Forever." },
+		{ "speaker": "babette", "text": "Is my bakery closed in this one? It looks closed." },
 		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too quick. The box needs a little longer." }
 	],
 	"unhappy_washed_out": [
 		{ "speaker": "babette", "text": "It's all flour! My sign is just... flour!" },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Pale paint fades fast." }
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Too long. Need to hold it quicker." }
 	],
 	"unhappy_customers_visible": [
-		{ "speaker": "babette", "text": "Who is that, standing right at my door? Now everyone will think I'm POPULAR." },
-		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still. I need them moving, or inside." }
+		{ "speaker": "babette", "text": "I don't want to be that person, but there seemed to be someone in the frame. Would you care to try again, dear?" },
+		{ "speaker": "gaston", "mood": "hands_crossed", "text": "Someone stood still. I need them moving, or maybe change the angle." }
 	],
 	"unhappy_shop_sign_missing": [
-		{ "speaker": "babette", "text": "Lovely sky. Where's my sign?" }
-	],
-	"retry": [
-		{ "speaker": "gaston", "mood": "hands_out", "text": "Out of plates again. Back for fresh ones." },
-		{ "speaker": "babette", "mood": "giving_croissant", "text": "Take a pastry for the road!" }
+		{ "speaker": "babette", "text": "Ah, what a lovely sky! I hope you didn't forget my task." }
 	]
 }

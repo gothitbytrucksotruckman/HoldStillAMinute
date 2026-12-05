@@ -20,10 +20,10 @@ const CARD := Color(0.95, 0.9, 0.81)
 ## T-318 tutorial cards: in-engine screenshots (art/tutorial) + one line each, shown right after the box.
 const INTRO_PAGES := [
 	["res://art/tutorial/raise.png", "Right-click to raise the box. Now you're looking through its little hole."],
-	["res://art/tutorial/photo.png", "Hold left-click to let the light in, and let go after about 3 seconds. Whatever stays still comes out sharp; whatever moves fades away. (The cactus stayed. Biscuit wandered off.)"],
-	["res://art/tutorial/peek.png", "Press E to peek at your photo. Take as many as you like: the newest one stays in the box."],
+	["res://art/tutorial/photo.png", "Hold left-click to open its shutter and let go after a few seconds. Whatever stays put will be clear in the photo, and whatever moves becomes blurry."],
+	["res://art/tutorial/peek.png", "Press E to peek at your photo. Take as many as you like: you keep the image after peeking, and taking another photo overwrites it."],
 ]
-const METER_TEXT := "That bar isn't a button: it shows how long you held. Too short comes out too dark, too long comes out washed out. Every client likes a different amount, so aim for \"good\"."
+const METER_TEXT := "The bar you see under the finished portrait shows how good the exposure balance is. Too short means too dark, and too long means washed out."
 
 var _player: Node3D
 var _camera: Node # the player's PhotoCamera
@@ -54,7 +54,7 @@ func _ready() -> void:
 	await DialogueManager.play(DialogueData.lines(dialogue_file, "wake"))
 	if not _has_box:
 		QuestLog.set_goal("Find out what the box does", [
-			{"id": "bench", "text": "Look around: something's on the workbench (WASD to walk, F to look)"}])
+			{"id": "bench", "text": "Look around, there's something on the workbench (WASD to walk, Shift to hurry, F to look)"}])
 
 
 func _on_box(_by: Node) -> void:
@@ -76,8 +76,8 @@ func _on_box(_by: Node) -> void:
 	_camera.photo_seen.connect(_on_seen, CONNECT_DEFERRED)
 	_camera.peek_opened.connect(_explain_meter, CONNECT_ONE_SHOT)
 	QuestLog.set_line(&"raise", "Raise the box (right-click)")
-	QuestLog.set_line(&"shoot", "Point at the cactus and hold left-click for about 3 seconds")
-	QuestLog.set_line(&"peek", "Peek at the photo (E)")
+	QuestLog.set_line(&"shoot", "Point the box at the cactus and hold left-click for a few seconds")
+	QuestLog.set_line(&"peek", "Peek at the picture (E)")
 	await TutorialCard.show_pages(_intro_pages())
 
 
@@ -117,7 +117,7 @@ func _on_seen(scores: Dictionary, open_time: float) -> void:
 	QuestLog.tick(&"peek")
 	if verdict.reaction != ClientJob.Reaction.HAPPY:
 		await DialogueManager.play(DialogueData.lines(dialogue_file, "first_photo_miss"))
-		QuestLog.set_line(&"shoot", "Try again: keep the cactus in view and hold left-click for about 3 seconds")
+		QuestLog.set_line(&"shoot", "Try again: keep the cactus in view and hold left-click for a few seconds")
 		QuestLog.tick(&"peek", false)
 		return
 	_done = true

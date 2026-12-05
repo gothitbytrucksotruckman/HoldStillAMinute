@@ -1,0 +1,110 @@
+{
+	"all_calm": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "That's everyone. Alright then... HOLD STILL A MINUTE!" }
+	],
+	"bernard": [
+		{ "speaker": "bernard", "text": "A crowd! A real crowd! I can't decide which way to face!" }
+	],
+	"bernard_calm": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Bernard, your statue pose." },
+		{ "speaker": "bernard", "text": "...Bronze. Unmoving. Magnificent." }
+	],
+	"bernard_still": [
+		{ "speaker": "bernard", "text": "Shh. Statues don't talk." }
+	],
+	"babette": [
+		{ "speaker": "babette", "text": "Oh dear, my hands won't stay still without something in them! Where's a croissant when you need one?" }
+	],
+	"babette_calm": [
+		{ "speaker": "babette", "mood": "giving_croissant", "text": "Ah, a croissant. Much better." }
+	],
+	"babette_still": [
+		{ "speaker": "babette", "text": "Don't make me laugh, dear, I'll drop it." }
+	],
+	"jules": [
+		{ "speaker": "jules", "text": "Amélie can't stand still in a crowd like this... Do you maybe have a flower? Like last time?" }
+	],
+	"jules_still": [
+		{ "speaker": "jules", "mood": "smiling", "text": "She's smiling. I'm not moving an inch." }
+	],
+	"amelie": [
+		{ "speaker": "amelie", "text": "S-so many people! Where do I even put my hands?" }
+	],
+	"amelie_calm": [
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "A flower... Oh, Jules. Alright, I can hold still now." }
+	],
+	"amelie_still": [
+		{ "speaker": "amelie", "mood": "holding_flower", "text": "Still as a picture, hehe..." }
+	],
+	"minou": [
+		{ "speaker": "minou", "mood": "head_scratch", "text": "Biscuit won't sit for anyone tonight! A fish, Gaston. She'd sit for a fish." }
+	],
+	"minou_calm": [
+		{ "speaker": "minou", "text": "There, my darling, on my lap. Now we're both perfect." }
+	],
+	"minou_still": [
+		{ "speaker": "minou", "text": "Biscuit says hurry up, darling." }
+	],
+	"biscuit": [
+		{ "speaker": "gaston", "mood": "thinking", "text": "Biscuit won't settle down. Minou knows what she likes." }
+	],
+	"biscuit_still": [
+		{ "speaker": "gaston", "mood": "idle", "text": "Curled up on Minou's lap. Good cat." }
+	],
+	"bastien": [
+		{ "speaker": "bastien", "text": "Duchess is too excited. Pin her prize ribbon on and she'll stand proud. Here, take it." }
+	],
+	"bastien_busy": [
+		{ "speaker": "bastien", "text": "Hands full, box man? Come back for the ribbon when they're empty." }
+	],
+	"bastien_still": [
+		{ "speaker": "bastien", "text": "Look at her. A prize goat. Don't tell her I said that." }
+	],
+	"duchess": [
+		{ "speaker": "gaston", "mood": "thinking", "text": "Duchess won't stand still. Bastien has something for her." }
+	],
+	"duchess_calm": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "There we go. A prize goat, standing proud." }
+	],
+	"duchess_still": [
+		{ "speaker": "gaston", "mood": "idle", "text": "She hasn't moved since the ribbon went on." }
+	],
+	"mimi": [
+		{ "speaker": "mimi", "text": "We can't sit! We're too EXCITED!" }
+	],
+	"mimi_calm": [
+		{ "speaker": "mimi", "mood": "looking_at_cupcake", "text": "CUPCAKE! Sitting!" }
+	],
+	"mimi_still": [
+		{ "speaker": "mimi", "mood": "looking_at_cupcake", "text": "Mmmf." }
+	],
+	"momo": [
+		{ "speaker": "momo", "text": "No cupcake, no sitting! Those are the rules!" }
+	],
+	"momo_calm": [
+		{ "speaker": "momo", "mood": "holding_cupcake", "text": "Sit, sit, sit." }
+	],
+	"momo_still": [
+		{ "speaker": "momo", "mood": "holding_cupcake", "text": "I'm sitting! Look!" }
+	],
+	"mayor": [
+		{ "speaker": "mayor", "text": "The whole town, in one picture! I should say a few words..." }
+	],
+	"mayor_calm": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Your speech pose, Mayor. Just like before." },
+		{ "speaker": "mayor", "text": "Citizens! Friends! Hold... still..." }
+	],
+	"mayor_still": [
+		{ "speaker": "mayor", "text": "Frozen mid-word. Like a true leader." }
+	],
+	"ondine": [
+		{ "speaker": "ondine", "text": "Music. Lights. A crowd. I'm not twirling. My feet are." }
+	],
+	"ondine_calm": [
+		{ "speaker": "gaston", "mood": "hands_out", "text": "Your second pose, Ondine. Hold it for me?" },
+		{ "speaker": "ondine", "text": "For you. Once." }
+	],
+	"ondine_still": [
+		{ "speaker": "ondine", "text": "Holding. ...Beautifully, if you were wondering." }
+	]
+}

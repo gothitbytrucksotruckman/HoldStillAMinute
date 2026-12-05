@@ -4,6 +4,7 @@ extends "res://characters/walker.gd"
 ## closed she waits there until it opens. Back inside she stays stay_in_time before trying again, which
 ## is the player's moment to close the gate. Bait (lure, T-324) only works inside: a carrot she spots
 ## during her stay_in_time wins over the open gate (T-341); after eating, with the gate open, she's off again.
+## Out in the yard, a carrot lying in the pen brings her straight back (the farm rework, 2026-12-04).
 
 signal left_pen
 signal back_in_pen
@@ -60,7 +61,7 @@ func _process(delta: float) -> void:
 			var end := roam.global_position + Vector3(roam_half * _roam_dir, 0.0, 0.0)
 			if _step_to(end, delta * speed / lure_speed):
 				_roam_dir = -_roam_dir
-			if _pen_t <= 0.0:
+			if _pen_t <= 0.0 or _find_bait() != null:
 				pen = Pen.RETURNING
 				_leg = 0
 		Pen.RETURNING:
